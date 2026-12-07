@@ -10,12 +10,12 @@
 /* ---------- 1. Variables ---------- */
 :root {
     /* Colores provisorios: azul marino (seguridad) + cian (tecnología) */
-    --color-primario: #0b1f3a;        /* azul marino: fondos oscuros, títulos */
-    --color-primario-claro: #16365f;  /* variante para hover y degradados */
+    --color-primario: #011b5d;        /* azul del logo: fondos oscuros, títulos */
+    --color-primario-claro: #0c2f80;  /* variante para hover y degradados */
     --color-acento: #22c3e6;          /* cian: botones y detalles */
     --color-acento-oscuro: #0e8fb0;   /* cian sobre fondo claro (mejor contraste) */
     --color-texto: #1d2433;
-    --color-texto-suave: #556070;
+    --color-texto-suave: #5b6470;     /* gris del subtítulo del logo */
     --color-fondo: #ffffff;
     --color-fondo-alt: #f3f6fa;       /* secciones alternadas */
     --color-borde: #dde3ec;
@@ -28,7 +28,7 @@
     /* Espacios y formas */
     --ancho-max: 72rem;
     --radio: 0.75rem;
-    --sombra: 0 10px 30px rgb(11 31 58 / 0.10);
+    --sombra: 0 10px 30px rgb(1 27 93 / 0.10);
     --altura-cabecera: 4.25rem;
 }
 
@@ -98,21 +98,23 @@ a  { color: var(--color-acento-oscuro); }
 /* Cabecera */
 .cabecera {
     position: sticky; top: 0; z-index: 50;
-    background: rgb(11 31 58 / 0.96);
+    background: rgb(255 255 255 / 0.96);
     backdrop-filter: blur(8px);
-    color: #fff;
+    color: var(--color-primario);
+    border-bottom: 1px solid var(--color-borde);
 }
 .cabecera__fila {
     display: flex; align-items: center; justify-content: space-between;
     min-height: var(--altura-cabecera);
 }
-.marca { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
-.marca__icono { color: var(--color-acento); display: flex; }
+.marca { display: flex; align-items: center; gap: 0.6rem; color: var(--color-primario); text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+.marca__icono { display: flex; }
+.logo-icono { flex-shrink: 0; }
 
 /* Menú: en celular es desplegable; en pantallas anchas, horizontal */
 .menu-boton {
     display: flex; align-items: center; justify-content: center;
-    width: 2.75rem; height: 2.75rem; background: none; border: 0; color: #fff; cursor: pointer;
+    width: 2.75rem; height: 2.75rem; background: none; border: 0; color: var(--color-primario); cursor: pointer;
 }
 .menu-boton__barras,
 .menu-boton__barras::before,
@@ -129,22 +131,22 @@ a  { color: var(--color-acento-oscuro); }
 .menu {
     display: none;
     position: absolute; top: var(--altura-cabecera); left: 0; right: 0;
-    background: var(--color-primario); padding: 1rem 1.25rem 1.5rem;
-    border-top: 1px solid rgb(255 255 255 / 0.1);
+    background: #fff; padding: 1rem 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--color-borde); box-shadow: var(--sombra);
 }
 .menu.abierto { display: block; }
 .menu__lista { list-style: none; margin: 0 0 1rem; padding: 0; }
 .menu__lista a {
-    display: block; padding: 0.75rem 0; color: #fff; text-decoration: none; font-weight: 500;
-    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    display: block; padding: 0.75rem 0; color: var(--color-primario); text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid var(--color-borde);
 }
-.menu__lista a:hover { color: var(--color-acento); }
+.menu__lista a:hover { color: var(--color-acento-oscuro); }
 
 @media (min-width: 900px) {
     .menu-boton { display: none; }
     .menu {
         display: flex; align-items: center; gap: 2rem;
-        position: static; background: none; padding: 0; border: 0;
+        position: static; background: none; padding: 0; border: 0; box-shadow: none;
     }
     .menu__lista { display: flex; gap: 1.75rem; margin: 0; }
     .menu__lista a { padding: 0; border: 0; font-size: 0.95rem; }
@@ -156,7 +158,7 @@ a  { color: var(--color-acento-oscuro); }
 .pie a { color: #fff; text-decoration: none; }
 .pie a:hover { color: var(--color-acento); }
 .pie__grilla { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-.pie__marca { color: #fff; font-weight: 800; font-size: 1.15rem; margin-bottom: 0.5rem; }
+.pie__marca { color: #fff; font-weight: 800; font-size: 1.15rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.6rem; }
 .pie__titulo { color: #fff; font-size: 1rem; margin-bottom: 0.75rem; }
 .pie__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .pie__legal { border-top: 1px solid rgb(255 255 255 / 0.1); margin-top: 2.5rem; padding-block: 1.25rem; font-size: 0.85rem; }
@@ -184,7 +186,7 @@ a  { color: var(--color-acento-oscuro); }
 
 .portada {
     background:
-        radial-gradient(circle at 85% 20%, rgb(34 195 230 / 0.18), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgb(34 195 230 / 0.14), transparent 45%),
         linear-gradient(160deg, var(--color-primario) 0%, var(--color-primario-claro) 100%);
     color: rgb(255 255 255 / 0.85);
     padding-block: clamp(4rem, 2rem + 8vw, 8rem);

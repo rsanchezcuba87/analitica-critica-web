@@ -34,6 +34,7 @@ public static class DatosEstructurados
         ["name"] = s.Nombre,
         ["description"] = s.Eslogan,
         ["url"] = s.UrlAbsoluta("/"),
+        ["logo"] = s.UrlAbsoluta("/img/logo.svg"),
         ["image"] = s.UrlAbsoluta(s.ImagenCompartir),
         ["telephone"] = s.Telefono,
         ["email"] = s.Email,

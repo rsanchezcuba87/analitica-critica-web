@@ -44,7 +44,8 @@ En producción va en la variable de entorno `Smtp__Password`.
 
 ## Pendientes antes de publicar
 
-- [ ] Logo y colores oficiales: variables al inicio de `wwwroot/css/site.css` y el logo en `Views/Shared/_Layout.cshtml`.
+- [x] Logo: redibujado en SVG a partir de una captura (`Views/Shared/_LogoIcono.cshtml`, `wwwroot/img/logo.svg`, `wwwroot/favicon.svg`). Si existe el archivo vectorial oficial, reemplazarlo.
+- [ ] Color de acento oficial: el azul `#011b5d` sale del logo; el cian `#22c3e6` sigue siendo provisorio (variables al inicio de `wwwroot/css/site.css`).
 - [ ] Datos de contacto reales en `appsettings.json`.
 - [ ] Fotos: ver [herramientas/IMAGENES.md](herramientas/IMAGENES.md).
 - [ ] **Testimonios reales**: los 2 actuales dicen `[PROVISORIO]`.

@@ -41,7 +41,7 @@
     <meta property="og:image" content="@imagen" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#0b1f3a" />
+    <meta name="theme-color" content="#011b5d" />
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script src="~/js/site.js" asp-append-version="true" defer></script>
@@ -57,10 +57,7 @@
     <header class="cabecera">
         <div class="contenedor cabecera__fila">
             <a class="marca" asp-controller="Home" asp-action="Index" aria-label="@sitio.Nombre, ir al inicio">
-                @* Logo provisorio: se reemplaza por el SVG/PNG oficial. *@
-                <span class="marca__icono" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
-                </span>
+                <span class="marca__icono"><partial name="_LogoIcono" /></span>
                 <span class="marca__texto">@sitio.Nombre</span>
             </a>
 
@@ -88,7 +85,7 @@
     <footer class="pie">
         <div class="contenedor pie__grilla">
             <div>
-                <p class="pie__marca">@sitio.Nombre</p>
+                <p class="pie__marca"><partial name="_LogoIcono" /> @sitio.Nombre</p>
                 <p>@sitio.Eslogan para comercios y empresas de Uruguay.</p>
             </div>
             <div>
