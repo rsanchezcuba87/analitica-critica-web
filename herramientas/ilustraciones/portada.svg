@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000">
+<defs>
+<linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#011b5d"/><stop offset="1" stop-color="#0c2f80"/></linearGradient>
+<linearGradient id="pantalla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4199"/><stop offset="1" stop-color="#072566"/></linearGradient>
+<radialGradient id="brillo"><stop offset="0" stop-color="#22c3e6" stop-opacity="0.35"/><stop offset="1" stop-color="#22c3e6" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1500" height="1000" fill="#011b5d"/>
+<rect x="0" y="0" width="1500" height="1000" rx="0" fill="url(#fondo)" />
+<ellipse cx="750" cy="330" rx="720" ry="330" fill="url(#brillo)"/>
+<rect x="138" y="58" width="404" height="249" rx="12" fill="#020b2e" />
+<rect x="150" y="70" width="380" height="225" rx="4" fill="url(#pantalla)" />
+<rect x="164" y="122" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="164" y="174" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="164" y="226" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<circle cx="308" cy="173" r="12" fill="#6b9be8" />
+<path d="M287.6,197 Q287.6,187.4 297.8,187.4 L318.2,187.4 Q328.4,187.4 328.4,197 L325,230.6 L321.6,281 L311.6,281 L308,235.4 L304.4,281 L294.4,281 L291,230.6 Z" fill="#6b9be8" />
+<path d="M272,171V153H290 M326,153H344V171 M344,267V285H326 M290,285H272V267" fill="none" stroke="#22c3e6" stroke-width="2.8" stroke-linecap="square"/>
+<rect x="272" y="153" width="72" height="132" rx="0" fill="#22c3e6" fill-opacity="0.07"/>
+<text x="164" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">CAM 01</text>
+<circle cx="508" cy="90" r="6" fill="#22c3e6" />
+<rect x="548" y="58" width="404" height="249" rx="12" fill="#020b2e" />
+<rect x="560" y="70" width="380" height="225" rx="4" fill="url(#pantalla)" />
+<rect x="574" y="122" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="574" y="174" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="574" y="226" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<circle cx="830" cy="173" r="12" fill="#6b9be8" />
+<path d="M809.6,197 Q809.6,187.4 819.8,187.4 L840.2,187.4 Q850.4,187.4 850.4,197 L847,230.6 L843.6,281 L833.6,281 L830,235.4 L826.4,281 L816.4,281 L813,230.6 Z" fill="#6b9be8" />
+<text x="574" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">CAM 02</text>
+<circle cx="918" cy="90" r="6" fill="#e4574c" />
+<rect x="958" y="58" width="404" height="249" rx="12" fill="#020b2e" />
+<rect x="970" y="70" width="380" height="225" rx="4" fill="url(#pantalla)" />
+<rect x="984" y="122" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="984" y="174" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="984" y="226" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<circle cx="1192" cy="173" r="12" fill="#6b9be8" />
+<path d="M1171.6,197 Q1171.6,187.4 1181.8,187.4 L1202.2,187.4 Q1212.4,187.4 1212.4,197 L1209,230.6 L1205.6,281 L1195.6,281 L1192,235.4 L1188.4,281 L1178.4,281 L1175,230.6 Z" fill="#6b9be8" />
+<path d="M1156,171V153H1174 M1210,153H1228V171 M1228,267V285H1210 M1174,285H1156V267" fill="none" stroke="#22c3e6" stroke-width="2.8" stroke-linecap="square"/>
+<rect x="1156" y="153" width="72" height="132" rx="0" fill="#22c3e6" fill-opacity="0.07"/>
+<text x="984" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">CAM 03</text>
+<circle cx="1328" cy="90" r="6" fill="#22c3e6" />
+<rect x="138" y="308" width="404" height="249" rx="12" fill="#020b2e" />
+<rect x="150" y="320" width="380" height="225" rx="4" fill="url(#pantalla)" />
+<rect x="164" y="372" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="164" y="424" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="164" y="476" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<circle cx="232" cy="423" r="12" fill="#6b9be8" />
+<path d="M211.6,447 Q211.6,437.4 221.8,437.4 L242.2,437.4 Q252.4,437.4 252.4,447 L249,480.6 L245.6,531 L235.6,531 L232,485.4 L228.4,531 L218.4,531 L215,480.6 Z" fill="#6b9be8" />
+<text x="164" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">CAM 04</text>
+<circle cx="508" cy="340" r="6" fill="#e4574c" />
+<rect x="548" y="308" width="404" height="249" rx="12" fill="#020b2e" />
+<rect x="560" y="320" width="380" height="225" rx="4" fill="url(#pantalla)" />
+<rect x="574" y="372" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="574" y="424" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="574" y="476" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<circle cx="714" cy="423" r="12" fill="#6b9be8" />
+<path d="M693.6,447 Q693.6,437.4 703.8,437.4 L724.2,437.4 Q734.4,437.4 734.4,447 L731,480.6 L727.6,531 L717.6,531 L714,485.4 L710.4,531 L700.4,531 L697,480.6 Z" fill="#6b9be8" />
+<path d="M678,421V403H696 M732,403H750V421 M750,517V535H732 M696,535H678V517" fill="none" stroke="#22c3e6" stroke-width="2.8" stroke-linecap="square"/>
+<rect x="678" y="403" width="72" height="132" rx="0" fill="#22c3e6" fill-opacity="0.07"/>
+<text x="574" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">CAM 05</text>
+<circle cx="918" cy="340" r="6" fill="#22c3e6" />
+<rect x="958" y="308" width="404" height="249" rx="12" fill="#020b2e" />
+<rect x="970" y="320" width="380" height="225" rx="4" fill="url(#pantalla)" />
+<rect x="984" y="372" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="984" y="424" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<rect x="984" y="476" width="352" height="8" rx="2" fill="#1d4fa8" fill-opacity="0.7"/>
+<circle cx="1195" cy="423" r="12" fill="#6b9be8" />
+<path d="M1174.6,447 Q1174.6,437.4 1184.8,437.4 L1205.2,437.4 Q1215.4,437.4 1215.4,447 L1212,480.6 L1208.6,531 L1198.6,531 L1195,485.4 L1191.4,531 L1181.4,531 L1178,480.6 Z" fill="#6b9be8" />
+<text x="984" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#ffffff" text-anchor="start">CAM 06</text>
+<circle cx="1328" cy="340" r="6" fill="#22c3e6" />
+<rect x="0" y="760" width="1500" height="240" rx="0" fill="#0a2466" />
+<rect x="0" y="748" width="1500" height="18" rx="0" fill="#13399a" />
+<rect x="1040" y="575" width="300" height="175" rx="10" fill="#020b2e" />
+<rect x="1052" y="587" width="276" height="151" rx="4" fill="#0a2f78" />
+<rect x="1072" y="680" width="26" height="40" rx="3" fill="#22c3e6" fill-opacity="0.6"/>
+<rect x="1114" y="645" width="26" height="75" rx="3" fill="#22c3e6" fill-opacity="0.6"/>
+<rect x="1156" y="665" width="26" height="55" rx="3" fill="#22c3e6" fill-opacity="0.6"/>
+<rect x="1198" y="615" width="26" height="105" rx="3" fill="#22c3e6" fill-opacity="0.6"/>
+<rect x="1240" y="635" width="26" height="85" rx="3" fill="#22c3e6" fill-opacity="0.6"/>
+<rect x="1282" y="600" width="26" height="120" rx="3" fill="#22c3e6" />
+<rect x="1170" y="750" width="40" height="12" rx="0" fill="#020b2e" />
+<path d="M560,1000 C560,840 620,760 750,760 C880,760 940,840 940,1000 Z" fill="#010822" />
+<rect x="715" y="700" width="70" height="80" rx="20" fill="#010822" />
+<circle cx="750" cy="660" r="70" fill="#010822" />
+<path d="M684,650 A68,68 0 0 1 816,650" fill="none" stroke="#22c3e6" stroke-width="9" stroke-linecap="round"/>
+<rect x="668" y="640" width="22" height="46" rx="8" fill="#22c3e6" />
+<rect x="810" y="640" width="22" height="46" rx="8" fill="#22c3e6" />
+<rect x="600" y="840" width="300" height="160" rx="40" fill="#071d5e" />
+</svg>

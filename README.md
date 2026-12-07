@@ -47,7 +47,7 @@ En producción va en la variable de entorno `Smtp__Password`.
 - [x] Logo: redibujado en SVG a partir de una captura (`Views/Shared/_LogoIcono.cshtml`, `wwwroot/img/logo.svg`, `wwwroot/favicon.svg`). Si existe el archivo vectorial oficial, reemplazarlo.
 - [ ] Color de acento oficial: el azul `#011b5d` sale del logo; el cian `#22c3e6` sigue siendo provisorio (variables al inicio de `wwwroot/css/site.css`).
 - [ ] Datos de contacto reales en `appsettings.json`.
-- [ ] Fotos: ver [herramientas/IMAGENES.md](herramientas/IMAGENES.md).
+- [x] Imágenes: 8 ilustraciones vectoriales propias (ver [herramientas/IMAGENES.md](herramientas/IMAGENES.md)). Si prefieren fotos, ahí están las instrucciones.
 - [ ] **Testimonios reales**: los 2 actuales dicen `[PROVISORIO]`.
 - [ ] Texto legal de la política de privacidad (Ley N.º 18.331).
 - [ ] Confirmar las cifras de la portada (+20 años, 24/7).
@@ -65,7 +65,7 @@ src/AnaliticaCritica.Web/
   TagHelpers/    <imagen-web>: imágenes responsivas
   Views/         Vistas Razor
   wwwroot/       CSS, JS e imágenes
-herramientas/    Script para optimizar las fotos
+herramientas/    Scripts para generar las ilustraciones y optimizar imágenes
 docs/            Ejercicios de práctica
 ```
 

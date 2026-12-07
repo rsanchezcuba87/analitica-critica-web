@@ -113,6 +113,7 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         {
                             Id = 2,
                             Descripcion = "Equipos chicos que no pueden mirar todo: nosotros cubrimos ese hueco.",
+                            Imagen = "autoservicio",
                             Nombre = "Autoservicios",
                             Orden = 2,
                             Slug = "autoservicios"
@@ -139,6 +140,7 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         {
                             Id = 5,
                             Descripcion = "Accesos, áreas restringidas y uso de equipamiento.",
+                            Imagen = "oficina",
                             Nombre = "Oficinas y empresas",
                             Orden = 5,
                             Slug = "oficinas-y-empresas"

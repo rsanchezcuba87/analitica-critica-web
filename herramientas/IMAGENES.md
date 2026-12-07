@@ -1,32 +1,53 @@
 # Imágenes del sitio
 
-Las fotos son de [Unsplash](https://unsplash.com/license) (licencia gratuita para uso comercial,
-sin atribución obligatoria). Igual dejamos los créditos acá por prolijidad.
+Las imágenes actuales son **ilustraciones vectoriales creadas para el proyecto**, con los colores
+de la marca y el estilo "vista de cámara con detección". No usan fotos de terceros, así que no
+requieren licencias ni créditos.
 
-## Cómo agregarlas (una sola vez)
+| Archivo | Dónde se usa | Qué muestra |
+|---|---|---|
+| `portada` | Portada (y `compartir.jpg` para redes) | Analista en una sala de monitoreo con 6 pantallas |
+| `camaras` | Páginas de cada servicio | Dos cámaras de seguridad con su campo de visión |
+| `supermercado` | Sectores: Supermercados | Góndola, cliente con carro y "zona sensible" |
+| `comercio` | Sectores: Comercios minoristas | Perchero, estantes y caja vigilada |
+| `deposito` | Sectores: Depósitos y logística | Racks, autoelevador y "faltante detectado" |
+| `industria` | Sectores: Industria | Máquina, cinta transportadora y control de casco |
+| `autoservicio` | Sectores: Autoservicios | Heladera de bebidas, estante y cliente con canasto |
+| `oficina` | Sectores: Oficinas y empresas | Control de acceso a un área restringida |
 
-1. Abrí cada enlace de la tabla, verificá que **no** diga "Unsplash+" (esas son pagas)
-   y descargala con el botón **Download**. El tamaño "Large" alcanza.
-2. Guardala en `herramientas/imagenes-originales/` con el **nombre de archivo exacto** de la tabla.
-3. Desde la raíz del repositorio ejecutá:
+## Cómo se generan
 
-   ```
-   dotnet run herramientas/optimizar-imagenes.cs
-   ```
+Desde la raíz del repositorio:
 
-   Genera en `src/AnaliticaCritica.Web/wwwroot/img/` dos tamaños en WebP (750 y 1500 px, recorte 3:2)
-   de cada foto, más `compartir.jpg` (1200×630) para cuando se comparte un enlace del sitio.
-4. Volvé a ejecutar el sitio. Las imágenes aparecen solas: mientras un archivo no exista,
-   el sitio simplemente no muestra esa imagen.
+```
+dotnet run herramientas/generar-ilustraciones.cs                                  # 1) dibuja los SVG
+powershell -ExecutionPolicy Bypass -File herramientas/rasterizar-ilustraciones.ps1  # 2) SVG → PNG (con Edge)
+dotnet run herramientas/optimizar-imagenes.cs                                     # 3) PNG → WebP 750/1500 + compartir.jpg
+```
 
-| Archivo | Dónde se usa | Foto | Autor |
-|---|---|---|---|
-| `portada.jpg` | Portada (y genera `compartir.jpg`) | [Hombre frente a varios monitores](https://unsplash.com/photos/a-man-sitting-in-front-of-multiple-monitors-TtMKq3lJm-U) | Tasha Kostyuk |
-| `camaras.jpg` | Páginas de cada servicio | [Dos cámaras de vigilancia en una pared](https://unsplash.com/photos/two-bullet-surveillance-cameras-attached-on-wall-yekGLpc3vro) | Scott Webb |
-| `supermercado.jpg` | Sectores: Supermercados | [Personas comprando en un supermercado](https://unsplash.com/photos/people-shopping-in-a-brightly-lit-supermarket-aisle-Y3OTP6FwocA) | JEaLiFe Pictures |
-| `comercio.jpg` | Sectores: Comercios minoristas | [Interior de una tienda](https://unsplash.com/photos/modern-retail-store-interior-with-display-shelves-and-products-lkDZJL5psKU) | Zooey Li |
-| `deposito.jpg` | Sectores: Depósitos y logística | [Estanterías con cajas en un depósito](https://unsplash.com/photos/tall-shelves-filled-with-cardboard-boxes-in-a-warehouse-aisle-Q8JTZqnNB-o) | Sebastian Schuster |
-| `industria.jpg` | Sectores: Industria | [Interior de una planta industrial](https://unsplash.com/photos/interior-of-large-industrial-factory-SLIFI67jv5k) | Ant Rozetsky |
+- Los SVG quedan en `herramientas/ilustraciones/`: se pueden abrir y editar con Inkscape, Figma o Illustrator.
+- Para cambiar una escena (colores, textos de las etiquetas, posiciones), editá su método en
+  `generar-ilustraciones.cs` y repetí los 3 pasos.
 
-¿Preferís otra foto? Cualquier imagen sirve mientras tenga el nombre de archivo correcto.
-Si la reemplazás, actualizá también la fila de esta tabla.
+## Si prefieren fotos
+
+Cualquier imagen sirve: guardala en `herramientas/imagenes-originales/` con el nombre del archivo
+(`portada.jpg`, `deposito.png`, etc.) y ejecutá solo el paso 3. Opciones:
+
+**a) Fotos libres** de [Unsplash](https://unsplash.com/license) o [Pexels](https://www.pexels.com/license/)
+(verificar que no sean "Unsplash+", que son pagas).
+
+**b) Fotos generadas con IA** (Copilot Designer, Adobe Firefly, DALL·E, Midjourney). Indicaciones sugeridas,
+en inglés porque estos generadores funcionan mejor así:
+
+| Archivo | Indicación |
+|---|---|
+| `portada` | `Security analyst seen from behind in a modern dark monitoring room, wall of six CCTV screens showing retail store footage with cyan detection boxes, navy blue lighting, photorealistic, 3:2` |
+| `camaras` | `Two white bullet CCTV security cameras mounted on a light grey concrete wall, soft daylight, clean minimal composition, photorealistic, 3:2` |
+| `supermercado` | `Supermarket aisle with stocked shelves and a shopper with a cart, seen from a ceiling security camera angle, bright and clean, photorealistic, 3:2` |
+| `comercio` | `Modern small retail clothing store interior with racks and a checkout counter, seen from a ceiling security camera, bright, photorealistic, 3:2` |
+| `deposito` | `Warehouse with tall pallet racks full of cardboard boxes and a forklift, wide angle from a security camera, photorealistic, 3:2` |
+| `industria` | `Factory floor with a machine, conveyor belt and a worker wearing a yellow hard hat, security camera perspective, photorealistic, 3:2` |
+
+Revisá cada resultado antes de usarlo (manos, textos o logos deformados son típicos de la IA)
+y confirmá que la herramienta permite uso comercial.
