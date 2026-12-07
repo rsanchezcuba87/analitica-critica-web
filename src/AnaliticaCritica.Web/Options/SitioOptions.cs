@@ -12,6 +12,17 @@ public class SitioOptions
     public string Nombre { get; set; } = "Analítica Crítica";
     public string Eslogan { get; set; } = "";
 
+    /// <summary>Dirección pública del sitio, sin barra final. Se usa en URLs canónicas y sitemap.</summary>
+    public string UrlBase { get; set; } = "";
+    public string Ciudad { get; set; } = "";
+
+    /// <summary>Imagen que aparece al compartir un enlace en WhatsApp, LinkedIn, etc. (1200×630).</summary>
+    public string ImagenCompartir { get; set; } = "";
+
+    /// <summary>Convierte una ruta ("/servicios") en URL absoluta ("https://.../servicios").</summary>
+    public string UrlAbsoluta(string ruta) =>
+        ruta.StartsWith("http") ? ruta : $"{UrlBase.TrimEnd('/')}/{ruta.TrimStart('/')}";
+
     /// <summary>Número en formato internacional, solo dígitos (ej.: 598XXXXXXXX).</summary>
     public string WhatsAppNumero { get; set; } = "";
     public string WhatsAppMensaje { get; set; } = "";

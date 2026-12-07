@@ -3,6 +3,17 @@
 @{
     var sitio = SitioConfig.Value;
     var titulo = ViewData["Title"] is string t ? $"{t} | {sitio.Nombre}" : $"{sitio.Nombre} | {sitio.Eslogan}";
+    var descripcion = ViewData["Description"] as string ?? sitio.Eslogan;
+    var noIndex = ViewData["NoIndex"] is true;
+
+    // URL canónica: la dirección "oficial" de la página, sin parámetros (?servicio=...).
+    // Evita que Google vea /contacto y /contacto?servicio=x como páginas duplicadas.
+    var canonica = sitio.UrlAbsoluta(Context.Request.Path.Value?.ToLowerInvariant() ?? "/");
+    var imagen = sitio.UrlAbsoluta(ViewData["Imagen"] as string ?? sitio.ImagenCompartir);
+
+    // Datos estructurados: la empresa en todas las páginas + los que agregue cada vista.
+    var jsonLd = new List<object> { DatosEstructurados.Empresa(sitio) };
+    if (ViewData["JsonLd"] is IEnumerable<object> extra) jsonLd.AddRange(extra);
 }
 <!DOCTYPE html>
 <html lang="es-UY">
@@ -10,13 +21,34 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@titulo</title>
-    @if (ViewData["Description"] is string descripcion)
+    <meta name="description" content="@descripcion" />
+    @if (noIndex)
     {
-        <meta name="description" content="@descripcion" />
+        <meta name="robots" content="noindex, follow" />
     }
+    else
+    {
+        <link rel="canonical" href="@canonica" />
+    }
+
+    @* Open Graph: cómo se ve el enlace al compartirlo en WhatsApp, LinkedIn, Facebook... *@
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_UY" />
+    <meta property="og:site_name" content="@sitio.Nombre" />
+    <meta property="og:title" content="@titulo" />
+    <meta property="og:description" content="@descripcion" />
+    <meta property="og:url" content="@canonica" />
+    <meta property="og:image" content="@imagen" />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <meta name="theme-color" content="#0b1f3a" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @foreach (var bloque in jsonLd)
+    {
+        <script type="application/ld+json">@Html.Raw(DatosEstructurados.Serializar(bloque))</script>
+    }
     @await RenderSectionAsync("Head", required: false)
 </head>
 <body>

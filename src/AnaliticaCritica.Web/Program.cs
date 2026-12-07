@@ -61,6 +61,23 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();                     // obliga a usar HTTPS en visitas futuras
 }
 
+// Cabeceras de seguridad en todas las respuestas (un "middleware" escrito en línea).
+app.Use(async (contexto, siguiente) =>
+{
+    var h = contexto.Response.Headers;
+    // CSP: el navegador solo carga scripts, estilos e imágenes de nuestro propio dominio.
+    // Si alguien lograra inyectar un <script> externo, el navegador lo bloquea.
+    h.ContentSecurityPolicy =
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; " +
+        "font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; " +
+        "object-src 'none'; frame-ancestors 'none'";
+    h.XContentTypeOptions = "nosniff";                       // no "adivinar" tipos de archivo
+    h.XFrameOptions = "DENY";                                // nadie puede meter el sitio en un iframe
+    h["Referrer-Policy"] = "strict-origin-when-cross-origin"; // no filtrar URLs completas a otros sitios
+    h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+    await siguiente();
+});
+
 // 404, 429, etc.: muestra nuestra página de error manteniendo el código HTTP correcto.
 app.UseStatusCodePagesWithReExecute("/error/{0}");
 

@@ -1,8 +1,16 @@
 @model ServicioDetalleViewModel
+@inject IOptions<SitioOptions> SitioConfig
 @{
     var s = Model.Servicio;
+    var sitio = SitioConfig.Value;
+    var ruta = $"/servicios/{s.Slug}";
     ViewData["Title"] = s.Titulo;
     ViewData["Description"] = s.Resumen;
+    ViewData["JsonLd"] = new object[]
+    {
+        DatosEstructurados.Servicio(sitio, s, sitio.UrlAbsoluta(ruta)),
+        DatosEstructurados.Migas(sitio, ("Inicio", "/"), ("Servicios", "/servicios"), (s.Titulo, ruta))
+    };
 }
 
 <section class="encabezado">
