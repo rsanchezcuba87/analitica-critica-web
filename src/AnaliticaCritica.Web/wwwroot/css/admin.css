@@ -1,0 +1,58 @@
+/* Panel de administración: se carga solo en las páginas del panel. Reutiliza variables de site.css. */
+.admin { background: var(--color-fondo-alt); }
+.admin-cabecera { background: var(--color-primario); color: #fff; }
+.admin-cabecera__fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; padding-block: 0.5rem; }
+.admin-marca { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-weight: 800; }
+.admin-marca .logo-icono { width: 34px; height: 28px; }
+.admin-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; font-size: 0.95rem; }
+.admin-menu a { color: #fff; text-decoration: none; }
+.admin-menu a:hover { color: var(--color-acento); }
+.admin-salir { margin: 0; }
+.admin-salir button { font: inherit; background: none; border: 1px solid rgb(255 255 255 / 0.5); color: #fff; border-radius: 999px; padding: 0.25rem 0.9rem; cursor: pointer; }
+.admin-contenido { padding-block: 2rem 4rem; }
+.admin-contenido h1 { font-size: 1.75rem; }
+
+.admin-caja { background: #fff; border: 1px solid var(--color-borde); border-radius: var(--radio); padding: 1.75rem; }
+.admin-caja--angosta { max-width: 28rem; margin: 2rem auto; }
+.admin-ayuda { color: var(--color-texto-suave); font-size: 0.95rem; }
+.aviso { background: #e7f7ee; border: 1px solid #3bb273; color: #1d6b40; padding: 0.75rem 1rem; border-radius: 0.5rem; }
+
+/* Encabezado de página con acciones */
+.admin-titulo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.admin-titulo h1 { margin: 0; }
+
+/* Tarjetas de resumen */
+.resumen { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin-bottom: 2rem; }
+.resumen a { display: block; background: #fff; border: 1px solid var(--color-borde); border-radius: var(--radio); padding: 1.25rem; text-decoration: none; color: var(--color-texto); }
+.resumen strong { display: block; font-size: 2rem; color: var(--color-primario); line-height: 1.1; }
+
+/* Tablas */
+.tabla-envoltura { overflow-x: auto; background: #fff; border: 1px solid var(--color-borde); border-radius: var(--radio); }
+.tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tabla th, .tabla td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-borde); vertical-align: top; }
+.tabla th { background: var(--color-fondo-alt); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-texto-suave); }
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla .no-leido td { font-weight: 700; }
+.tabla .vacia { text-align: center; color: var(--color-texto-suave); padding: 2rem; }
+
+/* Etiquetas de estado */
+.estado { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.estado--nuevo { background: #e0f7fc; color: #0e6f87; }
+.estado--leido { background: var(--color-fondo-alt); color: var(--color-texto-suave); }
+.estado--inactivo { background: #fdecea; color: #a12a20; }
+
+/* Filtros y paginación */
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.filtros a { padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--color-borde); background: #fff; text-decoration: none; color: var(--color-texto); font-size: 0.9rem; }
+.filtros a[aria-current="page"] { background: var(--color-primario); border-color: var(--color-primario); color: #fff; }
+.paginacion { display: flex; gap: 1rem; justify-content: space-between; align-items: center; margin-top: 1rem; font-size: 0.9rem; }
+
+/* Detalle */
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0 0 1.5rem; }
+.ficha dt { font-weight: 700; color: var(--color-texto-suave); }
+.ficha dd { margin: 0; }
+.mensaje { white-space: pre-wrap; background: var(--color-fondo-alt); border-radius: 0.5rem; padding: 1rem 1.25rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1.5rem; }
+.acciones form { margin: 0; }
+.boton--chico { padding: 0.5rem 1rem; font-size: 0.9rem; }
+.boton--peligro { background: #c62828; color: #fff; }

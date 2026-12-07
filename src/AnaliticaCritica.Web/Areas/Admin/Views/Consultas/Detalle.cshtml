@@ -1,0 +1,31 @@
+@model Contacto
+@{
+    ViewData["Title"] = $"Consulta de {Model.Nombre}";
+    var asunto = Uri.EscapeDataString("Re: tu consulta a Analítica Crítica");
+    var telefonoWa = new string((Model.Telefono ?? "").Where(char.IsDigit).ToArray());
+}
+<p><a href="/admin/consultas">← Volver a consultas</a></p>
+<div class="admin-caja">
+    <h1>@Model.Nombre</h1>
+    <dl class="ficha">
+        <dt>Fecha</dt><dd>@HoraLocal.Formatear(Model.FechaUtc)</dd>
+        <dt>Empresa</dt><dd>@(Model.Empresa ?? "—")</dd>
+        <dt>Email</dt><dd><a href="mailto:@Model.Email?subject=@asunto">@Model.Email</a></dd>
+        <dt>Teléfono</dt><dd>@(Model.Telefono ?? "—")</dd>
+        <dt>Servicio</dt><dd>@(Model.Servicio?.Titulo ?? "—")</dd>
+    </dl>
+    <div class="mensaje">@Model.Mensaje</div>
+
+    <div class="acciones">
+        <a class="boton boton--acento boton--chico" href="mailto:@Model.Email?subject=@asunto">Responder por email</a>
+        @if (telefonoWa.Length >= 8)
+        {
+            <a class="boton boton--whatsapp boton--chico" href="https://wa.me/@telefonoWa" target="_blank" rel="noopener">WhatsApp</a>
+        }
+        <form asp-action="CambiarEstado" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" name="leido" value="false" />
+            <button type="submit" class="boton boton--secundario boton--chico">Marcar como no leída</button>
+        </form>
+        <a class="boton boton--peligro boton--chico" href="/admin/consultas/@Model.Id/eliminar">Eliminar</a>
+    </div>
+</div>

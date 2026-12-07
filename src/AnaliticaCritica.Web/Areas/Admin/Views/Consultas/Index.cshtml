@@ -1,0 +1,29 @@
+@model List<Contacto>
+@{
+    ViewData["Title"] = "Consultas";
+    var filtro = (string)ViewData["Filtro"]!;
+    int pagina = (int)ViewData["Pagina"]!, paginas = (int)ViewData["Paginas"]!;
+    var opciones = new[] { ("todas", "Todas"), ("nuevas", "Sin leer"), ("leidas", "Leídas") };
+}
+<div class="admin-titulo">
+    <h1>Consultas</h1>
+    <span>@ViewData["TotalFiltro"] en total</span>
+</div>
+
+<nav class="filtros" aria-label="Filtrar consultas">
+    @foreach (var (valor, texto) in opciones)
+    {
+        <a href="?filtro=@valor" aria-current="@(valor == filtro ? "page" : null)">@texto</a>
+    }
+</nav>
+
+<partial name="_TablaConsultas" model="Model" />
+
+@if (paginas > 1)
+{
+    <nav class="paginacion" aria-label="Páginas">
+        @if (pagina > 1) { <a href="?filtro=@filtro&pagina=@(pagina - 1)">← Anteriores</a> } else { <span></span> }
+        <span>Página @pagina de @paginas</span>
+        @if (pagina < paginas) { <a href="?filtro=@filtro&pagina=@(pagina + 1)">Siguientes →</a> } else { <span></span> }
+    </nav>
+}

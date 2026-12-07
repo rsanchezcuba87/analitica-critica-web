@@ -1,0 +1,26 @@
+@model IngresarFormulario
+@{
+    ViewData["Title"] = "Ingresar";
+    Layout = "_LayoutAdmin";
+}
+<div class="admin-caja admin-caja--angosta">
+    <h1>Ingresar al panel</h1>
+    <form asp-controller="Cuenta" asp-action="Ingresar" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="formulario">
+        <div asp-validation-summary="ModelOnly" class="formulario__resumen"></div>
+        <div class="campo">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" autocomplete="username" required autofocus />
+            <span asp-validation-for="Email" class="campo__error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" autocomplete="current-password" required />
+            <span asp-validation-for="Password" class="campo__error"></span>
+        </div>
+        <div class="campo campo--check">
+            <input asp-for="Recordarme" />
+            <label asp-for="Recordarme"></label>
+        </div>
+        <button type="submit" class="boton boton--acento">Ingresar</button>
+    </form>
+</div>

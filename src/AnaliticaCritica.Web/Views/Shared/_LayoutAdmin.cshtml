@@ -1,0 +1,45 @@
+@inject IOptions<SitioOptions> SitioConfig
+@{
+    var sitio = SitioConfig.Value;
+    var autenticado = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@ViewData["Title"] · Panel @sitio.Nombre</title>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin">
+    <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
+    <header class="admin-cabecera">
+        <div class="contenedor admin-cabecera__fila">
+            <a class="admin-marca" href="/admin"><partial name="_LogoIcono" /> Panel</a>
+            @if (autenticado)
+            {
+                <nav class="admin-menu" aria-label="Panel">
+                    <a href="/admin">Inicio</a>
+                    <a href="/admin/consultas">Consultas</a>
+                    <a href="/admin/servicios">Servicios</a>
+                    <a href="/cuenta/cambiar-clave">Contraseña</a>
+                    <a href="/" target="_blank" rel="noopener">Ver sitio ↗</a>
+                    <form asp-controller="Cuenta" asp-action="Salir" method="post" class="admin-salir">
+                        <button type="submit">Salir</button>
+                    </form>
+                </nav>
+            }
+        </div>
+    </header>
+    <main id="contenido" class="contenedor admin-contenido">
+        @if (TempData["Aviso"] is string aviso)
+        {
+            <p class="aviso" role="status">@aviso</p>
+        }
+        @RenderBody()
+    </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+@model List<Contacto>
+@{
+    ViewData["Title"] = "Inicio";
+}
+<div class="admin-titulo"><h1>Hola 👋</h1></div>
+
+<div class="resumen">
+    <a href="/admin/consultas?filtro=nuevas"><strong>@ViewData["SinLeer"]</strong> consultas sin leer</a>
+    <a href="/admin/consultas"><strong>@ViewData["Total"]</strong> consultas en total</a>
+    <a href="/admin/servicios"><strong>@ViewData["ServiciosActivos"]</strong> servicios publicados</a>
+</div>
+
+<h2>Últimas consultas</h2>
+<partial name="_TablaConsultas" model="Model" />

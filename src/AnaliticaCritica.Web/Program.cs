@@ -2,6 +2,7 @@ using AnaliticaCritica.Web.Data;
 using System.Threading.RateLimiting;
 using AnaliticaCritica.Web.Options;
 using AnaliticaCritica.Web.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -32,14 +33,52 @@ builder.Services.AddScoped<CatalogoService>();
 builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection(SmtpOptions.Seccion));
 builder.Services.AddScoped<IEnviadorCorreo, EnviadorCorreo>();
 
-// Límite anti-abuso del formulario: 5 envíos cada 10 minutos por dirección IP.
+// Límites anti-abuso por dirección IP: formulario (5 cada 10 min) e inicio de sesión (10 cada 5 min).
 builder.Services.AddRateLimiter(o =>
 {
     o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     o.AddPolicy("contacto", ctx => RateLimitPartition.GetFixedWindowLimiter(
         ctx.Connection.RemoteIpAddress?.ToString() ?? "desconocida",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(10) }));
+    o.AddPolicy("login", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "desconocida",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(5) }));
 });
+
+// ---- Usuarios e inicio de sesión (ASP.NET Identity) ----
+builder.Services.Configure<AdminOptions>(builder.Configuration.GetSection(AdminOptions.Seccion));
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(o =>
+    {
+        // Contraseñas largas en vez de reglas raras: 12+ caracteres es más seguro y más fácil de recordar.
+        o.Password.RequiredLength = 12;
+        o.Password.RequireNonAlphanumeric = false;
+        o.Password.RequireUppercase = false;
+        o.Password.RequireDigit = false;
+        // Bloqueo: 5 intentos fallidos → cuenta bloqueada 15 minutos (frena a quien prueba contraseñas).
+        o.Lockout.MaxFailedAccessAttempts = 5;
+        o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+        o.User.RequireUniqueEmail = true;
+    })
+    .AddEntityFrameworkStores<AppDbContext>() // usuarios y roles se guardan en nuestra base
+    .AddDefaultTokenProviders();
+
+// La "cookie de sesión": la que recuerda que ya iniciaste sesión.
+builder.Services.ConfigureApplicationCookie(o =>
+{
+    o.LoginPath = "/cuenta/ingresar";        // adónde mandar a quien no inició sesión
+    o.LogoutPath = "/cuenta/salir";
+    o.AccessDeniedPath = "/cuenta/ingresar";
+    o.Cookie.Name = "ac_sesion";
+    o.Cookie.HttpOnly = true;                // JavaScript no puede leerla (protege contra robo por XSS)
+    o.Cookie.SameSite = SameSiteMode.Strict; // no se envía desde otros sitios (protege contra CSRF)
+    o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest; // en producción (HTTPS) viaja solo cifrada
+    o.ExpireTimeSpan = TimeSpan.FromHours(8);
+    o.SlidingExpiration = true;              // se renueva mientras uses el panel
+});
+
+// Política de autorización: el panel exige el rol "Admin".
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("Administrador", p => p.RequireRole(InicializadorAdmin.Rol));
 
 // URLs en minúscula (/servicios en vez de /Servicios): mejor para SEO.
 builder.Services.AddRouting(o => o.LowercaseUrls = true);
@@ -53,6 +92,9 @@ if (app.Environment.IsDevelopment())
     using var scope = app.Services.CreateScope();
     scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
 }
+
+// Crea el rol Admin y el primer administrador si todavía no existen.
+await InicializadorAdmin.EjecutarAsync(app.Services);
 
 // ---- 2) Pipeline: pasos por los que pasa cada pedido HTTP, en orden ----
 if (!app.Environment.IsDevelopment())
@@ -84,7 +126,8 @@ app.UseStatusCodePagesWithReExecute("/error/{0}");
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseRateLimiter();
-app.UseAuthorization();
+app.UseAuthentication(); // ¿quién sos? (lee la cookie de sesión)
+app.UseAuthorization();  // ¿tenés permiso? (revisa [Authorize] y las políticas)
 
 app.MapStaticAssets();
 

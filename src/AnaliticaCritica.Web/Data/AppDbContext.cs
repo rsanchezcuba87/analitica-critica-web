@@ -1,4 +1,6 @@
 using AnaliticaCritica.Web.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace AnaliticaCritica.Web.Data;
@@ -6,8 +8,9 @@ namespace AnaliticaCritica.Web.Data;
 /// <summary>
 /// El DbContext representa la base de datos dentro de C#.
 /// Cada DbSet es una tabla; se usa para consultar (LINQ) y guardar cambios.
+/// Hereda de IdentityDbContext, que agrega las tablas de usuarios y roles (AspNetUsers, AspNetRoles...).
 /// </summary>
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityDbContext<IdentityUser>(options)
 {
     // El nombre de la propiedad es el nombre de la tabla.
     public DbSet<Servicio> Servicios => Set<Servicio>();
@@ -21,6 +24,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     /// </summary>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Primero la configuración de Identity (sus tablas y claves); después la nuestra.
+        base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<Servicio>(e =>
         {
             e.Property(s => s.Slug).HasMaxLength(100);

@@ -1,0 +1,28 @@
+@model CambiarClaveFormulario
+@{
+    ViewData["Title"] = "Cambiar contraseña";
+    Layout = "_LayoutAdmin";
+}
+<div class="admin-caja admin-caja--angosta">
+    <h1>Cambiar contraseña</h1>
+    <p class="admin-ayuda">Usá al menos 12 caracteres. Una frase de varias palabras es fácil de recordar y difícil de adivinar.</p>
+    <form asp-controller="Cuenta" asp-action="CambiarClave" method="post" class="formulario">
+        <div asp-validation-summary="ModelOnly" class="formulario__resumen"></div>
+        <div class="campo">
+            <label asp-for="Actual"></label>
+            <input asp-for="Actual" autocomplete="current-password" required />
+            <span asp-validation-for="Actual" class="campo__error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Nueva"></label>
+            <input asp-for="Nueva" autocomplete="new-password" required minlength="12" />
+            <span asp-validation-for="Nueva" class="campo__error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Repetir"></label>
+            <input asp-for="Repetir" autocomplete="new-password" required minlength="12" />
+            <span asp-validation-for="Repetir" class="campo__error"></span>
+        </div>
+        <button type="submit" class="boton boton--acento">Guardar</button>
+    </form>
+</div>
