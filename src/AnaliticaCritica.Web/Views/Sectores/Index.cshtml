@@ -17,7 +17,14 @@
         <ul class="sectores sectores--grande">
             @foreach (var sector in Model)
             {
-                <li id="@sector.Slug" class="sector"><h2>@sector.Nombre</h2><p>@sector.Descripcion</p></li>
+                <li id="@sector.Slug" class="sector">
+                    @if (sector.Imagen is not null)
+                    {
+                        <imagen-web nombre="@sector.Imagen" alt="@sector.Nombre" sizes="(min-width: 900px) 33vw, 100vw" class="sector__imagen" />
+                    }
+                    <h2>@sector.Nombre</h2>
+                    <p>@sector.Descripcion</p>
+                </li>
             }
         </ul>
     </div>

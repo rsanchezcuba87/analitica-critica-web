@@ -493,3 +493,6 @@ $RECYCLE.BIN/
 
 # Correos guardados en disco cuando no hay SMTP configurado
 App_Data/
+
+# Fotos originales (pesadas): solo se versionan las optimizadas de wwwroot/img
+herramientas/imagenes-originales/

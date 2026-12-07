@@ -79,17 +79,17 @@ public static class DatosIniciales
 
     public static readonly Sector[] Sectores =
     [
-        new() { Id = 1, Orden = 1, Slug = "supermercados", Nombre = "Supermercados",
+        new() { Id = 1, Orden = 1, Slug = "supermercados", Nombre = "Supermercados", Imagen = "supermercado",
                 Descripcion = "Alto flujo de clientes, muchas cajas y mercadería de alta rotación." },
         new() { Id = 2, Orden = 2, Slug = "autoservicios", Nombre = "Autoservicios",
                 Descripcion = "Equipos chicos que no pueden mirar todo: nosotros cubrimos ese hueco." },
-        new() { Id = 3, Orden = 3, Slug = "comercios-minoristas", Nombre = "Comercios minoristas",
+        new() { Id = 3, Orden = 3, Slug = "comercios-minoristas", Nombre = "Comercios minoristas", Imagen = "comercio",
                 Descripcion = "Tiendas, farmacias y locales donde cada producto perdido pesa en el margen." },
-        new() { Id = 4, Orden = 4, Slug = "depositos-y-logistica", Nombre = "Depósitos y logística",
+        new() { Id = 4, Orden = 4, Slug = "depositos-y-logistica", Nombre = "Depósitos y logística", Imagen = "deposito",
                 Descripcion = "Control de ingresos, despachos y movimientos de stock." },
         new() { Id = 5, Orden = 5, Slug = "oficinas-y-empresas", Nombre = "Oficinas y empresas",
                 Descripcion = "Accesos, áreas restringidas y uso de equipamiento." },
-        new() { Id = 6, Orden = 6, Slug = "industria", Nombre = "Industria",
+        new() { Id = 6, Orden = 6, Slug = "industria", Nombre = "Industria", Imagen = "industria",
                 Descripcion = "Procesos, seguridad operativa y resguardo de insumos." }
     ];
 }

@@ -35,6 +35,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(s => s.Slug).HasMaxLength(100);
             e.Property(s => s.Nombre).HasMaxLength(100);
             e.Property(s => s.Descripcion).HasMaxLength(500);
+            e.Property(s => s.Imagen).HasMaxLength(100);
             e.HasIndex(s => s.Slug).IsUnique();
             e.HasData(DatosIniciales.Sectores);
         });

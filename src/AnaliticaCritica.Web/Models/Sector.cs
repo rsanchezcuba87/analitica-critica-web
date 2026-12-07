@@ -8,4 +8,7 @@ public class Sector
     public string Nombre { get; set; } = "";
     public string Descripcion { get; set; } = "";
     public int Orden { get; set; }
+
+    /// <summary>Nombre base de la imagen en wwwroot/img (ej.: "deposito"). Opcional.</summary>
+    public string? Imagen { get; set; }
 }

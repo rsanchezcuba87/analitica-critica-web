@@ -75,6 +75,10 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Imagen")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Nombre")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -100,6 +104,7 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         {
                             Id = 1,
                             Descripcion = "Alto flujo de clientes, muchas cajas y mercadería de alta rotación.",
+                            Imagen = "supermercado",
                             Nombre = "Supermercados",
                             Orden = 1,
                             Slug = "supermercados"
@@ -116,6 +121,7 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         {
                             Id = 3,
                             Descripcion = "Tiendas, farmacias y locales donde cada producto perdido pesa en el margen.",
+                            Imagen = "comercio",
                             Nombre = "Comercios minoristas",
                             Orden = 3,
                             Slug = "comercios-minoristas"
@@ -124,6 +130,7 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         {
                             Id = 4,
                             Descripcion = "Control de ingresos, despachos y movimientos de stock.",
+                            Imagen = "deposito",
                             Nombre = "Depósitos y logística",
                             Orden = 4,
                             Slug = "depositos-y-logistica"
@@ -140,6 +147,7 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         {
                             Id = 6,
                             Descripcion = "Procesos, seguridad operativa y resguardo de insumos.",
+                            Imagen = "industria",
                             Nombre = "Industria",
                             Orden = 6,
                             Slug = "industria"
