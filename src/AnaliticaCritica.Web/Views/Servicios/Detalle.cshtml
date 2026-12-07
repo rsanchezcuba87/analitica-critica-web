@@ -1,0 +1,58 @@
+@model ServicioDetalleViewModel
+@{
+    var s = Model.Servicio;
+    ViewData["Title"] = s.Titulo;
+    ViewData["Description"] = s.Resumen;
+}
+
+<section class="encabezado">
+    <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación">
+            <ol>
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/servicios">Servicios</a></li>
+                <li aria-current="page">@s.Titulo</li>
+            </ol>
+        </nav>
+        <h1>@s.Titulo</h1>
+        <p class="encabezado__bajada">@s.Resumen</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="contenedor dos-columnas dos-columnas--texto">
+        <div class="texto">
+            <h2>En qué consiste</h2>
+            <p>@s.Descripcion</p>
+            <h2>Cómo lo trabajamos</h2>
+            <ol>
+                <li>Relevamos tu situación y las cámaras disponibles.</li>
+                <li>Definimos objetivos, zonas y horarios a analizar.</li>
+                <li>Analizamos imágenes en vivo o grabadas, según el caso.</li>
+                <li>Te entregamos alertas e informes con evidencia y recomendaciones.</li>
+            </ol>
+        </div>
+        <aside class="caja-cta">
+            <h2>¿Te interesa este servicio?</h2>
+            <p>Contanos tu caso y te enviamos una propuesta.</p>
+            <a class="boton boton--acento" href="/contacto?servicio=@s.Slug">Solicitar propuesta</a>
+        </aside>
+    </div>
+</section>
+
+@if (Model.OtrosServicios.Count > 0)
+{
+    <section class="seccion seccion--alt">
+        <div class="contenedor">
+            <h2>Otros servicios</h2>
+            <div class="tarjetas">
+                @foreach (var otro in Model.OtrosServicios)
+                {
+                    <partial name="_TarjetaServicio" model="otro" />
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<partial name="_BandaContacto" />

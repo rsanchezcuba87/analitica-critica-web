@@ -10,6 +10,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>@titulo</title>
+    @if (ViewData["Description"] is string descripcion)
+    {
+        <meta name="description" content="@descripcion" />
+    }
     <meta name="theme-color" content="#0b1f3a" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script src="~/js/site.js" asp-append-version="true" defer></script>
@@ -35,12 +39,12 @@
 
             <nav id="menu-principal" class="menu" aria-label="Principal">
                 <ul class="menu__lista">
-                    <li><a href="/#servicios">Servicios</a></li>
+                    <li><a href="/servicios">Servicios</a></li>
                     <li><a href="/#como-funciona">Cómo funciona</a></li>
-                    <li><a href="/#sectores">Sectores</a></li>
-                    <li><a href="/#contacto">Contacto</a></li>
+                    <li><a href="/sectores">Sectores</a></li>
+                    <li><a href="/contacto">Contacto</a></li>
                 </ul>
-                <a class="boton boton--acento menu__cta" href="/#contacto">Pedir diagnóstico</a>
+                <a class="boton boton--acento menu__cta" href="/contacto">Pedir diagnóstico</a>
             </nav>
         </div>
     </header>
@@ -68,7 +72,7 @@
                 <h2 class="pie__titulo">Seguinos</h2>
                 <ul class="pie__lista">
                     <li><a href="@sitio.Instagram" target="_blank" rel="noopener">Instagram</a></li>
-                    <li><a asp-controller="Home" asp-action="Privacy">Política de privacidad</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacidad">Política de privacidad</a></li>
                 </ul>
             </div>
         </div>

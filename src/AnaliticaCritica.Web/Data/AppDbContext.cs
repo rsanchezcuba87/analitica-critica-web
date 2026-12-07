@@ -13,6 +13,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Servicio> Servicios => Set<Servicio>();
     public DbSet<Sector> Sectores => Set<Sector>();
     public DbSet<Contacto> Contactos => Set<Contacto>();
+    public DbSet<Testimonio> Testimonios => Set<Testimonio>();
 
     /// <summary>
     /// "Fluent API": reglas que no se deducen solas de las clases
@@ -53,6 +54,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
              .WithMany()
              .HasForeignKey(c => c.ServicioId)
              .OnDelete(DeleteBehavior.SetNull);
+        });
+
+        modelBuilder.Entity<Testimonio>(e =>
+        {
+            e.Property(t => t.Autor).HasMaxLength(100);
+            e.Property(t => t.Cargo).HasMaxLength(100);
+            e.Property(t => t.Empresa).HasMaxLength(150);
+            e.Property(t => t.Texto).HasMaxLength(600);
+            e.HasData(DatosIniciales.Testimonios);
         });
     }
 }

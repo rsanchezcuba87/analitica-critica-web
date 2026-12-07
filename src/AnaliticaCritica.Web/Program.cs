@@ -22,6 +22,10 @@ builder.Services.Configure<Microsoft.Extensions.WebEncoders.WebEncoderOptions>(o
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default")));
 
+// Nuestros propios servicios. "Scoped" = una instancia por pedido HTTP
+// (igual que el DbContext que usa adentro).
+builder.Services.AddScoped<AnaliticaCritica.Web.Services.CatalogoService>();
+
 // URLs en minúscula (/servicios en vez de /Servicios): mejor para SEO.
 builder.Services.AddRouting(o => o.LowercaseUrls = true);
 
@@ -38,22 +42,20 @@ if (app.Environment.IsDevelopment())
 // ---- 2) Pipeline: pasos por los que pasa cada pedido HTTP, en orden ----
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+    app.UseExceptionHandler("/error"); // error 500 → página amigable (sin detalles técnicos)
+    app.UseHsts();                     // obliga a usar HTTPS en visitas futuras
 }
+
+// 404, 429, etc.: muestra nuestra página de error manteniendo el código HTTP correcto.
+app.UseStatusCodePagesWithReExecute("/error/{0}");
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
 app.UseAuthorization();
 
 app.MapStaticAssets();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
-    .WithStaticAssets();
-
+// Rutas por atributo: cada acción declara su URL con [HttpGet("...")].
+app.MapControllers().WithStaticAssets();
 
 app.Run();

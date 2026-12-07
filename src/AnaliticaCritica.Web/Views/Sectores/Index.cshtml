@@ -1,0 +1,26 @@
+@model List<Sector>
+@{
+    ViewData["Title"] = "Sectores: supermercados, comercios, depósitos e industria";
+    ViewData["Description"] = "Analítica de video adaptada a supermercados, autoservicios, comercios minoristas, depósitos, oficinas e industria en Uruguay.";
+}
+
+<section class="encabezado">
+    <div class="contenedor">
+        <span class="etiqueta">Sectores</span>
+        <h1>Analítica de video para cada tipo de negocio</h1>
+        <p class="encabezado__bajada">Cada operación pierde de forma distinta. Adaptamos el análisis a los riesgos de tu sector.</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="contenedor">
+        <ul class="sectores sectores--grande">
+            @foreach (var sector in Model)
+            {
+                <li id="@sector.Slug" class="sector"><h2>@sector.Nombre</h2><p>@sector.Descripcion</p></li>
+            }
+        </ul>
+    </div>
+</section>
+
+<partial name="_BandaContacto" />

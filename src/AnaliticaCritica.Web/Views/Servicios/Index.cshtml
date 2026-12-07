@@ -1,0 +1,24 @@
+@model List<Servicio>
+@{
+    ViewData["Title"] = "Servicios de analítica de video y prevención de pérdidas";
+    ViewData["Description"] = "Análisis de incidentes, monitoreo de puntos calientes, prevención de robo de clientes y empleados, y control del uso de activos para empresas en Uruguay.";
+}
+
+<section class="encabezado">
+    <div class="contenedor">
+        <span class="etiqueta">Servicios</span>
+        <h1>Servicios de analítica de video</h1>
+        <p class="encabezado__bajada">Elegí el servicio según el problema que querés resolver. Todos se adaptan a tus cámaras y a tu operación.</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="contenedor tarjetas">
+        @foreach (var servicio in Model)
+        {
+            <partial name="_TarjetaServicio" model="servicio" />
+        }
+    </div>
+</section>
+
+<partial name="_BandaContacto" />

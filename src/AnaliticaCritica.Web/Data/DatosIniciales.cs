@@ -55,6 +55,28 @@ public static class DatosIniciales
         }
     ];
 
+    // ⚠ PROVISORIOS: reemplazar por testimonios reales (con autorización del cliente)
+    // antes de publicar. Se editan desde el panel de administración (etapa 2).
+    public static readonly Testimonio[] Testimonios =
+    [
+        new()
+        {
+            Id = 1, Orden = 1,
+            Autor = "[PROVISORIO] Nombre del cliente",
+            Cargo = "Gerente de operaciones",
+            Empresa = "Cadena de supermercados (ejemplo)",
+            Texto = "[Texto de ejemplo] En pocas semanas identificamos el origen de faltantes que veníamos arrastrando hace meses. Los informes son claros y nos ayudaron a cambiar procesos."
+        },
+        new()
+        {
+            Id = 2, Orden = 2,
+            Autor = "[PROVISORIO] Nombre del cliente",
+            Cargo = "Encargado de depósito",
+            Empresa = "Empresa de logística (ejemplo)",
+            Texto = "[Texto de ejemplo] Ahora sabemos qué pasa en los despachos fuera de horario. El equipo responde rápido y adapta el servicio a nuestra operación."
+        }
+    ];
+
     public static readonly Sector[] Sectores =
     [
         new() { Id = 1, Orden = 1, Slug = "supermercados", Nombre = "Supermercados",

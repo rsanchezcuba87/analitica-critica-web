@@ -1,5 +1,6 @@
+@model InicioViewModel
 @{
-    // Sin "Title": el layout usa "Analítica Crítica | eslogan" en la portada.
+    ViewData["Description"] = "Analítica de video y monitoreo de cámaras para comercios y empresas en Uruguay. Detectamos robos, faltantes y mal uso de activos con analistas especializados 24/7.";
 }
 
 <section class="portada">
@@ -11,22 +12,115 @@
             para detectar robos, faltantes y errores operativos antes de que se vuelvan costumbre.
         </p>
         <div class="portada__acciones">
-            <a class="boton boton--acento" href="#contacto">Pedir un diagnóstico</a>
-            <a class="boton boton--contorno" href="#servicios">Ver servicios</a>
+            <a class="boton boton--acento" href="/contacto">Pedir un diagnóstico</a>
+            <a class="boton boton--contorno" href="/servicios">Ver servicios</a>
         </div>
     </div>
 </section>
 
-@* Sección de muestra para ver el estilo de las tarjetas. El contenido real llega en el paso 4. *@
-<section id="servicios" class="seccion seccion--alt">
+<section class="seccion" aria-labelledby="t-que-hacemos">
+    <div class="contenedor dos-columnas">
+        <div>
+            <span class="etiqueta">Qué hacemos</span>
+            <h2 id="t-que-hacemos">Las cámaras graban. Nosotros entendemos lo que pasa.</h2>
+            <p>La mayoría de los negocios tiene cámaras, pero nadie tiene tiempo de mirarlas. Las grabaciones
+               se usan solo después de un problema, cuando ya es tarde.</p>
+            <p>Nuestro equipo analiza esas imágenes de forma continua, detecta patrones y te entrega
+               información accionable: qué pasó, dónde, cuándo y cómo evitar que se repita.</p>
+        </div>
+        <ul class="cifras" aria-label="Datos clave">
+            <li><strong>+20</strong><span>años de experiencia en seguridad</span></li>
+            <li><strong>24/7</strong><span>monitoreo con analistas</span></li>
+            <li><strong>En vivo</strong><span>y revisión de grabaciones</span></li>
+            <li><strong>A medida</strong><span>de tu operación y tus cámaras</span></li>
+        </ul>
+    </div>
+</section>
+
+<section id="servicios" class="seccion seccion--alt" aria-labelledby="t-servicios">
     <div class="contenedor">
         <span class="etiqueta">Servicios</span>
-        <h2>Vista previa del diseño</h2>
-        <p class="seccion__intro">Estas tarjetas son provisorias: en el paso 4 se cargan desde la base de datos.</p>
+        <h2 id="t-servicios">Soluciones para cada tipo de pérdida</h2>
+        <p class="seccion__intro">Desde un incidente puntual hasta un programa continuo de prevención.</p>
         <div class="tarjetas">
-            <article class="tarjeta"><h3>Tarjeta de ejemplo</h3><p>Texto breve de descripción.</p></article>
-            <article class="tarjeta"><h3>Tarjeta de ejemplo</h3><p>Texto breve de descripción.</p></article>
-            <article class="tarjeta"><h3>Tarjeta de ejemplo</h3><p>Texto breve de descripción.</p></article>
+            @foreach (var servicio in Model.Servicios)
+            {
+                <partial name="_TarjetaServicio" model="servicio" />
+            }
         </div>
     </div>
 </section>
+
+<section id="como-funciona" class="seccion" aria-labelledby="t-como">
+    <div class="contenedor">
+        <span class="etiqueta">Cómo funciona</span>
+        <h2 id="t-como">Empezar es simple</h2>
+        <ol class="pasos">
+            <li><h3>Diagnóstico</h3><p>Conversamos sobre tu negocio, tus pérdidas y lo que querés controlar.</p></li>
+            <li><h3>Propuesta</h3><p>Usamos tus cámaras actuales o te recomendamos qué ajustar. Definimos zonas, horarios e indicadores.</p></li>
+            <li><h3>Monitoreo y análisis</h3><p>Nuestros analistas siguen los eventos en vivo y revisan grabaciones según lo acordado.</p></li>
+            <li><h3>Informes y mejora</h3><p>Recibís alertas en el momento e informes periódicos con hallazgos y recomendaciones.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section id="sectores" class="seccion seccion--alt" aria-labelledby="t-sectores">
+    <div class="contenedor">
+        <span class="etiqueta">Sectores</span>
+        <h2 id="t-sectores">Trabajamos con negocios como el tuyo</h2>
+        <ul class="sectores">
+            @foreach (var sector in Model.Sectores)
+            {
+                <li class="sector"><h3>@sector.Nombre</h3><p>@sector.Descripcion</p></li>
+            }
+        </ul>
+        <p><a href="/sectores">Ver cómo trabajamos en cada sector →</a></p>
+    </div>
+</section>
+
+@if (Model.Testimonios.Count > 0)
+{
+    <section class="seccion" aria-labelledby="t-testimonios">
+        <div class="contenedor">
+            <span class="etiqueta">Clientes</span>
+            <h2 id="t-testimonios">Lo que dicen quienes ya trabajan con nosotros</h2>
+            <div class="tarjetas">
+                @foreach (var t in Model.Testimonios)
+                {
+                    <figure class="testimonio">
+                        <blockquote>@t.Texto</blockquote>
+                        <figcaption>
+                            <strong>@t.Autor</strong>
+                            <span>@(string.Join(" · ", new[] { t.Cargo, t.Empresa }.Where(x => !string.IsNullOrEmpty(x))))</span>
+                        </figcaption>
+                    </figure>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="seccion seccion--alt" aria-labelledby="t-faq">
+    <div class="contenedor faq">
+        <span class="etiqueta">Preguntas frecuentes</span>
+        <h2 id="t-faq">Antes de empezar</h2>
+        <details>
+            <summary>¿Necesito comprar cámaras nuevas?</summary>
+            <p>No necesariamente. En la mayoría de los casos trabajamos con las cámaras que ya tenés. Si hay zonas sin cobertura o equipos que no alcanzan la calidad necesaria, te lo indicamos en el diagnóstico.</p>
+        </details>
+        <details>
+            <summary>¿En qué se diferencia de una empresa de monitoreo tradicional?</summary>
+            <p>El monitoreo tradicional reacciona a alarmas. Nosotros analizamos comportamientos y procesos para encontrar las causas de las pérdidas, incluso las que no disparan ninguna alarma.</p>
+        </details>
+        <details>
+            <summary>¿Qué pasa con la privacidad de mis empleados y clientes?</summary>
+            <p>Trabajamos con confidencialidad y dentro del marco de la Ley N.º 18.331 de Protección de Datos Personales. El acceso a las imágenes es restringido y se usa solo para los fines acordados.</p>
+        </details>
+        <details>
+            <summary>¿Puedo contratar solo el análisis de un incidente puntual?</summary>
+            <p>Sí. El <a href="/servicios/analisis-de-caso-critico">análisis de caso crítico</a> está pensado justamente para eso, sin necesidad de un contrato continuo.</p>
+        </details>
+    </div>
+</section>
+
+<partial name="_BandaContacto" />

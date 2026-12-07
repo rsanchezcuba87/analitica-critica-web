@@ -247,6 +247,63 @@ namespace AnaliticaCritica.Web.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AnaliticaCritica.Web.Models.Testimonio", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Autor")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Cargo")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Empresa")
+                        .HasMaxLength(150)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Orden")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasMaxLength(600)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Visible")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Testimonios");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Autor = "[PROVISORIO] Nombre del cliente",
+                            Cargo = "Gerente de operaciones",
+                            Empresa = "Cadena de supermercados (ejemplo)",
+                            Orden = 1,
+                            Texto = "[Texto de ejemplo] En pocas semanas identificamos el origen de faltantes que veníamos arrastrando hace meses. Los informes son claros y nos ayudaron a cambiar procesos.",
+                            Visible = true
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Autor = "[PROVISORIO] Nombre del cliente",
+                            Cargo = "Encargado de depósito",
+                            Empresa = "Empresa de logística (ejemplo)",
+                            Orden = 2,
+                            Texto = "[Texto de ejemplo] Ahora sabemos qué pasa en los despachos fuera de horario. El equipo responde rápido y adapta el servicio a nuestra operación.",
+                            Visible = true
+                        });
+                });
+
             modelBuilder.Entity("AnaliticaCritica.Web.Models.Contacto", b =>
                 {
                     b.HasOne("AnaliticaCritica.Web.Models.Servicio", "Servicio")

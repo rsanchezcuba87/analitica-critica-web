@@ -1,0 +1,7 @@
+@model Servicio
+@* Vista parcial: un pedazo de HTML reutilizable. Se usa con <partial name="_TarjetaServicio" model="..." /> *@
+<article class="tarjeta tarjeta--enlace">
+    <h3><a asp-controller="Servicios" asp-action="Detalle" asp-route-slug="@Model.Slug">@Model.Titulo</a></h3>
+    <p>@Model.Resumen</p>
+    <span class="tarjeta__mas" aria-hidden="true">Ver servicio →</span>
+</article>
