@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AnaliticaCritica.Web/AnaliticaCritica.Web.csproj" />
+  </Folder>
+</Solution>
