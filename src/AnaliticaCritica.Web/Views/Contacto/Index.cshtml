@@ -1,0 +1,91 @@
+@model ContactoFormulario
+@inject IOptions<SitioOptions> SitioConfig
+@{
+    var sitio = SitioConfig.Value;
+    ViewData["Title"] = "Contacto: pedí un diagnóstico";
+    ViewData["Description"] = "Contanos qué querés controlar en tu negocio y te enviamos una propuesta de analítica de video a medida. Respuesta en el día.";
+}
+
+<section class="encabezado">
+    <div class="contenedor">
+        <span class="etiqueta">Contacto</span>
+        <h1>Contanos qué querés controlar</h1>
+        <p class="encabezado__bajada">Te respondemos en el día hábil con una propuesta inicial, sin compromiso.</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="contenedor dos-columnas dos-columnas--texto">
+        @* asp-action/asp-controller generan la URL; el tag helper <form> agrega solo el token antifalsificación. *@
+        <form asp-controller="Contacto" asp-action="Index" method="post" class="formulario">
+            @* Resumen de errores (solo aparece si hay alguno). *@
+            <div asp-validation-summary="ModelOnly" class="formulario__resumen"></div>
+
+            <div class="campo-doble">
+                <div class="campo">
+                    <label asp-for="Nombre">Nombre *</label>
+                    <input asp-for="Nombre" autocomplete="name" required maxlength="100" />
+                    <span asp-validation-for="Nombre" class="campo__error"></span>
+                </div>
+                <div class="campo">
+                    <label asp-for="Empresa"></label>
+                    <input asp-for="Empresa" autocomplete="organization" maxlength="150" />
+                    <span asp-validation-for="Empresa" class="campo__error"></span>
+                </div>
+            </div>
+
+            <div class="campo-doble">
+                <div class="campo">
+                    <label asp-for="Email">Email *</label>
+                    <input asp-for="Email" autocomplete="email" required maxlength="200" />
+                    <span asp-validation-for="Email" class="campo__error"></span>
+                </div>
+                <div class="campo">
+                    <label asp-for="Telefono"></label>
+                    <input asp-for="Telefono" type="tel" autocomplete="tel" maxlength="30" />
+                    <span asp-validation-for="Telefono" class="campo__error"></span>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Servicio"></label>
+                <select asp-for="Servicio" asp-items="Model.OpcionesServicio">
+                    <option value="">Todavía no sé / Otro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label asp-for="Mensaje">Contanos tu situación *</label>
+                <textarea asp-for="Mensaje" rows="6" required minlength="10" maxlength="2000"
+                          placeholder="Ej.: tenemos faltantes en el depósito los fines de semana y no sabemos de dónde vienen."></textarea>
+                <span asp-validation-for="Mensaje" class="campo__error"></span>
+            </div>
+
+            @* Honeypot: invisible para personas (CSS + aria-hidden), los bots lo completan. *@
+            <div class="trampa" aria-hidden="true">
+                <label asp-for="SitioWeb">No completar este campo</label>
+                <input asp-for="SitioWeb" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="campo campo--check">
+                <input asp-for="AceptaPrivacidad" required />
+                <label asp-for="AceptaPrivacidad">Acepto la <a asp-controller="Home" asp-action="Privacidad" target="_blank">política de privacidad</a> *</label>
+                <span asp-validation-for="AceptaPrivacidad" class="campo__error"></span>
+            </div>
+
+            <button type="submit" class="boton boton--acento">Enviar consulta</button>
+            <p class="formulario__nota">* Campos obligatorios</p>
+        </form>
+
+        <aside class="caja-cta">
+            <h2>¿Preferís hablar ahora?</h2>
+            <p>Escribinos por WhatsApp o llamanos en horario comercial.</p>
+            <p><a class="boton boton--whatsapp" href="@sitio.WhatsAppUrl" target="_blank" rel="noopener">WhatsApp</a></p>
+            <ul class="lista-contacto">
+                <li><a href="tel:@sitio.Telefono.Replace(" ", "")">@sitio.Telefono</a></li>
+                <li><a href="mailto:@sitio.Email">@sitio.Email</a></li>
+                <li>@sitio.Direccion</li>
+            </ul>
+        </aside>
+    </div>
+</section>

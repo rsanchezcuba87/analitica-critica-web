@@ -1,0 +1,17 @@
+@inject IOptions<SitioOptions> SitioConfig
+@{
+    ViewData["Title"] = "¡Gracias por escribirnos!";
+    ViewData["NoIndex"] = true; // esta página no tiene que aparecer en Google
+}
+
+<section class="seccion">
+    <div class="contenedor texto">
+        <h1>¡Gracias por escribirnos!</h1>
+        <p>Recibimos tu consulta. Un especialista te va a responder dentro del día hábil.</p>
+        <p>Si es urgente, escribinos por WhatsApp y lo vemos ahora.</p>
+        <p class="portada__acciones">
+            <a class="boton boton--whatsapp" href="@SitioConfig.Value.WhatsAppUrl" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            <a class="boton boton--secundario" href="/servicios">Ver servicios</a>
+        </p>
+    </div>
+</section>

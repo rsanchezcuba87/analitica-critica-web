@@ -285,3 +285,34 @@ a  { color: var(--color-acento-oscuro); }
 .banda-cta__fila { display: grid; gap: 1.5rem; align-items: center; }
 .banda-cta__acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (min-width: 900px) { .banda-cta__fila { grid-template-columns: 1.4fr 1fr; } .banda-cta__acciones { justify-content: flex-end; } }
+
+/* Más variantes de botón */
+.boton--whatsapp { background: var(--color-whatsapp); color: #06301a; }
+.boton--secundario { border-color: var(--color-primario); color: var(--color-primario); background: transparent; }
+
+/* Formulario */
+.formulario { display: grid; gap: 1.25rem; }
+.campo { display: grid; gap: 0.35rem; }
+.campo-doble { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) { .campo-doble { grid-template-columns: 1fr 1fr; } }
+.campo label { font-weight: 600; font-size: 0.95rem; }
+.campo input, .campo select, .campo textarea {
+    font: inherit; padding: 0.75rem 0.9rem; width: 100%;
+    border: 1px solid var(--color-borde); border-radius: 0.5rem; background: #fff; color: var(--color-texto);
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: 3px solid rgb(34 195 230 / 0.4); border-color: var(--color-acento-oscuro); }
+.campo textarea { resize: vertical; }
+/* ASP.NET agrega la clase input-validation-error a los campos con error */
+.campo .input-validation-error { border-color: #c62828; background: #fff7f7; }
+.campo__error { color: #c62828; font-size: 0.9rem; }
+.campo__error:empty { display: none; }
+.campo--check { grid-template-columns: auto 1fr; align-items: start; column-gap: 0.6rem; }
+.campo--check input { width: 1.2rem; height: 1.2rem; margin-top: 0.3rem; }
+.campo--check label { font-weight: 400; }
+.campo--check .campo__error { grid-column: 1 / -1; }
+.formulario__resumen ul { margin: 0; padding: 1rem 1rem 1rem 2rem; background: #fff7f7; border-radius: 0.5rem; color: #c62828; }
+.formulario__resumen.validation-summary-valid { display: none; }
+.formulario__nota { font-size: 0.85rem; color: var(--color-texto-suave); margin: 0; }
+.formulario .boton { justify-self: start; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lista-contacto { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.4rem; }

@@ -1,5 +1,7 @@
 using AnaliticaCritica.Web.Data;
+using System.Threading.RateLimiting;
 using AnaliticaCritica.Web.Options;
+using AnaliticaCritica.Web.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -24,7 +26,20 @@ builder.Services.AddDbContext<AppDbContext>(o =>
 
 // Nuestros propios servicios. "Scoped" = una instancia por pedido HTTP
 // (igual que el DbContext que usa adentro).
-builder.Services.AddScoped<AnaliticaCritica.Web.Services.CatalogoService>();
+builder.Services.AddScoped<CatalogoService>();
+
+// Correo: se registra la interfaz con su implementación. Quien pida IEnviadorCorreo recibe EnviadorCorreo.
+builder.Services.Configure<SmtpOptions>(builder.Configuration.GetSection(SmtpOptions.Seccion));
+builder.Services.AddScoped<IEnviadorCorreo, EnviadorCorreo>();
+
+// Límite anti-abuso del formulario: 5 envíos cada 10 minutos por dirección IP.
+builder.Services.AddRateLimiter(o =>
+{
+    o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    o.AddPolicy("contacto", ctx => RateLimitPartition.GetFixedWindowLimiter(
+        ctx.Connection.RemoteIpAddress?.ToString() ?? "desconocida",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(10) }));
+});
 
 // URLs en minúscula (/servicios en vez de /Servicios): mejor para SEO.
 builder.Services.AddRouting(o => o.LowercaseUrls = true);
@@ -51,6 +66,7 @@ app.UseStatusCodePagesWithReExecute("/error/{0}");
 
 app.UseHttpsRedirection();
 app.UseRouting();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 app.MapStaticAssets();
