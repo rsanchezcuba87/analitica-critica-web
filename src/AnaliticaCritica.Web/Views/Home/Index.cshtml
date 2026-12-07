@@ -1,8 +1,32 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    // Sin "Title": el layout usa "Analítica Crítica | eslogan" en la portada.
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="portada">
+    <div class="contenedor">
+        <span class="etiqueta">Analítica de video · Montevideo</span>
+        <h1>Convertimos tus cámaras en información para reducir pérdidas</h1>
+        <p class="portada__bajada">
+            Analistas especializados revisan lo que pasa en tu negocio, en vivo y en grabaciones,
+            para detectar robos, faltantes y errores operativos antes de que se vuelvan costumbre.
+        </p>
+        <div class="portada__acciones">
+            <a class="boton boton--acento" href="#contacto">Pedir un diagnóstico</a>
+            <a class="boton boton--contorno" href="#servicios">Ver servicios</a>
+        </div>
+    </div>
+</section>
+
+@* Sección de muestra para ver el estilo de las tarjetas. El contenido real llega en el paso 4. *@
+<section id="servicios" class="seccion seccion--alt">
+    <div class="contenedor">
+        <span class="etiqueta">Servicios</span>
+        <h2>Vista previa del diseño</h2>
+        <p class="seccion__intro">Estas tarjetas son provisorias: en el paso 4 se cargan desde la base de datos.</p>
+        <div class="tarjetas">
+            <article class="tarjeta"><h3>Tarjeta de ejemplo</h3><p>Texto breve de descripción.</p></article>
+            <article class="tarjeta"><h3>Tarjeta de ejemplo</h3><p>Texto breve de descripción.</p></article>
+            <article class="tarjeta"><h3>Tarjeta de ejemplo</h3><p>Texto breve de descripción.</p></article>
+        </div>
+    </div>
+</section>

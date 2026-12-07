@@ -1,50 +1,87 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@* Inyección de dependencias en una vista: pedimos la configuración del sitio. *@
+@inject IOptions<SitioOptions> SitioConfig
+@{
+    var sitio = SitioConfig.Value;
+    var titulo = ViewData["Title"] is string t ? $"{t} | {sitio.Nombre}" : $"{sitio.Nombre} | {sitio.Eslogan}";
+}
+<!DOCTYPE html>
+<html lang="es-UY">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AnaliticaCritica.Web</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@titulo</title>
+    <meta name="theme-color" content="#0b1f3a" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/AnaliticaCritica.Web.styles.css" asp-append-version="true" />
+    <script src="~/js/site.js" asp-append-version="true" defer></script>
+    @await RenderSectionAsync("Head", required: false)
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">AnaliticaCritica.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+    <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - AnaliticaCritica.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <header class="cabecera">
+        <div class="contenedor cabecera__fila">
+            <a class="marca" asp-controller="Home" asp-action="Index" aria-label="@sitio.Nombre, ir al inicio">
+                @* Logo provisorio: se reemplaza por el SVG/PNG oficial. *@
+                <span class="marca__icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+                </span>
+                <span class="marca__texto">@sitio.Nombre</span>
+            </a>
+
+            <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="menu-boton__barras" aria-hidden="true"></span>
+                <span class="sr-only">Abrir menú</span>
+            </button>
+
+            <nav id="menu-principal" class="menu" aria-label="Principal">
+                <ul class="menu__lista">
+                    <li><a href="/#servicios">Servicios</a></li>
+                    <li><a href="/#como-funciona">Cómo funciona</a></li>
+                    <li><a href="/#sectores">Sectores</a></li>
+                    <li><a href="/#contacto">Contacto</a></li>
+                </ul>
+                <a class="boton boton--acento menu__cta" href="/#contacto">Pedir diagnóstico</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        @RenderBody()
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor pie__grilla">
+            <div>
+                <p class="pie__marca">@sitio.Nombre</p>
+                <p>@sitio.Eslogan para comercios y empresas de Uruguay.</p>
+            </div>
+            <div>
+                <h2 class="pie__titulo">Contacto</h2>
+                <ul class="pie__lista">
+                    <li><a href="@sitio.WhatsAppUrl" target="_blank" rel="noopener">WhatsApp</a></li>
+                    <li><a href="tel:@sitio.Telefono.Replace(" ", "")">@sitio.Telefono</a></li>
+                    <li><a href="mailto:@sitio.Email">@sitio.Email</a></li>
+                    <li>@sitio.Direccion</li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="pie__titulo">Seguinos</h2>
+                <ul class="pie__lista">
+                    <li><a href="@sitio.Instagram" target="_blank" rel="noopener">Instagram</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy">Política de privacidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="contenedor pie__legal">
+            © @DateTime.Now.Year @sitio.Nombre. Todos los derechos reservados.
         </div>
     </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @* Botón flotante de WhatsApp, presente en todas las páginas. *@
+    <a class="whatsapp-flotante" href="@sitio.WhatsAppUrl" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.4 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.5S21.9 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+    </a>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,31 +1,203 @@
+/* =====================================================================
+   Analítica Crítica — hoja de estilos principal (sin frameworks)
+   1. Variables (colores, tipografía, espacios)  ← cambiar la marca acá
+   2. Base
+   3. Utilidades
+   4. Componentes: botones, cabecera, menú, pie, WhatsApp
+   5. Secciones
+   ===================================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+    /* Colores provisorios: azul marino (seguridad) + cian (tecnología) */
+    --color-primario: #0b1f3a;        /* azul marino: fondos oscuros, títulos */
+    --color-primario-claro: #16365f;  /* variante para hover y degradados */
+    --color-acento: #22c3e6;          /* cian: botones y detalles */
+    --color-acento-oscuro: #0e8fb0;   /* cian sobre fondo claro (mejor contraste) */
+    --color-texto: #1d2433;
+    --color-texto-suave: #556070;
+    --color-fondo: #ffffff;
+    --color-fondo-alt: #f3f6fa;       /* secciones alternadas */
+    --color-borde: #dde3ec;
+    --color-whatsapp: #25d366;
+
+    /* Tipografía: fuentes del sistema = cero descargas, carga instantánea */
+    --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --texto-base: 1.0625rem;          /* 17px */
+
+    /* Espacios y formas */
+    --ancho-max: 72rem;
+    --radio: 0.75rem;
+    --sombra: 0 10px 30px rgb(11 31 58 / 0.10);
+    --altura-cabecera: 4.25rem;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
 html {
-  font-size: 14px;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--altura-cabecera); /* los anclajes no quedan bajo la cabecera */
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 body {
-  margin-bottom: 60px;
+    margin: 0;
+    font-family: var(--fuente);
+    font-size: var(--texto-base);
+    line-height: 1.65;
+    color: var(--color-texto);
+    background: var(--color-fondo);
+    -webkit-font-smoothing: antialiased;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1, h2, h3 { line-height: 1.2; color: var(--color-primario); margin: 0 0 0.75rem; }
+h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; }
+p  { margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; display: block; }
+a  { color: var(--color-acento-oscuro); }
+
+:focus-visible { outline: 3px solid var(--color-acento); outline-offset: 2px; }
+
+/* ---------- 3. Utilidades ---------- */
+.contenedor { width: min(100% - 2.5rem, var(--ancho-max)); margin-inline: auto; }
+
+.sr-only { /* visible solo para lectores de pantalla */
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.saltar-contenido {
+    position: absolute; left: 1rem; top: -3rem; z-index: 100;
+    background: var(--color-acento); color: var(--color-primario);
+    padding: 0.5rem 1rem; border-radius: var(--radio); font-weight: 600;
 }
+.saltar-contenido:focus { top: 1rem; }
+
+/* ---------- 4. Componentes ---------- */
+
+/* Botones */
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.8rem 1.4rem; border-radius: 999px; border: 2px solid transparent;
+    font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.boton:hover { transform: translateY(-1px); }
+.boton--acento { background: var(--color-acento); color: var(--color-primario); }
+.boton--acento:hover { box-shadow: 0 6px 20px rgb(34 195 230 / 0.35); }
+.boton--contorno { border-color: currentColor; color: #fff; background: transparent; }
+.boton--contorno:hover { background: rgb(255 255 255 / 0.08); }
+
+/* Cabecera */
+.cabecera {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(11 31 58 / 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+}
+.cabecera__fila {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: var(--altura-cabecera);
+}
+.marca { display: flex; align-items: center; gap: 0.6rem; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+.marca__icono { color: var(--color-acento); display: flex; }
+
+/* Menú: en celular es desplegable; en pantallas anchas, horizontal */
+.menu-boton {
+    display: flex; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; background: none; border: 0; color: #fff; cursor: pointer;
+}
+.menu-boton__barras,
+.menu-boton__barras::before,
+.menu-boton__barras::after {
+    content: ""; display: block; width: 1.5rem; height: 2px; background: currentColor;
+    position: relative; transition: transform 0.2s ease;
+}
+.menu-boton__barras::before { position: absolute; top: -7px; }
+.menu-boton__barras::after  { position: absolute; top: 7px; }
+.menu-boton[aria-expanded="true"] .menu-boton__barras { background: transparent; }
+.menu-boton[aria-expanded="true"] .menu-boton__barras::before { transform: translateY(7px) rotate(45deg); }
+.menu-boton[aria-expanded="true"] .menu-boton__barras::after  { transform: translateY(-7px) rotate(-45deg); }
+
+.menu {
+    display: none;
+    position: absolute; top: var(--altura-cabecera); left: 0; right: 0;
+    background: var(--color-primario); padding: 1rem 1.25rem 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+.menu.abierto { display: block; }
+.menu__lista { list-style: none; margin: 0 0 1rem; padding: 0; }
+.menu__lista a {
+    display: block; padding: 0.75rem 0; color: #fff; text-decoration: none; font-weight: 500;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+.menu__lista a:hover { color: var(--color-acento); }
+
+@media (min-width: 900px) {
+    .menu-boton { display: none; }
+    .menu {
+        display: flex; align-items: center; gap: 2rem;
+        position: static; background: none; padding: 0; border: 0;
+    }
+    .menu__lista { display: flex; gap: 1.75rem; margin: 0; }
+    .menu__lista a { padding: 0; border: 0; font-size: 0.95rem; }
+    .menu__cta { padding: 0.6rem 1.2rem; font-size: 0.95rem; }
+}
+
+/* Pie de página */
+.pie { background: var(--color-primario); color: rgb(255 255 255 / 0.78); padding-top: 3.5rem; font-size: 0.95rem; }
+.pie a { color: #fff; text-decoration: none; }
+.pie a:hover { color: var(--color-acento); }
+.pie__grilla { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.pie__marca { color: #fff; font-weight: 800; font-size: 1.15rem; margin-bottom: 0.5rem; }
+.pie__titulo { color: #fff; font-size: 1rem; margin-bottom: 0.75rem; }
+.pie__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.pie__legal { border-top: 1px solid rgb(255 255 255 / 0.1); margin-top: 2.5rem; padding-block: 1.25rem; font-size: 0.85rem; }
+
+/* Botón flotante de WhatsApp */
+.whatsapp-flotante {
+    position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 60;
+    width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--color-whatsapp); color: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+    transition: transform 0.15s ease;
+}
+.whatsapp-flotante:hover { transform: scale(1.08); }
+
+/* ---------- 5. Secciones ---------- */
+.seccion { padding-block: clamp(3.5rem, 2rem + 5vw, 6rem); }
+.seccion--alt { background: var(--color-fondo-alt); }
+.seccion__intro { max-width: 42rem; margin-bottom: 2.5rem; color: var(--color-texto-suave); }
+
+.etiqueta { /* texto pequeño sobre los títulos */
+    display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-acento-oscuro); margin-bottom: 0.75rem;
+}
+
+.portada {
+    background:
+        radial-gradient(circle at 85% 20%, rgb(34 195 230 / 0.18), transparent 45%),
+        linear-gradient(160deg, var(--color-primario) 0%, var(--color-primario-claro) 100%);
+    color: rgb(255 255 255 / 0.85);
+    padding-block: clamp(4rem, 2rem + 8vw, 8rem);
+}
+.portada h1 { color: #fff; max-width: 20ch; }
+.portada .etiqueta { color: var(--color-acento); }
+.portada__bajada { font-size: 1.2rem; max-width: 40rem; margin-bottom: 2rem; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.tarjetas { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.tarjeta {
+    background: var(--color-fondo); border: 1px solid var(--color-borde); border-radius: var(--radio);
+    padding: 1.75rem; transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.tarjeta:hover { box-shadow: var(--sombra); transform: translateY(-2px); }
+.tarjeta p { color: var(--color-texto-suave); margin: 0; }
