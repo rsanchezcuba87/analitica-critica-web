@@ -1,0 +1,49 @@
+@model List<ServicioFila>
+@{
+    ViewData["Title"] = "Servicios";
+}
+<div class="admin-titulo">
+    <h1>Servicios</h1>
+    <a href="/admin/servicios/nuevo" class="boton boton--acento boton--chico">+ Nuevo servicio</a>
+</div>
+<p class="admin-ayuda">Los servicios ocultos no aparecen en el sitio, en el menú del formulario ni en el sitemap,
+    pero se conservan junto con las consultas que los mencionan.</p>
+
+<div class="tabla-envoltura">
+    <table class="tabla">
+        <thead>
+            <tr><th>Orden</th><th>Servicio</th><th>Consultas</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var (s, consultas) in Model)
+            {
+                <tr>
+                    <td>@s.Orden</td>
+                    <td>
+                        <a href="/admin/servicios/@s.Id"><strong>@s.Titulo</strong></a><br />
+                        <span class="admin-ayuda">/servicios/@s.Slug</span>
+                    </td>
+                    <td>@consultas</td>
+                    <td>@if (s.Activo) { <span class="estado estado--nuevo">Publicado</span> } else { <span class="estado estado--inactivo">Oculto</span> }</td>
+                    <td>
+                        <div class="acciones acciones--fila">
+                            <a href="/admin/servicios/@s.Id">Editar</a>
+                            @if (s.Activo)
+                            {
+                                <a href="/servicios/@s.Slug" target="_blank" rel="noopener">Ver ↗</a>
+                            }
+                            <form asp-action="CambiarActivo" asp-route-id="@s.Id" method="post">
+                                <input type="hidden" name="activo" value="@(s.Activo ? "false" : "true")" />
+                                <button type="submit" class="boton-enlace">@(s.Activo ? "Ocultar" : "Publicar")</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="5" class="vacia">Todavía no hay servicios.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

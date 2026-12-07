@@ -1,0 +1,58 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace AnaliticaCritica.Web.Models;
+
+/// <summary>
+/// Lo que se edita desde el panel. Igual que con ContactoFormulario, no se usa la entidad
+/// directamente: el Id viene de la URL y nunca del formulario.
+/// </summary>
+public class ServicioFormulario
+{
+    [Display(Name = "Título")]
+    [Required(ErrorMessage = "Ingresá el título.")]
+    [StringLength(150, ErrorMessage = "Máximo {1} caracteres.")]
+    public string Titulo { get; set; } = "";
+
+    [Display(Name = "Dirección (URL)")]
+    [StringLength(100, ErrorMessage = "Máximo {1} caracteres.")]
+    [RegularExpression(AnaliticaCritica.Web.Services.Slug.Patron, ErrorMessage = "Solo minúsculas, números y guiones (ej.: control-de-cajas).")]
+    public string? Slug { get; set; } // si queda vacío, se genera desde el título
+
+    [Display(Name = "Resumen")]
+    [Required(ErrorMessage = "Ingresá un resumen.")]
+    [StringLength(300, MinimumLength = 20, ErrorMessage = "Entre {2} y {1} caracteres.")]
+    public string Resumen { get; set; } = "";
+
+    [Display(Name = "Descripción")]
+    [Required(ErrorMessage = "Ingresá la descripción.")]
+    [StringLength(4000, MinimumLength = 50, ErrorMessage = "Entre {2} y {1} caracteres.")]
+    public string Descripcion { get; set; } = "";
+
+    [Display(Name = "Orden")]
+    [Range(1, 999, ErrorMessage = "Un número entre {1} y {2}.")]
+    public int Orden { get; set; } = 1;
+
+    [Display(Name = "Publicado en el sitio")]
+    public bool Activo { get; set; } = true;
+
+    // Conversión entidad → formulario (al abrir "Editar")...
+    public static ServicioFormulario Desde(Servicio s) => new()
+    {
+        Titulo = s.Titulo, Slug = s.Slug, Resumen = s.Resumen,
+        Descripcion = s.Descripcion, Orden = s.Orden, Activo = s.Activo
+    };
+
+    // ...y formulario → entidad (al guardar). Los textos se guardan sin espacios sobrantes.
+    public void CopiarA(Servicio s)
+    {
+        s.Titulo = Titulo.Trim();
+        s.Slug = Slug!;
+        s.Resumen = Resumen.Trim();
+        s.Descripcion = Descripcion.Trim();
+        s.Orden = Orden;
+        s.Activo = Activo;
+    }
+}
+
+/// <summary>Una fila del listado del panel: el servicio y cuántas consultas lo mencionan.</summary>
+public record ServicioFila(Servicio Servicio, int Consultas);

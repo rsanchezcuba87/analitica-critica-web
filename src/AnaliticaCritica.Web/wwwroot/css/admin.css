@@ -56,3 +56,21 @@
 .acciones form { margin: 0; }
 .boton--chico { padding: 0.5rem 1rem; font-size: 0.9rem; }
 .boton--peligro { background: #c62828; color: #fff; }
+
+/* ---- Edición de servicios ---- */
+.admin-caja--media { max-width: 48rem; }
+.campo--corto input { max-width: 8rem; }
+.campo__prefijo { display: flex; align-items: stretch; }
+.campo__prefijo span { display: flex; align-items: center; padding: 0 0.75rem; background: var(--color-fondo-alt); border: 1px solid var(--color-borde); border-right: 0; border-radius: 0.5rem 0 0 0.5rem; color: var(--color-texto-suave); font-size: 0.95rem; }
+.campo__prefijo input { flex: 1; min-width: 0; border-radius: 0 0.5rem 0.5rem 0; }
+.acciones--fila { margin: 0; gap: 0.5rem 1rem; flex-wrap: nowrap; }
+.boton-enlace { font: inherit; background: none; border: 0; padding: 0; color: var(--color-acento-oscuro); text-decoration: underline; cursor: pointer; }
+
+/* ---- Edición de servicios ---- */
+.admin-caja--media { max-width: 48rem; }
+.campo--corto input { max-width: 8rem; }
+.campo__prefijo { display: flex; align-items: stretch; }
+.campo__prefijo span { display: flex; align-items: center; padding: 0 0.75rem; background: var(--color-fondo-alt); border: 1px solid var(--color-borde); border-right: 0; border-radius: 0.5rem 0 0 0.5rem; color: var(--color-texto-suave); font-size: 0.95rem; }
+.campo__prefijo input { flex: 1; min-width: 0; border-radius: 0 0.5rem 0.5rem 0; }
+.acciones--fila { margin: 0; gap: 0.5rem 1rem; flex-wrap: nowrap; }
+.boton-enlace { font: inherit; background: none; border: 0; padding: 0; color: var(--color-acento-oscuro); text-decoration: underline; cursor: pointer; }

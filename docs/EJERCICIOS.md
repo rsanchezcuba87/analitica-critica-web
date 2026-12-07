@@ -48,3 +48,37 @@ clases CSS en lugar de estilos en línea. ¿Por qué la CSP bloquea los estilos 
 Creá un proyecto de tests con `dotnet new xunit -o tests/AnaliticaCritica.Tests` y escribí un test
 de `DatosEstructurados.Serializar` que compruebe que un texto con `</script>` sale escapado.
 Bonus: un `IEnviadorCorreo` falso que guarde los correos en una lista, para testear el controlador.
+
+---
+
+# Etapa 2: panel de administración
+
+## 8. Exportar consultas a CSV (paso 9)
+Agregá en `/admin/consultas` un botón "Descargar CSV" que baje todas las consultas del filtro actual.
+Pista: una acción que arma el texto con un `StringBuilder` y devuelve
+`File(Encoding.UTF8.GetPreamble().Concat(bytes).ToArray(), "text/csv", "consultas.csv")`
+(el "preámbulo" UTF-8 hace que Excel muestre bien las tildes).
+Ojo: un mensaje puede tener comas, comillas o saltos de línea. ¿Cómo se escapan en CSV?
+**Cómo saber si salió bien:** abrí el archivo en Excel y cada consulta ocupa una sola fila.
+
+## 9. Ordenar servicios con flechas (paso 10)
+En `/admin/servicios`, agregá botones ↑ y ↓ que intercambien el `Orden` con el servicio vecino.
+Tiene que ser un `POST` con token (como "Ocultar"), nunca un enlace `GET`. ¿Por qué?
+**Cómo saber si salió bien:** el orden cambia en el panel y en la portada.
+
+## 10. Redirección al cambiar el slug (paso 10)
+Hoy, si cambiás la dirección de un servicio, la vieja da 404 y se pierden las visitas de Google.
+Creá una tabla `Redireccion` (SlugViejo, ServicioId), guardá una fila cada vez que el slug cambie,
+y en el `ServiciosController` público, si no encontrás el slug, buscalo ahí y respondé con
+`RedirectPermanent(...)` (código 301).
+**Cómo saber si salió bien:** cambiá un slug y entrá con la dirección vieja: te lleva a la nueva.
+
+## 11. Un segundo administrador (paso 8)
+Agregá `/admin/usuarios` para listar usuarios y crear otro con email y contraseña temporal
+(`UserManager.CreateAsync` + `AddToRoleAsync`). Pensá: ¿qué pasa si alguien se borra a sí mismo?
+¿Debería poder quedar el sistema sin ningún administrador?
+
+## 12. (Desafío) Test de autorización (pasos 8 a 10)
+Con `Microsoft.AspNetCore.Mvc.Testing` (`WebApplicationFactory<Program>`), escribí un test que pida
+`/admin/servicios` sin iniciar sesión y verifique que responde 302 hacia `/cuenta/ingresar`.
+Pista: para que el test vea la clase `Program`, agregá `public partial class Program;` al final de Program.cs.

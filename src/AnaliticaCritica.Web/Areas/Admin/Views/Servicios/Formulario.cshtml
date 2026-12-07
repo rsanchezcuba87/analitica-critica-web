@@ -1,0 +1,72 @@
+@model ServicioFormulario
+@{
+    // La misma vista sirve para crear y para editar: si hay Id, estamos editando.
+    var id = ViewData["Id"] as int?;
+    var esNuevo = id is null;
+    var slugOriginal = ViewData["SlugOriginal"] as string;
+    ViewData["Title"] = esNuevo ? "Nuevo servicio" : "Editar servicio";
+}
+<p><a href="/admin/servicios">← Volver a servicios</a></p>
+
+<div class="admin-caja admin-caja--media">
+    <h1>@ViewData["Title"]</h1>
+
+    @* asp-action + asp-route-id arman la URL correcta y, además, agregan el token antifalsificación. *@
+    <form asp-action="@(esNuevo ? "Nuevo" : "Editar")" asp-route-id="@id" method="post" class="formulario">
+        <div asp-validation-summary="ModelOnly" class="formulario__resumen"></div>
+
+        <div class="campo">
+            <label asp-for="Titulo"></label>
+            <input asp-for="Titulo" required maxlength="150" />
+            <span asp-validation-for="Titulo" class="campo__error"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="Slug"></label>
+            <div class="campo__prefijo">
+                <span>/servicios/</span>
+                <input asp-for="Slug" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false" />
+            </div>
+            <span asp-validation-for="Slug" class="campo__error"></span>
+            @if (esNuevo)
+            {
+                <p class="formulario__nota">Dejalo vacío y se genera solo a partir del título.</p>
+            }
+            else
+            {
+                <p class="formulario__nota">Cambiarla rompe los enlaces que ya apunten a <strong>/servicios/@slugOriginal</strong>
+                    (Google, redes, emails). Cambiala solo si es necesario.</p>
+            }
+        </div>
+
+        <div class="campo">
+            <label asp-for="Resumen"></label>
+            <textarea asp-for="Resumen" rows="3" required maxlength="300"></textarea>
+            <span asp-validation-for="Resumen" class="campo__error"></span>
+            <p class="formulario__nota">Se muestra en las tarjetas y en los resultados de Google. Ideal: 120 a 160 caracteres.</p>
+        </div>
+
+        <div class="campo">
+            <label asp-for="Descripcion"></label>
+            <textarea asp-for="Descripcion" rows="10" required maxlength="4000"></textarea>
+            <span asp-validation-for="Descripcion" class="campo__error"></span>
+            <p class="formulario__nota">Dejá una línea en blanco para separar párrafos.</p>
+        </div>
+
+        <div class="campo campo--corto">
+            <label asp-for="Orden"></label>
+            <input asp-for="Orden" min="1" max="999" />
+            <span asp-validation-for="Orden" class="campo__error"></span>
+        </div>
+
+        <div class="campo campo--check">
+            <input asp-for="Activo" />
+            <label asp-for="Activo"></label>
+        </div>
+
+        <div class="acciones">
+            <button type="submit" class="boton boton--acento">@(esNuevo ? "Crear servicio" : "Guardar cambios")</button>
+            <a href="/admin/servicios">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -40,6 +40,8 @@ public class SeoController(CatalogoService catalogo, IOptions<SitioOptions> siti
         var texto = $"""
             User-agent: *
             Allow: /
+            Disallow: /admin
+            Disallow: /cuenta
 
             Sitemap: {sitio.UrlAbsoluta("/sitemap.xml")}
             """;

@@ -25,6 +25,34 @@ con los servicios, sectores y testimonios de ejemplo. No hay que configurar nada
 | Privacidad | `/privacidad` (texto provisorio) |
 | SEO | `/sitemap.xml`, `/robots.txt` |
 
+## Panel de administración (etapa 2)
+
+| Sección | URL |
+|---|---|
+| Ingresar / salir | `/cuenta/ingresar` |
+| Inicio del panel (resumen) | `/admin` |
+| Consultas recibidas: ver, marcar leída/no leída, eliminar | `/admin/consultas` |
+| Servicios: crear, editar, publicar u ocultar | `/admin/servicios` |
+| Cambiar la contraseña | `/cuenta/cambiar-clave` |
+
+**Primer ingreso.** Al arrancar, el sitio crea el usuario de `Admin:Email` (en `appsettings.json`).
+La contraseña se define así (mínimo 12 caracteres):
+
+```
+dotnet user-secrets set "Admin:Password" "una frase larga y fácil de recordar" --project src/AnaliticaCritica.Web
+```
+
+Si no la definís, en desarrollo se genera una **contraseña temporal** que aparece una sola vez en la
+consola (aviso amarillo "contraseña temporal"). Entrá con ella y cambiala en `/cuenta/cambiar-clave`.
+En producción va en la variable de entorno `Admin__Password`; si falta, no se crea ningún usuario.
+
+La contraseña solo se usa para **crear** el usuario: si ya existe, cambiarla en la configuración no
+hace nada (se cambia desde el panel).
+
+Seguridad incluida: bloqueo de 15 minutos tras 5 intentos fallidos, límite de intentos por IP, cookie
+de sesión `HttpOnly` + `SameSite=Strict` (8 horas), tokens antifalsificación en todos los formularios,
+y `/admin` y `/cuenta` excluidos de buscadores y de la caché del navegador.
+
 ## Configuración
 
 Todo está en `src/AnaliticaCritica.Web/appsettings.json`:
@@ -57,11 +85,12 @@ En producción va en la variable de entorno `Smtp__Password`.
 
 ```
 src/AnaliticaCritica.Web/
-  Controllers/   Home, Servicios, Sectores, Contacto, Seo (sitemap/robots)
+  Areas/Admin/   Panel: Panel (resumen), Consultas, Servicios — todo exige el rol "Admin"
+  Controllers/   Home, Servicios, Sectores, Contacto, Seo (sitemap/robots), Cuenta (ingreso)
   Data/          AppDbContext, datos iniciales y migraciones
-  Models/        Entidades (Servicio, Sector, Contacto, Testimonio) y modelos de vista
-  Options/       Clases de configuración (SitioOptions, SmtpOptions)
-  Services/      Catálogo (consultas), envío de correo, datos estructurados (JSON-LD)
+  Models/        Entidades (Servicio, Sector, Contacto, Testimonio), formularios y modelos de vista
+  Options/       Clases de configuración (SitioOptions, SmtpOptions, AdminOptions)
+  Services/      Catálogo, correo, JSON-LD, creación del admin, slugs, hora local
   TagHelpers/    <imagen-web>: imágenes responsivas
   Views/         Vistas Razor
   wwwroot/       CSS, JS e imágenes

@@ -31,7 +31,11 @@
     <div class="contenedor dos-columnas dos-columnas--texto">
         <div class="texto">
             <h2>En qué consiste</h2>
-            <p>@s.Descripcion</p>
+            @* Cada línea en blanco escrita en el panel separa un párrafo. Razor codifica el texto: no se puede inyectar HTML. *@
+            @foreach (var parrafo in s.Descripcion.Split(["\r\n\r\n", "\n\n"], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <p>@parrafo</p>
+            }
             <h2>Cómo lo trabajamos</h2>
             <ol>
                 <li>Relevamos tu situación y las cámaras disponibles.</li>

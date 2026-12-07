@@ -117,6 +117,13 @@ app.Use(async (contexto, siguiente) =>
     h.XFrameOptions = "DENY";                                // nadie puede meter el sitio en un iframe
     h["Referrer-Policy"] = "strict-origin-when-cross-origin"; // no filtrar URLs completas a otros sitios
     h["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+
+    // Panel e inicio de sesión: que ningún buscador los indexe aunque alguien publique un enlace.
+    // (Que el navegador no guarde copias en caché ya lo hace el antiforgery: toda página con un
+    // formulario —y el panel siempre tiene el botón "Salir"— se envía con Cache-Control: no-store.)
+    var ruta = contexto.Request.Path;
+    if (ruta.StartsWithSegments("/admin") || ruta.StartsWithSegments("/cuenta"))
+        h["X-Robots-Tag"] = "noindex, nofollow";
     await siguiente();
 });
 
