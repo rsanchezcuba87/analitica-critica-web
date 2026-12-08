@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/App_Data/
+.git/
+.vs/
+.vscode/
+publicar/
+publicar.zip
+herramientas/
+docs/

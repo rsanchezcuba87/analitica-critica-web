@@ -1,3 +1,4 @@
+using AnaliticaCritica.Web.Configuracion;
 using AnaliticaCritica.Web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -6,6 +7,11 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace AnaliticaCritica.Web.Controllers;
 
+/// <summary>
+/// Inicio y cierre de sesión del panel.  /cuenta/ingresar · /cuenta/salir · /cuenta/cambiar-clave.
+/// Usa ASP.NET Identity (configurado en Configuracion/ConfiguracionSeguridad.cs). Vistas: Views/Cuenta/.
+/// No hay registro público: el primer administrador lo crea Configuracion/InicializadorAdmin.cs.
+/// </summary>
 [Route("cuenta")]
 public class CuentaController(
     SignInManager<IdentityUser> signIn,
@@ -21,7 +27,7 @@ public class CuentaController(
 
     [HttpPost("ingresar")]
     [ValidateAntiForgeryToken]
-    [EnableRateLimiting("login")]
+    [EnableRateLimiting(Politicas.LimiteLogin)] // máximo de intentos por IP
     public async Task<IActionResult> Ingresar(IngresarFormulario form, string? returnUrl = null)
     {
         ViewData["ReturnUrl"] = returnUrl;

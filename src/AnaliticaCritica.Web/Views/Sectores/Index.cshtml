@@ -20,7 +20,7 @@
                 <li id="@sector.Slug" class="sector">
                     @if (sector.Imagen is not null)
                     {
-                        <imagen-web nombre="@sector.Imagen" alt="Ilustración: vista de una cámara en @sector.Nombre.ToLowerInvariant() con detecciones resaltadas" sizes="(min-width: 900px) 33vw, 100vw" class="sector__imagen" />
+                        <imagen-web nombre="sectores/@sector.Imagen" alt="@sector.Nombre: ejemplo de un espacio donde trabajamos" sizes="(min-width: 900px) 33vw, 100vw" class="sector__imagen" />
                     }
                     <h2>@sector.Nombre</h2>
                     <p>@sector.Descripcion</p>

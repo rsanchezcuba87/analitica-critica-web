@@ -4,6 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AnaliticaCritica.Web.Controllers;
 
+/// <summary>
+/// Páginas públicas de servicios.  GET /servicios (listado) · GET /servicios/{slug} (detalle).
+/// Vistas: Views/Servicios/. Los servicios se editan desde el panel (Areas/Admin/Controllers/ServiciosController.cs).
+/// </summary>
 [Route("servicios")] // prefijo común para todas las acciones de este controlador
 public class ServiciosController(CatalogoService catalogo) : Controller
 {
@@ -20,11 +24,7 @@ public class ServiciosController(CatalogoService catalogo) : Controller
         if (servicio is null)
             return NotFound(); // 404 real: importante para SEO (no "página vacía con 200")
 
-        var otros = (await catalogo.ServiciosActivosAsync())
-            .Where(s => s.Id != servicio.Id)
-            .Take(3)
-            .ToList();
-
+        var otros = await catalogo.OtrosServiciosAsync(servicio.Id);
         return View(new ServicioDetalleViewModel(servicio, otros));
     }
 }

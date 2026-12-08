@@ -5,6 +5,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AnaliticaCritica.Web.Controllers;
 
+/// <summary>
+/// Portada ( / ), política de privacidad ( /privacidad ) y páginas de error ( /error/... ).
+/// Vistas: Views/Home/ y Views/Shared/Error.cshtml.
+/// </summary>
 // El constructor recibe CatalogoService por inyección de dependencias.
 public class HomeController(CatalogoService catalogo) : Controller
 {

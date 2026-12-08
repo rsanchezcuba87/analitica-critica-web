@@ -1,0 +1,27 @@
+@model string
+@*
+    Íconos de línea propios (24×24, trazo = color del texto). Uso: <partial name="_Icono" model='"escudo"' />
+    El estilo (tamaño, grosor) está en site.css, clase .icono.
+*@
+@{
+    var trazos = Model switch
+    {
+        "lupa"      => "M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z M20 20l-4-4 M8.5 11h5 M11 8.5v5",
+        "diana"     => "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9z M12 11.2a.8.8 0 1 0 0 1.6a.8.8 0 0 0 0-1.6z",
+        "escudo"    => "M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5c-4.3-1.1-7.5-4.9-7.5-9.5V6z M8.8 12l2.2 2.2l4.3-4.4",
+        "bolsa"     => "M5 8h14l-1.2 12H6.2z M9 8V6.5a3 3 0 0 1 6 0V8 M10 13l4 4 M14 13l-4 4",
+        "usuario"   => "M10 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8z M3 20c.6-3.6 3.4-6 7-6c1.3 0 2.5.3 3.5.9 M18 13v4 M18 19.5v.5",
+        "engranaje" => "M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M12 2.8v2.4 M12 18.8v2.4 M2.8 12h2.4 M18.8 12h2.4 M5.5 5.5l1.7 1.7 M16.8 16.8l1.7 1.7 M5.5 18.5l1.7-1.7 M16.8 7.2l1.7-1.7",
+        "ojo"       => "M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z M12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z M4 4l16 16",
+        "reloj"     => "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z M12 7v5l3.5 2",
+        "video"     => "M3 6.5h12v11H3z M15 10l6-3.5v11L15 14 M6 10h3",
+        "candado"   => "M6 10.5h12v10H6z M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3 M12 14v3",
+        "campana"   => "M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0",
+        "camara"    => "M3 7l12-3l1.5 5L4.5 12z M10 10.5l1 4.5h5 M16 15v4 M14 19h4",
+        "documento" => "M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6",
+        "check"     => "M5 12.5l4.5 4.5L19 7.5",
+        "flecha"    => "M5 12h14 M13 6l6 6l-6 6",
+        _           => "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z"
+    };
+}
+<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="@trazos" /></svg>

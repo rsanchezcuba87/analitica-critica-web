@@ -1,3 +1,4 @@
+using AnaliticaCritica.Web.Configuracion;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +10,7 @@ namespace AnaliticaCritica.Web.Areas.Admin.Controllers;
 /// Así es imposible olvidarse de proteger un controlador nuevo del panel.
 /// </summary>
 [Area("Admin")]
-[Authorize(Policy = "Administrador")]
+[Authorize(Policy = Politicas.Administrador)]
 public abstract class AdminController : Controller
 {
     /// <summary>Mensaje que se muestra una vez, en la página siguiente (sobrevive a la redirección).</summary>

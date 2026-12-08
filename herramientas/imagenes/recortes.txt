@@ -1,0 +1,2 @@
+# Recorte vertical de las fotos que no son apaisadas 3:2 (0 = arriba, 0.5 = centro, 1 = abajo)
+comercio 0.45

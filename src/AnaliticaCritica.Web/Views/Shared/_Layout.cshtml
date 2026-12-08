@@ -43,6 +43,7 @@
 
     <meta name="theme-color" content="#011b5d" />
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="~/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script src="~/js/site.js" asp-append-version="true" defer></script>
     @foreach (var bloque in jsonLd)
@@ -73,7 +74,7 @@
                     <li><a href="/sectores">Sectores</a></li>
                     <li><a href="/contacto">Contacto</a></li>
                 </ul>
-                <a class="boton boton--acento menu__cta" href="/contacto">Pedir diagnóstico</a>
+                <a class="boton boton--oscuro menu__cta" href="/contacto">Solicitar demo</a>
             </nav>
         </div>
     </header>
@@ -84,9 +85,18 @@
 
     <footer class="pie">
         <div class="contenedor pie__grilla">
-            <div>
+            <div class="pie__intro">
                 <p class="pie__marca"><partial name="_LogoIcono" /> @sitio.Nombre</p>
                 <p>@sitio.Eslogan para comercios y empresas de Uruguay.</p>
+                <a class="boton boton--acento" href="/contacto">Solicitar una demo</a>
+            </div>
+            <div>
+                <h2 class="pie__titulo">Soluciones</h2>
+                <ul class="pie__lista">
+                    <li><a href="/servicios">Servicios</a></li>
+                    <li><a href="/#como-funciona">Cómo funciona</a></li>
+                    <li><a href="/sectores">Sectores</a></li>
+                </ul>
             </div>
             <div>
                 <h2 class="pie__titulo">Contacto</h2>

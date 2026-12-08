@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "compilar",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/AnaliticaCritica.slnx", "/property:GenerateFullPaths=true"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "ejecutar con recarga (watch)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["watch", "--project", "${workspaceFolder}/src/AnaliticaCritica.Web", "--launch-profile", "http"],
+      "isBackground": true,
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "iniciar: local (esta PC)",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/herramientas/ejecucion/iniciar.ps1", "-Modo", "Local"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "iniciar: red local (Wi-Fi)",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/herramientas/ejecucion/iniciar.ps1", "-Modo", "Red"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "iniciar: internet (Cloudflare)",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/herramientas/ejecucion/iniciar.ps1", "-Modo", "Internet"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "publicar",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/herramientas/ejecucion/publicar.ps1"],
+      "problemMatcher": []
+    }
+  ]
+}

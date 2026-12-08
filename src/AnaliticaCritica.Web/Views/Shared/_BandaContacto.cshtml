@@ -1,13 +1,16 @@
 @inject IOptions<SitioOptions> SitioConfig
 <section class="banda-cta">
-    <div class="contenedor banda-cta__fila">
-        <div>
-            <h2>¿Tenés pérdidas que no sabés explicar?</h2>
-            <p>Contanos tu caso. Te respondemos en el día con una propuesta inicial, sin compromiso.</p>
-        </div>
-        <div class="banda-cta__acciones">
-            <a class="boton boton--acento" href="/contacto">Pedir un diagnóstico</a>
-            <a class="boton boton--contorno" href="@SitioConfig.Value.WhatsAppUrl" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <div class="contenedor">
+        <div class="banda-cta__caja">
+            <div>
+                <span class="etiqueta">Demo sin compromiso</span>
+                <h2>Mirá cómo funcionaría con tus propias cámaras</h2>
+                <p>Contanos tu caso y te mostramos qué detectaríamos en tu negocio. Te respondemos en el día.</p>
+            </div>
+            <div class="banda-cta__acciones">
+                <a class="boton boton--acento boton--grande" href="/contacto">Solicitar una demo <partial name="_Icono" model='"flecha"' /></a>
+                <a class="boton boton--contorno boton--grande" href="@SitioConfig.Value.WhatsAppUrl" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            </div>
         </div>
     </div>
 </section>

@@ -1,51 +1,100 @@
 @model InicioViewModel
 @{
-    ViewData["Description"] = "Analítica de video y monitoreo de cámaras para comercios y empresas en Uruguay. Detectamos robos, faltantes y mal uso de activos con analistas especializados 24/7.";
+    ViewData["Description"] = "Analítica de video para prevenir hurtos en comercios y empresas de Uruguay. Detectamos en tus cámaras actuales los gestos que anticipan un hurto y un analista te avisa en tiempo real, 24/7.";
 }
 
+@* ================= Portada: propuesta + producto en acción ================= *@
 <section class="portada">
     <div class="contenedor portada__grilla">
-        <div>
-            <span class="etiqueta">Analítica de video · Montevideo</span>
-            <h1>Convertimos tus cámaras en información para reducir pérdidas</h1>
+        <div class="portada__texto">
+            <span class="pastilla"><span class="pastilla__punto"></span>Analítica de video para prevención de pérdidas</span>
+            <h1>Frená el hurto antes de que salga por la puerta</h1>
             <p class="portada__bajada">
-                Analistas especializados revisan lo que pasa en tu negocio, en vivo y en grabaciones,
-                para detectar robos, faltantes y errores operativos antes de que se vuelvan costumbre.
+                Detectamos en tus cámaras actuales los gestos que anticipan un hurto —productos que van a la mochila,
+                a la cartera o al bolsillo— y un analista te avisa en tiempo real.
             </p>
             <div class="portada__acciones">
-                <a class="boton boton--acento" href="/contacto">Pedir un diagnóstico</a>
-                <a class="boton boton--contorno" href="/servicios">Ver servicios</a>
+                <a class="boton boton--acento boton--grande" href="/contacto">Solicitar una demo <partial name="_Icono" model='"flecha"' /></a>
+                <a class="boton boton--contorno boton--grande" href="#como-funciona">Ver cómo funciona</a>
             </div>
+            <ul class="portada__garantias" aria-label="Por qué es fácil empezar">
+                <li><partial name="_Icono" model='"check"' />Con tus cámaras actuales</li>
+                <li><partial name="_Icono" model='"check"' />Analistas 24/7</li>
+                <li><partial name="_Icono" model='"check"' />Alertas en tiempo real</li>
+            </ul>
         </div>
-        <imagen-web nombre="portada" alt="Ilustración: un analista en una sala de monitoreo frente a seis pantallas de cámaras que detectan personas" prioridad="true" class="portada__imagen" />
+        <partial name="_ClipPortada" />
     </div>
-</section>
 
-<section class="seccion" aria-labelledby="t-que-hacemos">
-    <div class="contenedor dos-columnas">
-        <div>
-            <span class="etiqueta">Qué hacemos</span>
-            <h2 id="t-que-hacemos">Las cámaras graban. Nosotros entendemos lo que pasa.</h2>
-            <p>La mayoría de los negocios tiene cámaras, pero nadie tiene tiempo de mirarlas. Las grabaciones
-               se usan solo después de un problema, cuando ya es tarde.</p>
-            <p>Nuestro equipo analiza esas imágenes de forma continua, detecta patrones y te entrega
-               información accionable: qué pasó, dónde, cuándo y cómo evitar que se repita.</p>
-        </div>
-        <ul class="cifras" aria-label="Datos clave">
+    <div class="contenedor">
+        <ul class="metricas" aria-label="Datos clave">
             <li><strong>+20</strong><span>años de experiencia en seguridad</span></li>
-            <li><strong>24/7</strong><span>monitoreo con analistas</span></li>
-            <li><strong>En vivo</strong><span>y revisión de grabaciones</span></li>
+            <li><strong>24/7</strong><span>monitoreo con analistas especializados</span></li>
+            <li><strong>En vivo</strong><span>alertas y revisión de grabaciones</span></li>
             <li><strong>A medida</strong><span>de tu operación y tus cámaras</span></li>
         </ul>
     </div>
 </section>
 
+@* ================= El problema ================= *@
+<section class="seccion" aria-labelledby="t-problema">
+    <div class="contenedor">
+        <div class="titulo-seccion">
+            <span class="etiqueta">El problema</span>
+            <h2 id="t-problema">Las cámaras graban. Nadie las está mirando.</h2>
+            <p>La mayoría de los negocios ya tiene cámaras, pero las grabaciones se revisan solo después de un problema, cuando la mercadería ya no está.</p>
+        </div>
+        <div class="tarjetas tarjetas--tres">
+            <article class="tarjeta tarjeta--plana">
+                <span class="tarjeta__icono"><partial name="_Icono" model='"ojo"' /></span>
+                <h3>Nadie tiene tiempo de mirar</h3>
+                <p>El personal atiende, repone y cobra. Las pantallas de seguridad quedan solas la mayor parte del día.</p>
+            </article>
+            <article class="tarjeta tarjeta--plana">
+                <span class="tarjeta__icono"><partial name="_Icono" model='"reloj"' /></span>
+                <h3>El hurto aparece tarde</h3>
+                <p>Se descubre en el inventario, semanas después, cuando ya no hay forma de saber quién, cuándo ni cómo.</p>
+            </article>
+            <article class="tarjeta tarjeta--plana">
+                <span class="tarjeta__icono"><partial name="_Icono" model='"video"' /></span>
+                <h3>Revisar grabaciones no escala</h3>
+                <p>Buscar un evento entre horas de video lleva días. Nosotros lo hacemos todos los días, por vos.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ================= Clips de detección ================= *@
+<partial name="_ClipsAnalitica" />
+
+@* ================= Cómo funciona ================= *@
+<section id="como-funciona" class="seccion" aria-labelledby="t-como">
+    <div class="contenedor">
+        <div class="titulo-seccion">
+            <span class="etiqueta">Cómo funciona</span>
+            <h2 id="t-como">De tus cámaras a una alerta, en cuatro pasos</h2>
+            <p>Sin obras ni equipos nuevos en la mayoría de los casos. Empezamos con un diagnóstico de tu operación.</p>
+        </div>
+        <ol class="pasos pasos--linea">
+            <li><h3>Diagnóstico</h3><p>Conversamos sobre tu negocio, tus pérdidas y lo que querés controlar.</p></li>
+            <li><h3>Configuración</h3><p>Usamos tus cámaras actuales o te recomendamos qué ajustar. Definimos zonas sensibles, horarios e indicadores.</p></li>
+            <li><h3>Detección y análisis</h3><p>La analítica marca los gestos sospechosos y nuestros analistas los confirman, en vivo y en grabaciones.</p></li>
+            <li><h3>Alertas e informes</h3><p>Tu personal recibe la alerta en el momento y vos, informes periódicos con hallazgos y recomendaciones.</p></li>
+        </ol>
+    </div>
+</section>
+
+@* ================= Servicios ================= *@
 <section id="servicios" class="seccion seccion--alt" aria-labelledby="t-servicios">
     <div class="contenedor">
-        <span class="etiqueta">Servicios</span>
-        <h2 id="t-servicios">Soluciones para cada tipo de pérdida</h2>
-        <p class="seccion__intro">Desde un incidente puntual hasta un programa continuo de prevención.</p>
-        <div class="tarjetas">
+        <div class="titulo-seccion titulo-seccion--fila">
+            <div>
+                <span class="etiqueta">Servicios</span>
+                <h2 id="t-servicios">Una solución para cada tipo de pérdida</h2>
+            </div>
+            <a class="enlace-flecha" href="/servicios">Ver todos los servicios <partial name="_Icono" model='"flecha"' /></a>
+        </div>
+        <div class="tarjetas tarjetas--tres">
             @foreach (var servicio in Model.Servicios)
             {
                 <partial name="_TarjetaServicio" model="servicio" />
@@ -54,30 +103,51 @@
     </div>
 </section>
 
-<section id="como-funciona" class="seccion" aria-labelledby="t-como">
+@* ================= Sectores (mosaico con fotos) ================= *@
+<section id="sectores" class="seccion" aria-labelledby="t-sectores">
     <div class="contenedor">
-        <span class="etiqueta">Cómo funciona</span>
-        <h2 id="t-como">Empezar es simple</h2>
-        <ol class="pasos">
-            <li><h3>Diagnóstico</h3><p>Conversamos sobre tu negocio, tus pérdidas y lo que querés controlar.</p></li>
-            <li><h3>Propuesta</h3><p>Usamos tus cámaras actuales o te recomendamos qué ajustar. Definimos zonas, horarios e indicadores.</p></li>
-            <li><h3>Monitoreo y análisis</h3><p>Nuestros analistas siguen los eventos en vivo y revisan grabaciones según lo acordado.</p></li>
-            <li><h3>Informes y mejora</h3><p>Recibís alertas en el momento e informes periódicos con hallazgos y recomendaciones.</p></li>
-        </ol>
+        <div class="titulo-seccion titulo-seccion--fila">
+            <div>
+                <span class="etiqueta">Sectores</span>
+                <h2 id="t-sectores">Pensado para negocios como el tuyo</h2>
+            </div>
+            <a class="enlace-flecha" href="/sectores">Ver cómo trabajamos en cada sector <partial name="_Icono" model='"flecha"' /></a>
+        </div>
+        <ul class="mosaico">
+            @foreach (var sector in Model.Sectores)
+            {
+                <li class="mosaico__item">
+                    @if (!string.IsNullOrEmpty(sector.Imagen))
+                    {
+                        <imagen-web nombre="sectores/@sector.Imagen" alt="" sizes="(min-width: 900px) 33vw, 100vw" class="mosaico__foto" />
+                    }
+                    <div class="mosaico__texto">
+                        <h3>@sector.Nombre</h3>
+                        <p>@sector.Descripcion</p>
+                    </div>
+                </li>
+            }
+        </ul>
     </div>
 </section>
 
-<section id="sectores" class="seccion seccion--alt" aria-labelledby="t-sectores">
+@* ================= Privacidad y confianza ================= *@
+<section class="seccion seccion--alt" aria-labelledby="t-privacidad">
     <div class="contenedor">
-        <span class="etiqueta">Sectores</span>
-        <h2 id="t-sectores">Trabajamos con negocios como el tuyo</h2>
-        <ul class="sectores">
-            @foreach (var sector in Model.Sectores)
-            {
-                <li class="sector"><h3>@sector.Nombre</h3><p>@sector.Descripcion</p></li>
-            }
-        </ul>
-        <p><a href="/sectores">Ver cómo trabajamos en cada sector →</a></p>
+        <div class="confianza">
+            <div>
+                <span class="etiqueta">Privacidad y confianza</span>
+                <h2 id="t-privacidad">Tus imágenes, protegidas como corresponde</h2>
+                <p>Trabajamos con confidencialidad y dentro del marco de la Ley N.º 18.331 de Protección de Datos Personales. Analizamos conductas para prevenir pérdidas, no para exponer a nadie.</p>
+                <a class="enlace-flecha" href="/privacidad">Leer la política de privacidad <partial name="_Icono" model='"flecha"' /></a>
+            </div>
+            <ul class="confianza__lista">
+                <li><span class="tarjeta__icono"><partial name="_Icono" model='"documento"' /></span><div><strong>Ley N.º 18.331</strong><span>Tratamiento de imágenes dentro del marco legal uruguayo.</span></div></li>
+                <li><span class="tarjeta__icono"><partial name="_Icono" model='"candado"' /></span><div><strong>Acceso restringido</strong><span>Solo el equipo asignado accede a tus cámaras.</span></div></li>
+                <li><span class="tarjeta__icono"><partial name="_Icono" model='"escudo"' /></span><div><strong>Uso acordado</strong><span>Las imágenes se usan solo para los fines definidos con vos.</span></div></li>
+                <li><span class="tarjeta__icono"><partial name="_Icono" model='"usuario"' /></span><div><strong>Confirmación humana</strong><span>Cada alerta la revisa un analista antes de llegar a tu equipo.</span></div></li>
+            </ul>
+        </div>
     </div>
 </section>
 
@@ -85,8 +155,10 @@
 {
     <section class="seccion" aria-labelledby="t-testimonios">
         <div class="contenedor">
-            <span class="etiqueta">Clientes</span>
-            <h2 id="t-testimonios">Lo que dicen quienes ya trabajan con nosotros</h2>
+            <div class="titulo-seccion">
+                <span class="etiqueta">Clientes</span>
+                <h2 id="t-testimonios">Lo que dicen quienes ya trabajan con nosotros</h2>
+            </div>
             <div class="tarjetas">
                 @foreach (var t in Model.Testimonios)
                 {
@@ -103,26 +175,36 @@
     </section>
 }
 
+@* ================= Preguntas frecuentes ================= *@
 <section class="seccion seccion--alt" aria-labelledby="t-faq">
-    <div class="contenedor faq">
-        <span class="etiqueta">Preguntas frecuentes</span>
-        <h2 id="t-faq">Antes de empezar</h2>
-        <details>
-            <summary>¿Necesito comprar cámaras nuevas?</summary>
-            <p>No necesariamente. En la mayoría de los casos trabajamos con las cámaras que ya tenés. Si hay zonas sin cobertura o equipos que no alcanzan la calidad necesaria, te lo indicamos en el diagnóstico.</p>
-        </details>
-        <details>
-            <summary>¿En qué se diferencia de una empresa de monitoreo tradicional?</summary>
-            <p>El monitoreo tradicional reacciona a alarmas. Nosotros analizamos comportamientos y procesos para encontrar las causas de las pérdidas, incluso las que no disparan ninguna alarma.</p>
-        </details>
-        <details>
-            <summary>¿Qué pasa con la privacidad de mis empleados y clientes?</summary>
-            <p>Trabajamos con confidencialidad y dentro del marco de la Ley N.º 18.331 de Protección de Datos Personales. El acceso a las imágenes es restringido y se usa solo para los fines acordados.</p>
-        </details>
-        <details>
-            <summary>¿Puedo contratar solo el análisis de un incidente puntual?</summary>
-            <p>Sí. El <a href="/servicios/analisis-de-caso-critico">análisis de caso crítico</a> está pensado justamente para eso, sin necesidad de un contrato continuo.</p>
-        </details>
+    <div class="contenedor faq-grilla">
+        <div class="titulo-seccion">
+            <span class="etiqueta">Preguntas frecuentes</span>
+            <h2 id="t-faq">Antes de empezar</h2>
+            <p>¿Tenés otra duda? <a href="/contacto">Escribinos</a> y te respondemos en el día.</p>
+        </div>
+        <div class="faq">
+            <details>
+                <summary>¿Necesito comprar cámaras nuevas?</summary>
+                <p>No necesariamente. En la mayoría de los casos trabajamos con las cámaras que ya tenés. Si hay zonas sin cobertura o equipos que no alcanzan la calidad necesaria, te lo indicamos en el diagnóstico.</p>
+            </details>
+            <details>
+                <summary>¿Qué tipo de conductas detectan?</summary>
+                <p>Gestos que anticipan un hurto: productos que van a la mochila, a la cartera, al bolsillo o bajo la ropa, y otras conductas sospechosas que definimos junto con vos según tu negocio. Cada alerta la confirma un analista.</p>
+            </details>
+            <details>
+                <summary>¿En qué se diferencia de una empresa de monitoreo tradicional?</summary>
+                <p>El monitoreo tradicional reacciona a alarmas. Nosotros analizamos comportamientos y procesos para encontrar las causas de las pérdidas, incluso las que no disparan ninguna alarma.</p>
+            </details>
+            <details>
+                <summary>¿Qué pasa con la privacidad de mis empleados y clientes?</summary>
+                <p>Trabajamos con confidencialidad y dentro del marco de la Ley N.º 18.331 de Protección de Datos Personales. El acceso a las imágenes es restringido y se usa solo para los fines acordados.</p>
+            </details>
+            <details>
+                <summary>¿Puedo contratar solo el análisis de un incidente puntual?</summary>
+                <p>Sí. El <a href="/servicios/analisis-de-caso-critico">análisis de caso crítico</a> está pensado justamente para eso, sin necesidad de un contrato continuo.</p>
+            </details>
+        </div>
     </div>
 </section>
 

@@ -1,0 +1,23 @@
+{
+  // F5 en VS Code (requiere la extensión "C# Dev Kit" o "C#").
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sitio (desarrollo)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "compilar",
+      "program": "${workspaceFolder}/src/AnaliticaCritica.Web/bin/Debug/net10.0/AnaliticaCritica.Web.dll",
+      "cwd": "${workspaceFolder}/src/AnaliticaCritica.Web",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5169"
+      }
+    }
+  ]
+}

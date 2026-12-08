@@ -1,0 +1,83 @@
+@using static AnaliticaCritica.Web.Utilidades.SvgDeteccion
+@*
+    "Así lo vemos": clips animados que muestran cómo la analítica detecta conductas sospechosas de hurto.
+    No son videos: es una foto + una capa SVG animada con CSS (pesa casi nada y se ve nítida en cualquier pantalla).
+    Las coordenadas del SVG (viewBox 750×500) coinciden con la foto recortada a 3:2. Piezas: Utilidades/SvgDeteccion.cs.
+    Animación: wwwroot/css/site.css (sección "Clips"). Reloj, contadores y arranque al hacerse visibles: wwwroot/js/site.js.
+    El clip de la mochila está en la portada (_ClipPortada.cshtml).
+
+    IMPORTANTE (licencia de las fotos): son fotos de archivo de Pexels, que no permite mostrar a personas
+    reconocibles "bajo una luz negativa". Por eso se eligieron tomas sin caras visibles (de espaldas o recortadas)
+    y la sección aclara que son recreaciones. Si se cambian las fotos, mantener ese criterio.
+*@
+<section class="seccion seccion--oscura" aria-labelledby="t-clips">
+    <div class="contenedor">
+        <div class="titulo-seccion titulo-seccion--centro">
+            <span class="etiqueta">Así lo vemos</span>
+            <h2 id="t-clips">Detectamos el gesto, no esperamos al inventario</h2>
+            <p>La analítica marca los movimientos que anticipan un hurto. Un analista lo confirma y tu personal recibe la alerta mientras la persona sigue en el local.</p>
+        </div>
+
+        <div class="clips">
+            <figure class="clip">
+                <div class="clip__pantalla">
+                    <imagen-web nombre="clips/bolsillo" alt="Recreación: primer plano de una mano que se acerca al bolsillo de un abrigo en un supermercado; el sistema marca la mano y el bolsillo" sizes="(min-width: 900px) 50vw, 100vw" class="clip__foto" />
+                    <div class="clip__barrido" aria-hidden="true"></div>
+                    <svg class="clip__capa" viewBox="0 0 750 500" aria-hidden="true">
+                        <g class="clip__paso-1 clip__seguir">
+                            @Caja(400, 150, 210, 190)
+                            @Etiqueta(400, 150, "Mano · 94%")
+                        </g>
+                        <g class="clip__paso-2">
+                            @Caja(250, 300, 230, 150, "clip--aviso")
+                            @Etiqueta(250, 300, "Bolsillo", "clip--aviso")
+                        </g>
+                        <g class="clip__paso-3">
+                            @Flecha("M470,300 C450,330 420,350 400,380", 400, 380, 120)
+                        </g>
+                        <g class="clip__zona-alerta">
+                            @Caja(250, 300, 230, 150, "clip--alerta")
+                        </g>
+                    </svg>
+                    <div class="clip__rec" aria-hidden="true"><span class="clip__punto"></span>REC · CAM 06 · <span class="clip__hora">11:20:48</span></div>
+                    <div class="clip__alerta clip__alerta--derecha" aria-hidden="true"><strong>⚠ Mano al bolsillo tras tomar producto</strong><span>Pasillo 4 · revisar en salida</span></div>
+                </div>
+                <figcaption>
+                    <h3>Manos en los bolsillos</h3>
+                    <p>Un producto que se toma de la góndola y termina en el bolsillo dispara la alerta.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="clip">
+                <div class="clip__pantalla">
+                    <imagen-web nombre="clips/campera" alt="Recreación: primer plano de una persona que sostiene varias latas junto a su campera frente a una góndola; el sistema marca el producto y la campera" sizes="(min-width: 900px) 50vw, 100vw" class="clip__foto" />
+                    <div class="clip__barrido" aria-hidden="true"></div>
+                    <svg class="clip__capa" viewBox="0 0 750 500" aria-hidden="true">
+                        <g class="clip__paso-1 clip__seguir">
+                            @Caja(235, 245, 215, 160)
+                            @Etiqueta(300, 245, "Producto · 4 u.")
+                        </g>
+                        <g class="clip__paso-2">
+                            @Caja(15, 70, 225, 410, "clip--aviso")
+                            @Etiqueta(15, 110, "Campera", "clip--aviso")
+                        </g>
+                        <g class="clip__paso-3">
+                            @Flecha("M270,300 C230,280 200,250 165,235", 165, 235, 205)
+                        </g>
+                        <g class="clip__zona-alerta">
+                            @Caja(15, 70, 225, 410, "clip--alerta")
+                        </g>
+                    </svg>
+                    <div class="clip__rec" aria-hidden="true"><span class="clip__punto"></span>REC · CAM 09 · <span class="clip__hora">20:05:31</span></div>
+                    <div class="clip__alerta clip__alerta--derecha" aria-hidden="true"><strong>⚠ Producto hacia la campera</strong><span>Góndola de bebidas · alerta al encargado</span></div>
+                </div>
+                <figcaption>
+                    <h3>Ocultamiento bajo la ropa</h3>
+                    <p>Detectamos cuando la mercadería se acerca a la campera o al cuerpo en lugar de ir al carro.</p>
+                </figcaption>
+            </figure>
+        </div>
+
+        <p class="clips__nota">Escenas recreadas con fotos de archivo para mostrar cómo funciona el sistema; no corresponden a incidentes reales.</p>
+    </div>
+</section>

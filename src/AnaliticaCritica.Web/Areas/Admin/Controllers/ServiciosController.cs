@@ -1,11 +1,14 @@
 using AnaliticaCritica.Web.Data;
 using AnaliticaCritica.Web.Models;
-using AnaliticaCritica.Web.Services;
+using AnaliticaCritica.Web.Utilidades;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace AnaliticaCritica.Web.Areas.Admin.Controllers;
 
+/// <summary>
+/// Panel → servicios: listar, crear, editar y publicar/ocultar. Vistas: Areas/Admin/Views/Servicios/.
+/// </summary>
 // Se llama igual que el ServiciosController público, pero vive en otro namespace y en el área "Admin":
 // ASP.NET los distingue sin problema (y cada uno busca sus vistas en su propia carpeta).
 [Route("admin/servicios")]

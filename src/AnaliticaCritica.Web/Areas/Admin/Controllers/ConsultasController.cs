@@ -4,6 +4,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AnaliticaCritica.Web.Areas.Admin.Controllers;
 
+/// <summary>
+/// Panel → consultas recibidas por el formulario: listado con filtros y páginas, detalle,
+/// marcar como leída/no leída y eliminar. Vistas: Areas/Admin/Views/Consultas/.
+/// Hereda de AdminController: exige sesión de administrador.
+/// </summary>
 [Route("admin/consultas")]
 public class ConsultasController(AppDbContext db, ILogger<ConsultasController> logger) : AdminController
 {

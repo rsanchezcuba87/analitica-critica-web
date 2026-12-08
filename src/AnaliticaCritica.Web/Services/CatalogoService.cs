@@ -22,6 +22,18 @@ public class CatalogoService(AppDbContext db)
         db.Servicios.AsNoTracking()
             .FirstOrDefaultAsync(s => s.Activo && s.Slug == slug);
 
+    /// <summary>
+    /// Servicios para sugerir al pie de una página de servicio ("otros servicios").
+    /// El Where y el Take se traducen a SQL (WHERE ... LIMIT 3): la base devuelve solo esas filas,
+    /// en vez de traer todos los servicios a memoria y filtrarlos en C#.
+    /// </summary>
+    public Task<List<Servicio>> OtrosServiciosAsync(int excluirId, int cantidad = 3) =>
+        db.Servicios.AsNoTracking()
+            .Where(s => s.Activo && s.Id != excluirId)
+            .OrderBy(s => s.Orden)
+            .Take(cantidad)
+            .ToListAsync();
+
     public Task<List<Sector>> SectoresAsync() =>
         db.Sectores.AsNoTracking()
             .OrderBy(s => s.Orden)

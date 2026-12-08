@@ -1,7 +1,20 @@
 @model Servicio
 @* Vista parcial: un pedazo de HTML reutilizable. Se usa con <partial name="_TarjetaServicio" model="..." /> *@
+@{
+    var icono = Model.Slug switch
+    {
+        "analisis-de-caso-critico"       => "lupa",
+        "monitoreo-de-puntos-calientes"  => "diana",
+        "programa-integral-de-prevencion" => "escudo",
+        "prevencion-de-robo-de-clientes" => "bolsa",
+        "prevencion-de-robo-interno"     => "usuario",
+        "control-de-uso-de-activos"      => "engranaje",
+        _                                => "camara"
+    };
+}
 <article class="tarjeta tarjeta--enlace">
+    <span class="tarjeta__icono"><partial name="_Icono" model="icono" /></span>
     <h3><a asp-controller="Servicios" asp-action="Detalle" asp-route-slug="@Model.Slug">@Model.Titulo</a></h3>
     <p>@Model.Resumen</p>
-    <span class="tarjeta__mas" aria-hidden="true">Ver servicio →</span>
+    <span class="tarjeta__mas" aria-hidden="true">Ver servicio <partial name="_Icono" model='"flecha"' /></span>
 </article>

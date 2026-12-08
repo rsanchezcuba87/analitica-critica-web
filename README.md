@@ -11,6 +11,17 @@ dotnet tool restore
 dotnet run --project src/AnaliticaCritica.Web
 ```
 
+O doble clic en un lanzador de la carpeta `lanzadores/`, o **F5** en VS Code:
+
+| Lanzador | Para |
+|---|---|
+| **`lanzadores/iniciar-local.cmd`** | Solo esta PC: http://localhost:5169 |
+| **`lanzadores/iniciar-red.cmd`** | Otros equipos y celulares del mismo Wi-Fi |
+| **`lanzadores/iniciar-internet.cmd`** | Cualquiera, con un túnel de Cloudflare (dirección `https://….trycloudflare.com`) |
+
+Detalles y precauciones de cada uno en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md#1-probarlo-desde-tu-pc-los-lanzadores). Para generar la versión a subir al servidor:
+**`lanzadores/publicar.cmd`** — todos los pasos de despliegue están en [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
+
 Abrí la dirección que aparece en la consola. La primera vez se crea sola la base `analiticacritica.db`
 con los servicios, sectores y testimonios de ejemplo. No hay que configurar nada más.
 
@@ -72,10 +83,10 @@ En producción va en la variable de entorno `Smtp__Password`.
 
 ## Pendientes antes de publicar
 
-- [x] Logo: redibujado en SVG a partir de una captura (`Views/Shared/_LogoIcono.cshtml`, `wwwroot/img/logo.svg`, `wwwroot/favicon.svg`). Si existe el archivo vectorial oficial, reemplazarlo.
+- [x] Logo: redibujado en SVG a partir de una captura (`Views/Shared/_LogoIcono.cshtml`, `wwwroot/img/marca/logo.svg`, `wwwroot/favicon.svg`). Si existe el archivo vectorial oficial, reemplazarlo.
 - [ ] Color de acento oficial: el azul `#011b5d` sale del logo; el cian `#22c3e6` sigue siendo provisorio (variables al inicio de `wwwroot/css/site.css`).
 - [ ] Datos de contacto reales en `appsettings.json`.
-- [x] Imágenes: 8 ilustraciones vectoriales propias (ver [herramientas/IMAGENES.md](herramientas/IMAGENES.md)). Si prefieren fotos, ahí están las instrucciones.
+- [x] Imágenes: fotos reales de Pexels, de uso comercial libre (ver [herramientas/imagenes/IMAGENES.md](herramientas/imagenes/IMAGENES.md)). Antes de publicar, confirmar que les gustan o reemplazarlas por fotos propias.
 - [ ] **Testimonios reales**: los 2 actuales dicen `[PROVISORIO]`.
 - [ ] Texto legal de la política de privacidad (Ley N.º 18.331).
 - [ ] Confirmar las cifras de la portada (+20 años, 24/7).
@@ -85,21 +96,27 @@ En producción va en la variable de entorno `Smtp__Password`.
 
 ```
 src/AnaliticaCritica.Web/
-  Areas/Admin/   Panel: Panel (resumen), Consultas, Servicios — todo exige el rol "Admin"
+  Program.cs     Punto de entrada: servicios → base de datos → pipeline → arrancar
+  Configuracion/ Arranque: registro de servicios, seguridad, políticas, cabeceras, primer admin
   Controllers/   Home, Servicios, Sectores, Contacto, Seo (sitemap/robots), Cuenta (ingreso)
+  Areas/Admin/   Panel: Panel (resumen), Consultas, Servicios — todo exige el rol "Admin"
+  Models/        Entidades/ (tablas), Formularios/ (lo que llega del navegador), Vistas/ (ViewModels)
   Data/          AppDbContext, datos iniciales y migraciones
-  Models/        Entidades (Servicio, Sector, Contacto, Testimonio), formularios y modelos de vista
+  Services/      Servicios inyectables: CatalogoService (consultas) e IEnviadorCorreo (correo)
   Options/       Clases de configuración (SitioOptions, SmtpOptions, AdminOptions)
-  Services/      Catálogo, correo, JSON-LD, creación del admin, slugs, hora local
+  Utilidades/    Slug, HoraLocal, DatosEstructurados (JSON-LD), SvgDeteccion
   TagHelpers/    <imagen-web>: imágenes responsivas
   Views/         Vistas Razor
-  wwwroot/       CSS, JS e imágenes
-herramientas/    Scripts para generar las ilustraciones y optimizar imágenes
-docs/            Ejercicios de práctica
+  wwwroot/       CSS, JS, fuentes e imágenes
+herramientas/    Scripts para ilustraciones, optimizar imágenes y publicar
+docs/            ESTRUCTURA (mapa), DESPLIEGUE, EJERCICIOS y Guia-del-proyecto.pdf
 ```
+
+Mapa detallado: [docs/ESTRUCTURA.md](docs/ESTRUCTURA.md). Explicación completa para programadores:
+[docs/Guia-del-proyecto.pdf](docs/Guia-del-proyecto.pdf).
 
 ## Pasar a PostgreSQL
 
 1. `dotnet add src/AnaliticaCritica.Web package Npgsql.EntityFrameworkCore.PostgreSQL --version 10.*`
-2. En `Program.cs`, cambiar `UseSqlite` por `UseNpgsql`, y actualizar la cadena de conexión.
+2. En `Configuracion/ConfiguracionServicios.cs`, cambiar `UseSqlite` por `UseNpgsql`, y actualizar la cadena de conexión.
 3. Borrar `Data/Migrations/` y generar una migración nueva: `dotnet ef migrations add Inicial --project src/AnaliticaCritica.Web --output-dir Data/Migrations`.

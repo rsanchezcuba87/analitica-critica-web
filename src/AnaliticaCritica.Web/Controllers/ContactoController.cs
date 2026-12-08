@@ -1,4 +1,5 @@
 using System.Text;
+using AnaliticaCritica.Web.Configuracion;
 using AnaliticaCritica.Web.Data;
 using AnaliticaCritica.Web.Models;
 using AnaliticaCritica.Web.Services;
@@ -8,6 +9,11 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace AnaliticaCritica.Web.Controllers;
 
+/// <summary>
+/// Formulario de contacto.  GET /contacto (muestra el formulario) · POST /contacto (lo recibe)
+/// · GET /contacto/gracias. Guarda la consulta en la base (tabla Contactos) y avisa por correo.
+/// Vistas: Views/Contacto/. Modelo del formulario: Models/Formularios/ContactoFormulario.cs.
+/// </summary>
 [Route("contacto")]
 public class ContactoController(
     AppDbContext db,
@@ -27,7 +33,7 @@ public class ContactoController(
     // POST /contacto
     [HttpPost("")]
     [ValidateAntiForgeryToken]          // rechaza envíos que no salieron de nuestro formulario (CSRF)
-    [EnableRateLimiting("contacto")]    // máximo de envíos por IP (ver Program.cs)
+    [EnableRateLimiting(Politicas.LimiteContacto)] // máximo de envíos por IP (ver Configuracion/ConfiguracionSeguridad.cs)
     public async Task<IActionResult> Index(ContactoFormulario form, CancellationToken ct)
     {
         // Bot detectado: fingimos éxito para no darle pistas, pero no guardamos nada.

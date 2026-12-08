@@ -3,9 +3,12 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace AnaliticaCritica.Web.TagHelpers;
 
 /// <summary>
-/// Uso en una vista:  &lt;imagen-web nombre="portada" alt="Analista frente a monitores" prioridad="true" /&gt;
+/// Uso en una vista:  &lt;imagen-web nombre="secciones/portada" alt="Analista frente a monitores" prioridad="true" /&gt;
 /// Genera un &lt;img&gt; con srcset (750 y 1500 px): el navegador descarga solo el tamaño que necesita.
-/// Las imágenes se generan con herramientas/optimizar-imagenes.cs.
+/// "nombre" es la ruta dentro de wwwroot/img, sin el sufijo de tamaño: "secciones/portada" usa
+/// img/secciones/portada-750.webp y img/secciones/portada-1500.webp.
+/// Carpetas: marca/ (logo, imagen para compartir), secciones/ (fotos de páginas), sectores/, clips/.
+/// Las imágenes se generan con herramientas/imagenes/optimizar-imagenes.cs.
 /// </summary>
 [HtmlTargetElement("imagen-web", TagStructure = TagStructure.WithoutEndTag)]
 public class ImagenWebTagHelper(IWebHostEnvironment entorno) : TagHelper

@@ -1,0 +1,40 @@
+@using static AnaliticaCritica.Web.Utilidades.SvgDeteccion
+@*
+    Clip principal de la portada: "ventana" del monitor en vivo con la detección de ocultamiento en mochila.
+    Foto + capa SVG animada (ver _ClipsAnalitica.cshtml para la explicación y el criterio de las fotos).
+*@
+<div class="monitor">
+    <div class="monitor__barra" aria-hidden="true">
+        <span class="monitor__puntos"><i></i><i></i><i></i></span>
+        <span class="monitor__titulo">Analítica Crítica · Monitor en vivo</span>
+        <span class="monitor__estado"><span class="monitor__led"></span>Conectado</span>
+    </div>
+    <figure class="clip clip--portada">
+        <div class="clip__pantalla">
+            <imagen-web nombre="clips/mochila" alt="Recreación: una clienta de espaldas, con mochila, frente a una góndola de snacks; el sistema marca la mochila y el recorrido de un producto hacia ella" prioridad="true" class="clip__foto" />
+            <div class="clip__barrido" aria-hidden="true"></div>
+            <svg class="clip__capa" viewBox="0 0 750 500" aria-hidden="true">
+                <g class="clip__paso-1 clip__seguir">
+                    @Caja(95, 80, 375, 420)
+                    @Etiqueta(300, 80, "Persona · 96%")
+                </g>
+                <g class="clip__paso-2">
+                    @Caja(505, 110, 240, 290, "clip--aviso")
+                    @Etiqueta(505, 110, "Góndola 12", "clip--aviso")
+                </g>
+                <g class="clip__paso-3">
+                    @Caja(95, 250, 240, 250, "clip--aviso")
+                    @Etiqueta(115, 290, "Mochila abierta", "clip--aviso")
+                    @Flecha("M560,300 C500,250 400,260 345,330", 345, 330, 128)
+                </g>
+                <g class="clip__zona-alerta">
+                    @Caja(95, 250, 240, 250, "clip--alerta")
+                </g>
+            </svg>
+            <div class="clip__rec" aria-hidden="true"><span class="clip__punto"></span>REC · CAM 03 · <span class="clip__hora">18:42:05</span></div>
+            <div class="clip__dato" aria-hidden="true">Alertas hoy: <strong data-contador="4">4</strong></div>
+            <div class="clip__alerta clip__alerta--derecha" aria-hidden="true"><strong>⚠ Posible ocultamiento en mochila</strong><span>Pasillo 12 · aviso enviado al guardia de salida</span></div>
+        </div>
+        <figcaption class="sr-only">Ejemplo recreado: el sistema detecta un producto que va a una mochila y envía la alerta.</figcaption>
+    </figure>
+</div>

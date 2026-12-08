@@ -7,15 +7,9 @@ using MimeKit;
 namespace AnaliticaCritica.Web.Services;
 
 /// <summary>
-/// Una interfaz describe QUÉ hace un servicio, sin decir CÓMO.
-/// El controlador depende de la interfaz; así podemos cambiar la implementación
-/// (SMTP, SendGrid, un falso para tests...) sin tocar el controlador.
+/// Envía los avisos por correo con MailKit. Si no hay servidor SMTP configurado (Smtp:Host vacío),
+/// guarda cada correo como archivo .eml en App_Data/correos: así se puede probar todo en la notebook.
 /// </summary>
-public interface IEnviadorCorreo
-{
-    Task EnviarAsync(string asunto, string cuerpoTexto, string? responderA = null, CancellationToken ct = default);
-}
-
 public class EnviadorCorreo(
     IOptions<SmtpOptions> smtpConfig,
     IOptions<SitioOptions> sitioConfig,

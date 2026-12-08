@@ -4,6 +4,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AnaliticaCritica.Web.Areas.Admin.Controllers;
 
+/// <summary>
+/// GET /admin → inicio del panel: contadores y últimas consultas.
+/// Vista: Areas/Admin/Views/Panel/Index.cshtml. Hereda de AdminController: exige sesión de administrador.
+/// </summary>
 [Route("admin")]
 public class PanelController(AppDbContext db) : AdminController
 {
