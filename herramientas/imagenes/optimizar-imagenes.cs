@@ -3,7 +3,8 @@
 // Lee:     herramientas/imagenes/originales/**/*.jpg|jpeg|png|webp  (fotos tal cual se descargan)
 // Escribe: src/AnaliticaCritica.Web/wwwroot/img/ con LA MISMA estructura de subcarpetas:
 //            originales/sectores/deposito.jpg → img/sectores/deposito-750.webp y deposito-1500.webp (recorte 3:2)
-//          y img/marca/compartir.jpg (1200×630, a partir de "portada"), la imagen para redes sociales.
+//          Excepción, la carpeta marca/: originales/marca/compartir.jpg → img/marca/compartir.jpg
+//            (1200×630, JPEG), la imagen que aparece al compartir un enlace en WhatsApp, redes, etc.
 // Opcional: dotnet run herramientas/imagenes/optimizar-imagenes.cs <carpeta-entrada> [<carpeta-salida>]
 #:package SkiaSharp@3.*
 using SkiaSharp;
@@ -28,18 +29,21 @@ foreach (var archivo in archivos)
 {
     var nombre = Path.GetFileNameWithoutExtension(archivo).ToLowerInvariant();
     // Subcarpeta relativa a la entrada (ej.: "sectores"): se repite en la salida.
-    var carpeta = Path.Combine(salida, Path.GetRelativePath(entrada, Path.GetDirectoryName(archivo)!));
+    var subcarpeta = Path.GetRelativePath(entrada, Path.GetDirectoryName(archivo)!);
+    var carpeta = Path.Combine(salida, subcarpeta);
     Directory.CreateDirectory(carpeta);
     using var original = SKBitmap.Decode(archivo) ?? throw new Exception($"No se pudo leer {archivo}");
-
     var foco = focos.GetValueOrDefault(nombre, 0.5f);
-    foreach (var ancho in new[] { 750, 1500 })
-        Guardar(Recortar(original, ancho, ancho * 2 / 3, foco), Path.Combine(carpeta, $"{nombre}-{ancho}.webp"), SKEncodedImageFormat.Webp, 78);
 
-    if (nombre == "portada")
+    if (subcarpeta.Equals("marca", StringComparison.OrdinalIgnoreCase))
     {
-        Directory.CreateDirectory(Path.Combine(salida, "marca"));
-        Guardar(Recortar(original, 1200, 630, foco), Path.Combine(salida, "marca", "compartir.jpg"), SKEncodedImageFormat.Jpeg, 82);
+        // Imagen para compartir: un solo tamaño (el que piden WhatsApp, Facebook, LinkedIn), en JPEG.
+        Guardar(Recortar(original, 1200, 630, foco), Path.Combine(carpeta, $"{nombre}.jpg"), SKEncodedImageFormat.Jpeg, 82);
+    }
+    else
+    {
+        foreach (var ancho in new[] { 750, 1500 })
+            Guardar(Recortar(original, ancho, ancho * 2 / 3, foco), Path.Combine(carpeta, $"{nombre}-{ancho}.webp"), SKEncodedImageFormat.Webp, 78);
     }
 
     Console.WriteLine($"✓ {Path.GetRelativePath(entrada, archivo)}");

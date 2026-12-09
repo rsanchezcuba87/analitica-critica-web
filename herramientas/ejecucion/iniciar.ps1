@@ -155,28 +155,46 @@ if ($Modo -eq "Internet") {
 }
 
 # ---------------------------------------------------------------------
-# 6) Compilar
+# 6) Compilar (Local y Red) o publicar (Internet)
+#
+#    En Production, ASP.NET sirve los CSS y JS ya comprimidos (site.css.gz, .br) y los busca en wwwroot.
+#    Esos archivos los genera "dotnet publish", no "dotnet build": con un simple build, cuando el navegador
+#    (o Cloudflare) pide la versión gzip, la respuesta sale VACÍA y la página se ve sin estilos.
+#    Por eso el modo Internet usa la versión publicada, igual que un servidor real.
 # ---------------------------------------------------------------------
-Escribir-Titulo "Compilando ($config)..."
-dotnet build $proyecto -c $config --nologo -v quiet
-if ($LASTEXITCODE -ne 0) { Escribir-Error "La compilación falló. Revisá los errores de arriba."; exit 1 }
-$dll = Join-Path $carpetaSitio "bin\$config\net10.0\AnaliticaCritica.Web.dll"
+if ($Modo -eq "Internet") {
+    $publicado = Join-Path $carpetaSitio "bin\Release\publicado"   # dentro de bin/: no va a git
+    Escribir-Titulo "Publicando la versión de producción..."
+    dotnet publish $proyecto -c Release -o $publicado --nologo -v quiet
+    if ($LASTEXITCODE -ne 0) { Escribir-Error "La publicación falló. Revisá los errores de arriba."; exit 1 }
+    $dll = Join-Path $publicado "AnaliticaCritica.Web.dll"
+    # wwwroot de la versión publicada (con los .gz y .br). El resto (appsettings, base, App_Data) sigue
+    # saliendo de la carpeta del proyecto, así los tres modos comparten datos y sesiones.
+    $env:ASPNETCORE_WEBROOT = Join-Path $publicado "wwwroot"
+} else {
+    Escribir-Titulo "Compilando ($config)..."
+    dotnet build $proyecto -c $config --nologo -v quiet
+    if ($LASTEXITCODE -ne 0) { Escribir-Error "La compilación falló. Revisá los errores de arriba."; exit 1 }
+    $dll = Join-Path $carpetaSitio "bin\$config\net10.0\AnaliticaCritica.Web.dll"
+}
 
 # ---------------------------------------------------------------------
 # 7) Arrancar el sitio
-#    Se ejecuta el .dll compilado directamente (no "dotnet run"): así al cerrar se detiene de verdad
+#    Se ejecuta el .dll directamente (no "dotnet run"): así al cerrar se detiene de verdad
 #    y no queda un proceso suelto bloqueando el .dll. La carpeta de trabajo es la del proyecto:
-#    ahí están appsettings.json, wwwroot y la base analiticacritica.db (la misma en los tres modos).
+#    ahí están appsettings.json y la base analiticacritica.db (la misma en los tres modos).
 # ---------------------------------------------------------------------
 $env:ASPNETCORE_ENVIRONMENT = $entorno
 $env:ASPNETCORE_URLS        = $escuchaEn
 
 Escribir-Titulo "Iniciando el sitio en modo $Modo ($entorno)..."
-$sitio = Start-Process dotnet -ArgumentList "`"$dll`"" -WorkingDirectory $carpetaSitio -NoNewWindow -PassThru
-$tunel = $null
+# Ojo: en PowerShell los nombres de variable NO distinguen mayúsculas. $tunel y $Tunel (el parámetro)
+# serían la MISMA variable; por eso los procesos se llaman $procesoSitio y $procesoTunel.
+$procesoSitio = Start-Process dotnet -ArgumentList "`"$dll`"" -WorkingDirectory $carpetaSitio -NoNewWindow -PassThru
+$procesoTunel = $null
 
 try {
-    if (-not (Esperar-Sitio $sitio)) {
+    if (-not (Esperar-Sitio $procesoSitio)) {
         Escribir-Error "El sitio no arrancó. Revisá los mensajes de arriba."
         exit 1
     }
@@ -203,34 +221,60 @@ try {
             # cloudflared se conecta HACIA Cloudflare (no abre puertos en el router ni en el firewall)
             # y Cloudflare reenvía las visitas por ese túnel hasta http://localhost:$Puerto.
             $registro = Join-Path $env:TEMP "analiticacritica-cloudflared.log"
-            if (Test-Path $registro) { Remove-Item $registro -Force }
 
             if ($Tunel) {
                 $argumentos = @("tunnel", "--no-autoupdate", "run", "--url", "http://localhost:$Puerto", $Tunel)
             } else {
                 $argumentos = @("tunnel", "--no-autoupdate", "--url", "http://localhost:$Puerto")
             }
-            Escribir-Titulo "Abriendo el túnel de Cloudflare..."
-            $tunel = Start-Process cloudflared -ArgumentList $argumentos -NoNewWindow -PassThru -RedirectStandardError $registro
 
             if ($Tunel) {
+                Escribir-Titulo "Abriendo el túnel '$Tunel' de Cloudflare..."
+                if (Test-Path $registro) { Remove-Item $registro -Force }
+                $procesoTunel = Start-Process cloudflared -ArgumentList $argumentos -NoNewWindow -PassThru -RedirectStandardError $registro
                 Start-Sleep -Seconds 5
-                if ($tunel.HasExited) { Get-Content $registro -Tail 20; Escribir-Error "El túnel '$Tunel' no se pudo abrir."; exit 1 }
+                if ($procesoTunel.HasExited) { Get-Content $registro -Tail 20; Escribir-Error "El túnel '$Tunel' no se pudo abrir."; exit 1 }
                 Escribir-Titulo "Túnel '$Tunel' conectado: el sitio responde en el dominio configurado para ese túnel."
             } else {
-                # El quick tunnel informa su dirección aleatoria en el registro: la buscamos.
+                # Quick tunnel: cloudflared escribe su dirección aleatoria en el registro; la buscamos.
+                # Si Cloudflare responde 429 ("demasiados pedidos": limita cuántos túneles gratuitos se crean
+                # seguidos), se reintenta tras una espera creciente.
                 $urlPublica = $null
-                $limite = (Get-Date).AddSeconds(45)
-                while (-not $urlPublica -and (Get-Date) -lt $limite -and -not $tunel.HasExited) {
-                    Start-Sleep -Milliseconds 700
-                    if (Test-Path $registro) {
-                        $coincidencia = Select-String -Path $registro -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1
-                        if ($coincidencia) { $urlPublica = $coincidencia.Matches[0].Value }
+                $intentos = 4
+                for ($intento = 1; $intento -le $intentos -and -not $urlPublica; $intento++) {
+                    Escribir-Titulo "Abriendo el túnel de Cloudflare (intento $intento de $intentos)..."
+                    if (Test-Path $registro) { Remove-Item $registro -Force }
+                    $procesoTunel = Start-Process cloudflared -ArgumentList $argumentos -NoNewWindow -PassThru -RedirectStandardError $registro
+
+                    $limite = (Get-Date).AddSeconds(45)
+                    while (-not $urlPublica -and (Get-Date) -lt $limite -and -not $procesoTunel.HasExited) {
+                        Start-Sleep -Milliseconds 700
+                        if (Test-Path $registro) {
+                            $coincidencia = Select-String -Path $registro -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' | Select-Object -First 1
+                            if ($coincidencia) { $urlPublica = $coincidencia.Matches[0].Value }
+                        }
+                    }
+                    if ($urlPublica) { break }
+
+                    if (-not $procesoTunel.HasExited) { Stop-Process -Id $procesoTunel.Id -Force -ErrorAction SilentlyContinue }
+                    $limitado = (Test-Path $registro) -and (Select-String -Path $registro -Pattern 'status 429' -Quiet)
+                    if (-not $limitado) { break }   # otro error: reintentar no lo arregla
+                    if ($intento -lt $intentos) {
+                        $espera = 20 * $intento
+                        Escribir-Aviso "Cloudflare está limitando los túneles gratuitos (error 429). Reintento en $espera segundos..."
+                        Start-Sleep -Seconds $espera
                     }
                 }
+
                 if (-not $urlPublica) {
-                    if (Test-Path $registro) { Get-Content $registro -Tail 20 }
-                    Escribir-Error "No se obtuvo la dirección pública del túnel (¿hay conexión a internet?)."
+                    if (Test-Path $registro) { Get-Content $registro -Tail 10 }
+                    if ((Test-Path $registro) -and (Select-String -Path $registro -Pattern 'status 429' -Quiet)) {
+                        Escribir-Error "Cloudflare sigue rechazando túneles nuevos (429: demasiados pedidos)."
+                        Escribir-Error "Esperá 10 o 15 minutos y probá de nuevo. Pasa si se abren y cierran muchos túneles seguidos."
+                        Escribir-Error "Para no depender de este límite: túnel con nombre y dominio propio (docs/DESPLIEGUE.md)."
+                    } else {
+                        Escribir-Error "No se obtuvo la dirección pública del túnel (¿hay conexión a internet?)."
+                    }
                     exit 1
                 }
                 Write-Host ""
@@ -252,8 +296,8 @@ try {
     Write-Host "Para detener: Ctrl+C o cerrar esta ventana." -ForegroundColor DarkGray
 
     # Mantener la ventana abierta mientras el sitio (y el túnel) sigan vivos.
-    while (-not $sitio.HasExited) {
-        if ($tunel -and $tunel.HasExited) {
+    while (-not $procesoSitio.HasExited) {
+        if ($procesoTunel -and $procesoTunel.HasExited) {
             Escribir-Error "El túnel de Cloudflare se cerró. Últimas líneas del registro:"
             Get-Content $registro -Tail 15
             break
@@ -263,7 +307,7 @@ try {
 }
 finally {
     # Se ejecuta también con Ctrl+C: no dejar procesos sueltos.
-    foreach ($p in @($tunel, $sitio)) {
+    foreach ($p in @($procesoTunel, $procesoSitio)) {
         if ($p -and -not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
     }
     Write-Host "Sitio detenido." -ForegroundColor DarkGray

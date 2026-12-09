@@ -18,9 +18,11 @@ analitica-critica (Web)/
 │   └─ publicar.cmd               genera la versión para subir al servidor
 │
 ├─ docs/                        ESTRUCTURA (este archivo), DESPLIEGUE, EJERCICIOS y la guía en PDF
+│   └─ fuentes/                   Guia-del-proyecto.html: el original editable del PDF
 │
 ├─ herramientas/                Scripts de apoyo (no se publican con el sitio)
 │   ├─ ejecucion/                 iniciar.ps1 (lo usan los lanzadores) y publicar.ps1
+│   ├─ documentacion/             generar-guia-pdf.ps1: docs/fuentes/*.html → docs/*.pdf
 │   ├─ imagenes/                  optimizar-imagenes.cs, recortes.txt, IMAGENES.md (créditos)
 │   │   └─ originales/              fotos tal cual se descargan, por categoría (no van a git)
 │   └─ ilustraciones/             generar-ilustraciones.cs, rasterizar-ilustraciones.ps1
@@ -35,7 +37,7 @@ analitica-critica (Web)/
 | Carpeta | Contenido | Se usa en |
 |---|---|---|
 | `marca/` | `logo.svg`, `compartir.jpg` (vista previa al compartir en redes) | JSON-LD, metadatos del `_Layout` |
-| `secciones/` | `portada`, `camaras`, `analisis-*` | Páginas (por ejemplo, detalle de servicio) |
+| `secciones/` | `camaras` | Fotos de páginas (hoy, el detalle de cada servicio) |
 | `sectores/` | Una foto por sector (`deposito`, `industria`...) | Portada y /sectores; el nombre sale de `Sector.Imagen` |
 | `clips/` | `mochila`, `bolsillo`, `campera` | Clips animados "Así lo vemos" |
 

@@ -3,11 +3,11 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 namespace AnaliticaCritica.Web.TagHelpers;
 
 /// <summary>
-/// Uso en una vista:  &lt;imagen-web nombre="secciones/portada" alt="Analista frente a monitores" prioridad="true" /&gt;
+/// Uso en una vista:  &lt;imagen-web nombre="secciones/camaras" alt="Dos cámaras de seguridad" prioridad="true" /&gt;
 /// Genera un &lt;img&gt; con srcset (750 y 1500 px): el navegador descarga solo el tamaño que necesita.
-/// "nombre" es la ruta dentro de wwwroot/img, sin el sufijo de tamaño: "secciones/portada" usa
-/// img/secciones/portada-750.webp y img/secciones/portada-1500.webp.
-/// Carpetas: marca/ (logo, imagen para compartir), secciones/ (fotos de páginas), sectores/, clips/.
+/// "nombre" es la ruta dentro de wwwroot/img, sin el sufijo de tamaño: "secciones/camaras" usa
+/// img/secciones/camaras-750.webp y img/secciones/camaras-1500.webp.
+/// Carpetas: secciones/ (fotos de páginas), sectores/, clips/ (marca/ tiene el logo y la imagen para compartir).
 /// Las imágenes se generan con herramientas/imagenes/optimizar-imagenes.cs.
 /// </summary>
 [HtmlTargetElement("imagen-web", TagStructure = TagStructure.WithoutEndTag)]

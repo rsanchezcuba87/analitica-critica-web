@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía del proyecto — Analítica Crítica (ASP.NET Core MVC)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --azul:#011b5d; --cian:#1aa9c9; --gris:#5b6478; --fondo:#f3f6fb; --borde:#d9e0ec; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; color: #1b2233; margin: 0; }
+  h1, h2, h3 { color: var(--azul); line-height: 1.2; }
+  h2 { font-size: 17pt; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 3px solid var(--cian); break-after: avoid; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 0 0 8px; padding-left: 20px; }
+  li { margin-bottom: 3px; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; background: var(--fondo); padding: 1px 4px; border-radius: 3px; color: #0b2a6b; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; line-height: 1.45; background: #0f1830; color: #e6ecf7; padding: 10px 12px; border-radius: 6px; margin: 6px 0 10px; white-space: pre-wrap; break-inside: avoid; }
+  pre .c { color: #7fd3e8; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 9.3pt; break-inside: auto; }
+  th { background: var(--azul); color: #fff; text-align: left; padding: 5px 7px; font-weight: 600; }
+  td { padding: 5px 7px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #f8fafd; }
+  .capitulo { break-before: page; }
+  .nota { background: #eaf8fc; border-left: 4px solid var(--cian); padding: 8px 10px; margin: 8px 0 12px; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .alerta { background: #fff4e5; border-left: 4px solid #e8932a; padding: 8px 10px; margin: 8px 0 12px; border-radius: 0 6px 6px 0; break-inside: avoid; }
+  .nota b, .alerta b { color: var(--azul); }
+
+  /* Portada */
+  .portada { height: 255mm; display: flex; flex-direction: column; justify-content: center; padding: 0 8mm; }
+  .portada .marca { font-size: 11pt; letter-spacing: 3px; text-transform: uppercase; color: var(--cian); font-weight: 700; }
+  .portada h1 { font-size: 34pt; margin: 10px 0 12px; }
+  .portada .bajada { font-size: 13pt; color: var(--gris); max-width: 140mm; }
+  .portada .chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1.5px solid var(--azul); color: var(--azul); border-radius: 20px; padding: 4px 12px; font-size: 9.5pt; font-weight: 600; }
+  .portada .pie { margin-top: 60px; font-size: 9pt; color: var(--gris); }
+
+  /* Índice */
+  .indice ol { columns: 2; column-gap: 30px; font-size: 10.5pt; }
+  .indice li { margin-bottom: 6px; break-inside: avoid; }
+
+  /* Diagramas de flujo hechos con cajas */
+  .flujo { display: flex; align-items: stretch; gap: 0; margin: 10px 0 14px; break-inside: avoid; }
+  .flujo .paso { flex: 1; background: var(--fondo); border: 1.5px solid var(--borde); border-radius: 6px; padding: 7px 8px; font-size: 8.8pt; text-align: center; }
+  .flujo .paso b { display: block; color: var(--azul); font-size: 9.4pt; margin-bottom: 2px; }
+  .flujo .flecha { align-self: center; color: var(--cian); font-weight: 800; font-size: 14pt; padding: 0 3px; }
+  .flujo .paso.destacado { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .flujo .paso.destacado b { color: #9fe6f5; }
+
+  .mvc { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 10px 0 14px; break-inside: avoid; }
+  .mvc div { border-radius: 8px; padding: 10px; border: 2px solid var(--azul); }
+  .mvc div b { display: block; font-size: 12pt; color: var(--azul); margin-bottom: 4px; }
+  .mvc div:nth-child(2) { background: var(--azul); color: #fff; }
+  .mvc div:nth-child(2) b { color: #9fe6f5; }
+
+  .pipeline { margin: 8px 0 14px; break-inside: avoid; }
+  .pipeline div { border: 1.5px solid var(--borde); border-left: 5px solid var(--cian); background: #fff; padding: 4px 10px; margin-bottom: 3px; font-size: 9.2pt; border-radius: 0 5px 5px 0; }
+  .pipeline div code { background: none; padding: 0; font-weight: 700; }
+
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .breve { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ================================ PORTADA ================================ -->
+<section class="portada">
+  <div class="marca">Analítica Crítica · sitio web</div>
+  <h1>Guía del proyecto para programadores</h1>
+  <p class="bajada">Qué tipo de proyecto es, cómo está organizado, qué hace cada clase y qué conceptos de
+  C# y ASP.NET Core necesitás conocer para leerlo, mantenerlo y ampliarlo.</p>
+  <div class="chips">
+    <span class="chip">.NET 10</span><span class="chip">ASP.NET Core MVC</span><span class="chip">C# 14</span>
+    <span class="chip">Razor</span><span class="chip">Entity Framework Core</span><span class="chip">SQLite</span>
+    <span class="chip">ASP.NET Identity</span><span class="chip">MailKit</span>
+  </div>
+  <p class="pie">Proyecto: <code>src/AnaliticaCritica.Web</code> · Mapa rápido de carpetas: <code>docs/ESTRUCTURA.md</code> ·
+  Despliegue: <code>docs/DESPLIEGUE.md</code> · Práctica: <code>docs/EJERCICIOS.md</code><br>Diciembre de 2026</p>
+</section>
+
+<!-- ================================ ÍNDICE ================================ -->
+<section class="capitulo indice">
+  <h2>Contenido</h2>
+  <ol>
+    <li>Qué tipo de proyecto es</li>
+    <li>El patrón MVC</li>
+    <li>Cómo arranca el sitio (Program.cs)</li>
+    <li>Inyección de dependencias</li>
+    <li>El recorrido de un pedido</li>
+    <li>Organización de carpetas</li>
+    <li>Las clases, una por una</li>
+    <li>Base de datos con Entity Framework Core</li>
+    <li>Formularios y validación</li>
+    <li>Vistas Razor</li>
+    <li>Seguridad</li>
+    <li>Configuración y entornos</li>
+    <li>C# que aparece en el proyecto</li>
+    <li>Recetas: cómo agregar cosas</li>
+    <li>Comandos útiles</li>
+    <li>Problemas frecuentes</li>
+  </ol>
+  <div class="nota" style="margin-top:20px"><b>Cómo usar esta guía.</b> Leé los capítulos 1 a 6 de corrido: te dan el
+  mapa mental. Los demás son de consulta: volvé a ellos cuando toques esa parte del código. Cada archivo del proyecto
+  tiene además un comentario al principio que explica qué hace y con qué otros archivos se relaciona.</div>
+</section>
+
+<!-- ================================ 1 ================================ -->
+<section class="capitulo">
+  <h2>1. Qué tipo de proyecto es</h2>
+  <p>Es una <b>aplicación web ASP.NET Core MVC</b> sobre <b>.NET 10</b>: un único programa en C# que recibe pedidos HTTP
+  y responde con páginas HTML armadas en el servidor. Es lo que se llama un <b>monolito con renderizado en el servidor</b>:</p>
+  <ul>
+    <li><b>Monolito:</b> sitio público, panel de administración, base de datos y envío de correo viven en el mismo
+    proyecto y se publican juntos. Es lo más simple de mantener para un sitio de este tamaño.</li>
+    <li><b>Renderizado en el servidor:</b> el HTML se genera en C# (vistas Razor). El navegador recibe páginas
+    completas; JavaScript solo agrega detalles (menú del celular, animaciones). Eso lo hace rápido y muy bueno para SEO.</li>
+    <li><b>No es una API ni una SPA</b> (como React o Angular): no hay un frontend separado que pida JSON.</li>
+  </ul>
+
+  <h3>Las piezas de tecnología</h3>
+  <table>
+    <tr><th style="width:26%">Pieza</th><th>Para qué se usa acá</th></tr>
+    <tr><td><b>.NET 10 / C#</b></td><td>La plataforma y el lenguaje. El SDK compila, ejecuta y publica (<code>dotnet build</code>, <code>run</code>, <code>publish</code>).</td></tr>
+    <tr><td><b>ASP.NET Core</b></td><td>El framework web: servidor HTTP (Kestrel), pipeline de middleware, rutas, inyección de dependencias, configuración.</td></tr>
+    <tr><td><b>MVC + Razor</b></td><td>Organiza el código en Modelos, Vistas y Controladores. Razor mezcla HTML con C# en archivos <code>.cshtml</code>.</td></tr>
+    <tr><td><b>Entity Framework Core</b></td><td>ORM: trabaja con la base usando clases de C# y LINQ en lugar de escribir SQL. Maneja las migraciones.</td></tr>
+    <tr><td><b>SQLite</b></td><td>Base de datos en un solo archivo (<code>analiticacritica.db</code>). Se puede cambiar por PostgreSQL tocando una línea.</td></tr>
+    <tr><td><b>ASP.NET Identity</b></td><td>Usuarios, contraseñas (guardadas como hash), roles, bloqueo por intentos y cookie de sesión del panel.</td></tr>
+    <tr><td><b>MailKit</b></td><td>Envía por SMTP el aviso de cada consulta. Sin SMTP configurado, guarda el correo como archivo <code>.eml</code>.</td></tr>
+  </table>
+
+  <h3>Qué hace el sitio</h3>
+  <div class="dos-col">
+    <div class="breve"><p><b>Parte pública</b></p>
+      <ul><li>Portada <code>/</code></li><li>Servicios <code>/servicios</code> y <code>/servicios/{slug}</code></li>
+      <li>Sectores <code>/sectores</code></li><li>Contacto <code>/contacto</code> (guarda y avisa por correo)</li>
+      <li>Privacidad, <code>/sitemap.xml</code>, <code>/robots.txt</code></li></ul></div>
+    <div class="breve"><p><b>Panel de administración</b> (requiere rol Admin)</p>
+      <ul><li>Ingreso <code>/cuenta/ingresar</code></li><li>Resumen <code>/admin</code></li>
+      <li>Consultas recibidas <code>/admin/consultas</code></li><li>Servicios: crear, editar, ocultar <code>/admin/servicios</code></li>
+      <li>Cambiar contraseña <code>/cuenta/cambiar-clave</code></li></ul></div>
+  </div>
+</section>
+
+<!-- ================================ 2 ================================ -->
+<section class="capitulo">
+  <h2>2. El patrón MVC</h2>
+  <p>MVC separa el código en tres responsabilidades. La idea clave: <b>cada parte hace una sola cosa</b>, así
+  sabés dónde buscar y un cambio en una no rompe las otras.</p>
+  <div class="mvc">
+    <div><b>Model</b>Los datos. Clases como <code>Servicio</code> o <code>Contacto</code> (tablas de la base), los formularios
+    (<code>ContactoFormulario</code>) y los paquetes para las vistas (<code>InicioViewModel</code>).<br><i>Carpeta Models/</i></div>
+    <div><b>Controller</b>El coordinador. Recibe el pedido, valida, consulta o guarda datos, y elige qué vista
+    mostrar. No escribe HTML.<br><i>Carpetas Controllers/ y Areas/Admin/Controllers/</i></div>
+    <div><b>View</b>El HTML. Recibe un modelo ya preparado y lo dibuja. No consulta la base ni toma decisiones de
+    negocio.<br><i>Carpetas Views/ y Areas/Admin/Views/</i></div>
+  </div>
+
+  <h3>Un ejemplo completo: la página de un servicio</h3>
+<pre><span class="c">// Controllers/ServiciosController.cs  — el CONTROLADOR</span>
+[Route("servicios")]
+public class ServiciosController(CatalogoService catalogo) : Controller
+{
+    [HttpGet("{slug}")]                                   <span class="c">// responde a GET /servicios/algo</span>
+    public async Task&lt;IActionResult&gt; Detalle(string slug)
+    {
+        var servicio = await catalogo.ServicioPorSlugAsync(slug.ToLowerInvariant());
+        if (servicio is null) return NotFound();           <span class="c">// 404</span>
+        var otros = await catalogo.OtrosServiciosAsync(servicio.Id);
+        return View(new ServicioDetalleViewModel(servicio, otros));   <span class="c">// → Views/Servicios/Detalle.cshtml</span>
+    }
+}</pre>
+<pre><span class="c">@* Views/Servicios/Detalle.cshtml — la VISTA *@</span>
+@model ServicioDetalleViewModel
+&lt;h1&gt;@Model.Servicio.Titulo&lt;/h1&gt;
+&lt;p&gt;@Model.Servicio.Descripcion&lt;/p&gt;
+@foreach (var otro in Model.OtrosServicios) { &lt;partial name="_TarjetaServicio" model="otro" /&gt; }</pre>
+  <p><code>View(modelo)</code> busca la vista por convención: <b>Views/{Controlador}/{Acción}.cshtml</b>; en este caso
+  <code>Views/Servicios/Detalle.cshtml</code>. Si no la encuentra ahí, la busca en <code>Views/Shared/</code>.</p>
+
+  <h3>Áreas: el panel aparte</h3>
+  <p>Un <b>área</b> es un "mini MVC" dentro del proyecto, con sus propios controladores y vistas. El panel vive en
+  <code>Areas/Admin/</code>. Por eso hay dos <code>ServiciosController</code>: el público (<code>Controllers/</code>) y el
+  del panel (<code>Areas/Admin/Controllers/</code>). Tienen namespaces distintos y cada uno busca sus vistas en su carpeta.</p>
+</section>
+
+<!-- ================================ 3 ================================ -->
+<section class="capitulo">
+  <h2>3. Cómo arranca el sitio (Program.cs)</h2>
+  <p><code>Program.cs</code> es el punto de entrada. Usa <i>top-level statements</i> (no hay <code>class Program</code> ni
+  <code>Main</code> visibles) y se lee de arriba hacia abajo en cuatro pasos:</p>
+<pre>var builder = WebApplication.CreateBuilder(args);   <span class="c">// lee appsettings, variables de entorno, etc.</span>
+
+<span class="c">// 1) Registrar servicios (inyección de dependencias) — carpeta Configuracion/</span>
+builder.AgregarServiciosDelSitio();   <span class="c">// MVC, opciones, base de datos, catálogo, correo</span>
+builder.AgregarSeguridad();           <span class="c">// Identity, cookie, políticas, límites, claves</span>
+
+var app = builder.Build();            <span class="c">// a partir de acá ya no se pueden registrar servicios</span>
+
+<span class="c">// 2) Preparar: aplicar migraciones y crear el primer administrador</span>
+await app.PrepararBaseDeDatosAsync();
+
+<span class="c">// 3) Pipeline: los pasos por los que pasa cada pedido (el ORDEN importa)</span>
+app.UseForwardedHeaders(); app.UseExceptionHandler("/error"); ... app.UseRouting(); app.UseAuthentication(); ...
+app.MapControllers();
+
+<span class="c">// 4) Arrancar: queda escuchando pedidos</span>
+app.Run();</pre>
+  <p><code>AgregarServiciosDelSitio</code>, <code>AgregarSeguridad</code> y <code>PrepararBaseDeDatosAsync</code> no son
+  parte de ASP.NET: son <b>métodos de extensión</b> nuestros, en la carpeta <code>Configuracion/</code>. Así Program.cs queda corto.</p>
+
+  <h3>El pipeline de middleware</h3>
+  <p>Cada pedido HTTP atraviesa una cadena de <b>middlewares</b>. Cada uno puede hacer algo antes, llamar al siguiente y
+  hacer algo después (o cortar la cadena y responder él). Este es el orden del proyecto:</p>
+  <div class="pipeline">
+    <div><code>UseForwardedHeaders</code> — detrás de un proxy (túnel de Cloudflare) recupera la IP y el https reales del visitante</div>
+    <div><code>UseExceptionHandler</code> / <code>UseHsts</code> — solo en producción: error 500 amigable y HTTPS obligatorio</div>
+    <div><code>UsarCabecerasDeSeguridad</code> — nuestro: agrega CSP y otras cabeceras a todas las respuestas</div>
+    <div><code>UseStatusCodePagesWithReExecute</code> — 404, 429, etc. muestran la página <code>/error/{código}</code></div>
+    <div><code>UseHttpsRedirection</code> — http:// → https://</div>
+    <div><code>UseRouting</code> — decide qué acción de qué controlador atiende la URL</div>
+    <div><code>UseRateLimiter</code> — frena a quien abusa del formulario o del inicio de sesión</div>
+    <div><code>UseAuthentication</code> — lee la cookie de sesión: ¿quién sos?</div>
+    <div><code>UseAuthorization</code> — revisa <code>[Authorize]</code>: ¿tenés permiso?</div>
+    <div><code>MapStaticAssets</code> / <code>MapControllers</code> — sirve archivos de wwwroot o ejecuta la acción elegida</div>
+  </div>
+  <div class="alerta"><b>Por qué importa el orden:</b> si <code>UseAuthorization</code> estuviera antes de
+  <code>UseAuthentication</code>, nadie estaría identificado al revisar permisos y el panel rechazaría a todos.
+  <code>UseRouting</code> va antes de los dos porque necesitan saber qué acción (y qué <code>[Authorize]</code>) corresponde.</div>
+</section>
+
+<!-- ================================ 4 ================================ -->
+<section class="capitulo">
+  <h2>4. Inyección de dependencias</h2>
+  <p>Es el concepto más importante de ASP.NET Core. En vez de que una clase cree lo que necesita con <code>new</code>,
+  <b>lo pide en su constructor</b> y el framework se lo entrega. Para eso, antes hay que <b>registrar</b> cada servicio.</p>
+<pre><span class="c">// 1) Registrar (Configuracion/ConfiguracionServicios.cs)</span>
+servicios.AddDbContext&lt;AppDbContext&gt;(...);
+servicios.AddScoped&lt;CatalogoService&gt;();
+servicios.AddScoped&lt;IEnviadorCorreo, EnviadorCorreo&gt;();   <span class="c">// quien pida la interfaz recibe esta clase</span>
+
+<span class="c">// 2) Pedir (cualquier controlador, servicio o vista)</span>
+public class ContactoController(AppDbContext db, CatalogoService catalogo, IEnviadorCorreo correo, ...)
+
+<span class="c">// En una vista Razor:</span>
+@inject IOptions&lt;SitioOptions&gt; SitioConfig</pre>
+  <p>El framework arma la cadena completa: para crear <code>ContactoController</code> necesita un <code>CatalogoService</code>,
+  que a su vez necesita un <code>AppDbContext</code>, que necesita la cadena de conexión... y resuelve todo solo.</p>
+
+  <h3>Tiempo de vida</h3>
+  <table>
+    <tr><th style="width:18%">Registro</th><th>Cuánto vive</th><th style="width:32%">En este proyecto</th></tr>
+    <tr><td><code>AddScoped</code></td><td>Una instancia por pedido HTTP; todos los que la piden en ese pedido comparten la misma.</td><td><code>AppDbContext</code>, <code>CatalogoService</code>, <code>EnviadorCorreo</code>, <code>UserManager</code></td></tr>
+    <tr><td><code>AddSingleton</code></td><td>Una sola instancia para toda la vida de la aplicación.</td><td>Configuración (<code>IOptions</code>), loggers</td></tr>
+    <tr><td><code>AddTransient</code></td><td>Una instancia nueva cada vez que alguien la pide.</td><td>No se usa directamente</td></tr>
+  </table>
+  <div class="alerta"><b>Regla:</b> un servicio nunca debe depender de otro que viva menos que él (un Singleton no puede
+  recibir un DbContext Scoped). Por eso <code>PreparacionInicial</code> e <code>InicializadorAdmin</code>, que corren
+  fuera de un pedido, crean un <b>scope</b> a mano con <code>app.Services.CreateScope()</code>.</div>
+
+  <h3>¿Por qué una interfaz para el correo?</h3>
+  <p><code>IEnviadorCorreo</code> dice <i>qué</i> se puede hacer (enviar un correo); <code>EnviadorCorreo</code> dice
+  <i>cómo</i> (MailKit/SMTP o archivo .eml). El controlador solo conoce la interfaz: se puede cambiar el proveedor de
+  correo, o usar uno falso en un test, cambiando una línea del registro sin tocar el controlador.</p>
+</section>
+
+<!-- ================================ 5 ================================ -->
+<section class="capitulo">
+  <h2>5. El recorrido de un pedido</h2>
+  <p>Qué pasa, paso a paso, cuando alguien abre <code>https://analiticacritica.com/servicios/control-de-cajas</code>:</p>
+  <div class="flujo">
+    <div class="paso"><b>Navegador</b>GET /servicios/control-de-cajas</div><div class="flecha">→</div>
+    <div class="paso"><b>Middlewares</b>HTTPS, cabeceras, routing, sesión</div><div class="flecha">→</div>
+    <div class="paso destacado"><b>Controlador</b>ServiciosController.Detalle("control-de-cajas")</div><div class="flecha">→</div>
+    <div class="paso"><b>Servicio</b>CatalogoService.ServicioPorSlugAsync</div><div class="flecha">→</div>
+    <div class="paso"><b>EF Core</b>LINQ → SELECT ... WHERE Slug = @p</div>
+  </div>
+  <div class="flujo">
+    <div class="paso"><b>SQLite</b>devuelve la fila</div><div class="flecha">→</div>
+    <div class="paso"><b>EF Core</b>la convierte en un objeto Servicio</div><div class="flecha">→</div>
+    <div class="paso destacado"><b>Controlador</b>arma el ViewModel y llama a View()</div><div class="flecha">→</div>
+    <div class="paso"><b>Vista Razor</b>Detalle.cshtml dentro de _Layout.cshtml</div><div class="flecha">→</div>
+    <div class="paso"><b>Navegador</b>recibe HTML; pide CSS, JS e imágenes</div>
+  </div>
+
+  <h3>Un formulario: el patrón Post/Redirect/Get</h3>
+  <p>Enviar el formulario de contacto sigue otro camino, que conviene conocer porque se repite en todo el panel:</p>
+  <ol>
+    <li><b>GET /contacto</b> → <code>ContactoController.Index()</code> muestra el formulario vacío (con un token antifalsificación oculto).</li>
+    <li>El usuario completa y envía: <b>POST /contacto</b>. El <b>model binding</b> convierte los campos en un objeto <code>ContactoFormulario</code>.</li>
+    <li>Los filtros revisan el token (<code>[ValidateAntiForgeryToken]</code>) y el límite por IP (<code>[EnableRateLimiting]</code>).</li>
+    <li>Si <code>ModelState.IsValid</code> es falso, se devuelve la misma vista con los errores y los datos cargados.</li>
+    <li>Si es válido: se guarda en la base (<code>SaveChangesAsync</code>), se intenta mandar el correo y se
+    <b>redirige</b> a <code>/contacto/gracias</code>.</li>
+  </ol>
+  <p>La redirección final hace que apretar F5 en la página de gracias no reenvíe el formulario. Por eso todos los POST
+  exitosos del proyecto terminan en <code>RedirectToAction(...)</code>.</p>
+
+  <h3>Cómo se elige el controlador: rutas por atributo</h3>
+  <p>El proyecto no usa una tabla central de rutas: cada acción declara su URL con atributos.</p>
+<pre>[Route("admin/consultas")]                  <span class="c">// prefijo para todo el controlador</span>
+public class ConsultasController : AdminController
+{
+    [HttpGet("")]               → GET  /admin/consultas
+    [HttpGet("{id:int}")]       → GET  /admin/consultas/5        (id solo acepta números)
+    [HttpPost("{id:int}/estado")] → POST /admin/consultas/5/estado
+}</pre>
+  <div class="nota"><b>Truco:</b> para saber qué código atiende una URL, buscá un fragmento de ella entre comillas en
+  <code>Controllers/</code> o <code>Areas/Admin/Controllers/</code> (por ejemplo <code>"gracias"</code>).</div>
+</section>
+
+<!-- ================================ 6 ================================ -->
+<section class="capitulo">
+  <h2>6. Organización de carpetas</h2>
+<pre>analitica-critica (Web)/
+├─ AnaliticaCritica.slnx         Solución (agrupa proyectos)
+├─ Dockerfile                    Imagen para hostings con Docker
+├─ .config/dotnet-tools.json     Herramientas de .NET (dotnet-ef)
+├─ lanzadores/                   Doble clic: iniciar-local, iniciar-red, iniciar-internet, publicar
+├─ docs/                         ESTRUCTURA, DESPLIEGUE, EJERCICIOS y esta guía
+│   └─ fuentes/                  el HTML editable de esta guía
+├─ herramientas/
+│   ├─ ejecucion/                iniciar.ps1 (lanzadores) y publicar.ps1
+│   ├─ documentacion/            generar-guia-pdf.ps1 (HTML → este PDF)
+│   ├─ imagenes/                 optimizador, recortes, créditos y originales/ por categoría
+│   └─ ilustraciones/            generador de ilustraciones: svg/ y png/
+└─ src/AnaliticaCritica.Web/
+   ├─ Program.cs                 Punto de entrada
+   ├─ appsettings.json           Configuración
+   ├─ Configuracion/             Arranque: servicios, seguridad, políticas, cabeceras, primer admin
+   ├─ Controllers/               Controladores públicos
+   ├─ Areas/Admin/               Panel: Controllers/ y Views/
+   ├─ Models/
+   │   ├─ Entidades/             Tablas: Servicio, Sector, Contacto, Testimonio
+   │   ├─ Formularios/           Lo que llega del navegador, con validaciones
+   │   └─ Vistas/                ViewModels: paquetes de datos para una vista
+   ├─ Data/                      AppDbContext, DatosIniciales y Migrations/
+   ├─ Services/                  Servicios inyectables: CatalogoService, IEnviadorCorreo
+   ├─ Options/                   Clases que reflejan secciones de appsettings.json
+   ├─ Utilidades/                Funciones estáticas: Slug, HoraLocal, JSON-LD, SVG
+   ├─ TagHelpers/                &lt;imagen-web&gt;
+   ├─ Views/                     Vistas Razor públicas (Shared/ = layout y parciales)
+   └─ wwwroot/                   Se sirven tal cual: css/, js/, fonts/ e img/
+       └─ img/                   marca/ (logo, compartir) · secciones/ · sectores/ · clips/</pre>
+
+  <h3>Criterio: ¿dónde va una clase nueva?</h3>
+  <table>
+    <tr><th style="width:38%">Si la clase...</th><th>Va en</th></tr>
+    <tr><td>se guarda en la base</td><td><code>Models/Entidades/</code> + <code>DbSet</code> en <code>AppDbContext</code> + migración</td></tr>
+    <tr><td>recibe los datos de un formulario</td><td><code>Models/Formularios/</code></td></tr>
+    <tr><td>junta datos para una vista</td><td><code>Models/Vistas/</code> (suele ser un <code>record</code>)</td></tr>
+    <tr><td>tiene lógica que usan varios controladores y necesita otros servicios</td><td><code>Services/</code> + registro en <code>ConfiguracionServicios.cs</code></td></tr>
+    <tr><td>es una función pura, sin estado ni dependencias</td><td><code>Utilidades/</code> (clase <code>static</code>)</td></tr>
+    <tr><td>configura algo al arrancar</td><td><code>Configuracion/</code></td></tr>
+    <tr><td>representa una sección de appsettings.json</td><td><code>Options/</code></td></tr>
+  </table>
+  <div class="nota"><b>Namespaces de Models:</b> las tres subcarpetas comparten <code>AnaliticaCritica.Web.Models</code>.
+  Las carpetas solo ordenan archivos; así las vistas necesitan un único <code>@using</code>.</div>
+</section>
+
+<!-- ================================ 7 ================================ -->
+<section class="capitulo">
+  <h2>7. Las clases, una por una</h2>
+
+  <h3>Configuracion/ — arranque</h3>
+  <table>
+    <tr><th style="width:30%">Clase</th><th>Qué hace</th></tr>
+    <tr><td><code>ConfiguracionServicios</code></td><td><code>AgregarServiciosDelSitio()</code>: MVC, URLs en minúscula, tildes sin codificar, opciones de appsettings, DbContext con SQLite y nuestros servicios.</td></tr>
+    <tr><td><code>ConfiguracionSeguridad</code></td><td><code>AgregarSeguridad()</code>: Identity (reglas de contraseña, bloqueo), cookie de sesión, política "Administrador", límites por IP y claves de cifrado en disco.</td></tr>
+    <tr><td><code>CabecerasSeguridad</code></td><td>Middleware propio: CSP, X-Frame-Options, etc., y <code>noindex</code> para /admin y /cuenta.</td></tr>
+    <tr><td><code>Politicas</code></td><td>Constantes con los nombres de políticas (<code>Administrador</code>, <code>LimiteContacto</code>, <code>LimiteLogin</code>). Un error de tipeo falla al compilar.</td></tr>
+    <tr><td><code>PreparacionInicial</code></td><td><code>PrepararBaseDeDatosAsync()</code>: aplica migraciones pendientes y llama a InicializadorAdmin.</td></tr>
+    <tr><td><code>InicializadorAdmin</code></td><td>Crea el rol "Admin" y el primer usuario con <code>Admin:Email</code> / <code>Admin:Password</code>. En desarrollo, sin contraseña, genera una temporal y la muestra en la consola.</td></tr>
+  </table>
+
+  <h3>Controllers/ — sitio público</h3>
+  <table>
+    <tr><th style="width:30%">Controlador</th><th>URLs y responsabilidad</th></tr>
+    <tr><td><code>HomeController</code></td><td><code>/</code> portada (servicios, sectores, testimonios) · <code>/privacidad</code> · <code>/error/{código}</code></td></tr>
+    <tr><td><code>ServiciosController</code></td><td><code>/servicios</code> listado · <code>/servicios/{slug}</code> detalle con "otros servicios" (404 si no existe)</td></tr>
+    <tr><td><code>SectoresController</code></td><td><code>/sectores</code></td></tr>
+    <tr><td><code>ContactoController</code></td><td><code>/contacto</code> GET y POST · <code>/contacto/gracias</code>. Honeypot anti-bots, guarda la consulta y envía el correo.</td></tr>
+    <tr><td><code>CuentaController</code></td><td><code>/cuenta/ingresar</code>, <code>/cuenta/salir</code>, <code>/cuenta/cambiar-clave</code>. Usa <code>SignInManager</code> y <code>UserManager</code> de Identity.</td></tr>
+    <tr><td><code>SeoController</code></td><td><code>/sitemap.xml</code> (generado desde la base) y <code>/robots.txt</code>.</td></tr>
+  </table>
+
+  <h3>Areas/Admin/Controllers/ — panel</h3>
+  <table>
+    <tr><th style="width:30%">Controlador</th><th>Responsabilidad</th></tr>
+    <tr><td><code>AdminController</code> (abstracto)</td><td>Base de todos: <code>[Area("Admin")]</code> + <code>[Authorize(Policy = Administrador)]</code>. Los atributos se heredan, así ningún controlador del panel queda sin proteger. Método <code>Avisar()</code> para mensajes de una sola vez.</td></tr>
+    <tr><td><code>PanelController</code></td><td><code>/admin</code>: contadores y últimas 5 consultas.</td></tr>
+    <tr><td><code>ConsultasController</code></td><td>Listado con filtro y paginación, detalle (la marca leída), cambiar estado, eliminar con confirmación.</td></tr>
+    <tr><td><code>ServiciosController</code></td><td>Listar, crear, editar, publicar u ocultar. Valida que el slug no se repita. No hay "eliminar" a propósito: ocultar conserva el historial de consultas.</td></tr>
+  </table>
+
+  <h3>Models/</h3>
+  <table>
+    <tr><th style="width:30%">Clase</th><th>Qué representa</th></tr>
+    <tr><td><code>Servicio</code></td><td>Tabla Servicios: Slug (URL), Título, Resumen, Descripción, Orden, Activo.</td></tr>
+    <tr><td><code>Sector</code></td><td>Tabla Sectores: tipos de negocio, con imagen opcional.</td></tr>
+    <tr><td><code>Contacto</code></td><td>Tabla Contactos: una consulta recibida. FechaUtc, Leido y relación opcional con Servicio (<code>ServicioId</code> + navegación <code>Servicio</code>).</td></tr>
+    <tr><td><code>Testimonio</code></td><td>Tabla Testimonios: opinión de un cliente, con Visible y Orden.</td></tr>
+    <tr><td><code>ContactoFormulario</code></td><td>Campos del formulario público con validaciones, el honeypot <code>SitioWeb</code> y las opciones del desplegable.</td></tr>
+    <tr><td><code>ServicioFormulario</code></td><td>Formulario del panel. <code>Desde()</code> copia entidad → formulario y <code>CopiarA()</code>, formulario → entidad.</td></tr>
+    <tr><td><code>IngresarFormulario</code>, <code>CambiarClaveFormulario</code></td><td>Formularios de inicio de sesión y cambio de contraseña (<code>[Compare]</code> verifica que se repita igual).</td></tr>
+    <tr><td><code>InicioViewModel</code>, <code>ServicioDetalleViewModel</code>, <code>ServicioFila</code>, <code>ErrorViewModel</code></td><td>Paquetes de datos para la portada, el detalle de servicio, la tabla del panel y la página de error.</td></tr>
+  </table>
+
+  <h3>Data/, Services/, Options/, Utilidades/, TagHelpers/</h3>
+  <table>
+    <tr><th style="width:30%">Clase</th><th>Qué hace</th></tr>
+    <tr><td><code>AppDbContext</code></td><td>La base dentro de C#. Hereda de <code>IdentityDbContext</code> (agrega tablas de usuarios). Un <code>DbSet</code> por tabla y reglas en <code>OnModelCreating</code>.</td></tr>
+    <tr><td><code>DatosIniciales</code></td><td>Servicios, sectores y testimonios con los que nace la base (seed data, con Id fijos).</td></tr>
+    <tr><td><code>Migrations/</code></td><td>Generadas por <code>dotnet ef</code>. Cada una lleva la base de una versión a la siguiente. No se editan a mano.</td></tr>
+    <tr><td><code>CatalogoService</code></td><td>Consultas de solo lectura del contenido público, en un solo lugar.</td></tr>
+    <tr><td><code>IEnviadorCorreo</code> / <code>EnviadorCorreo</code></td><td>Envío del aviso por SMTP (MailKit) o a un archivo .eml si no hay servidor.</td></tr>
+    <tr><td><code>SitioOptions</code>, <code>SmtpOptions</code>, <code>AdminOptions</code></td><td>Reflejan las secciones "Sitio", "Smtp" y "Admin" de appsettings.json. <code>SitioOptions</code> además arma URLs absolutas y el enlace de WhatsApp.</td></tr>
+    <tr><td><code>Slug</code></td><td>"Prevención de Robo" → "prevencion-de-robo". Incluye el patrón válido para validar.</td></tr>
+    <tr><td><code>HoraLocal</code></td><td>Convierte las fechas UTC de la base a hora de Uruguay para mostrarlas.</td></tr>
+    <tr><td><code>DatosEstructurados</code></td><td>Genera JSON-LD (schema.org) para que Google entienda la empresa, los servicios y las migas de pan.</td></tr>
+    <tr><td><code>SvgDeteccion</code></td><td>Dibuja recuadros, etiquetas y flechas SVG de los clips animados de la portada.</td></tr>
+    <tr><td><code>ImagenWebTagHelper</code></td><td>Convierte <code>&lt;imagen-web nombre="secciones/portada" /&gt;</code> en un <code>&lt;img&gt;</code> con <code>srcset</code> 750/1500 px y carga diferida.</td></tr>
+  </table>
+</section>
+
+<!-- ================================ 8 ================================ -->
+<section class="capitulo">
+  <h2>8. Base de datos con Entity Framework Core</h2>
+  <p>EF Core es un <b>ORM</b>: traduce clases a tablas y consultas LINQ a SQL. No se escribe SQL en el proyecto.</p>
+
+  <h3>Entidades y convenciones</h3>
+  <ul>
+    <li>Cada propiedad pública <code>{ get; set; }</code> es una columna. <code>Id</code> es la clave primaria autoincremental.</li>
+    <li><code>string</code> = columna NOT NULL; <code>string?</code> = acepta NULL (campo opcional). Lo mismo con <code>int</code> / <code>int?</code>.</li>
+    <li>Una propiedad <code>ServicioId</code> + otra <code>Servicio</code> forman una relación (clave foránea + navegación).</li>
+    <li>Lo que no se deduce solo (largos máximos, índices únicos, qué pasa al borrar) va en <code>AppDbContext.OnModelCreating</code> ("Fluent API").</li>
+  </ul>
+
+  <h3>Consultar y guardar</h3>
+<pre><span class="c">// Leer (la consulta se arma con LINQ y se ejecuta en ToListAsync / FirstOrDefaultAsync / CountAsync)</span>
+var activos = await db.Servicios.AsNoTracking()      <span class="c">// solo lectura: más rápido</span>
+    .Where(s =&gt; s.Activo).OrderBy(s =&gt; s.Orden).ToListAsync();
+
+var consultas = await db.Contactos.Include(c =&gt; c.Servicio)   <span class="c">// JOIN: trae también el servicio</span>
+    .OrderByDescending(c =&gt; c.FechaUtc).Skip(20).Take(20).ToListAsync();   <span class="c">// paginación</span>
+
+<span class="c">// Insertar</span>
+db.Contactos.Add(contacto);
+await db.SaveChangesAsync();                         <span class="c">// INSERT; después contacto.Id ya tiene valor</span>
+
+<span class="c">// Modificar un objeto "seguido" (cargado SIN AsNoTracking)</span>
+servicio.Titulo = "Nuevo";  await db.SaveChangesAsync();   <span class="c">// UPDATE solo de lo que cambió</span>
+
+<span class="c">// Modificar o borrar directo en la base, sin cargar el objeto</span>
+await db.Contactos.Where(c =&gt; c.Id == id).ExecuteUpdateAsync(s =&gt; s.SetProperty(c =&gt; c.Leido, true));
+await db.Contactos.Where(c =&gt; c.Id == id).ExecuteDeleteAsync();</pre>
+  <div class="alerta"><b>Ojo con traer de más:</b> lo que va antes de <code>ToListAsync()</code> se ejecuta en la base;
+  lo que va después, en memoria. Filtrá con <code>Where</code> / <code>Take</code> <i>antes</i> de materializar
+  (ver <code>CatalogoService.OtrosServiciosAsync</code>).</div>
+
+  <h3>Migraciones</h3>
+  <p>Cuando cambiás una entidad, la base no se entera sola. Generás una <b>migración</b>: una clase con <code>Up()</code>
+  (aplicar el cambio) y <code>Down()</code> (deshacerlo).</p>
+<pre>dotnet ef migrations add AgregarCampoX --project src/AnaliticaCritica.Web --output-dir Data/Migrations
+dotnet ef database update --project src/AnaliticaCritica.Web      <span class="c"># o simplemente arrancar el sitio</span>
+dotnet ef migrations list --project src/AnaliticaCritica.Web
+dotnet ef migrations remove --project src/AnaliticaCritica.Web    <span class="c"># deshace la última, si no se aplicó</span></pre>
+  <p>Al arrancar, <code>PreparacionInicial</code> aplica las migraciones pendientes (siempre en desarrollo; en producción
+  según <code>BaseDatos:MigrarAlIniciar</code>).</p>
+</section>
+
+<!-- ================================ 9 ================================ -->
+<section class="capitulo">
+  <h2>9. Formularios y validación</h2>
+
+  <h3>Model binding</h3>
+  <p>Cuando llega un POST, ASP.NET busca en el formulario campos con el mismo nombre que las propiedades del parámetro
+  y arma el objeto solo. Un <code>&lt;input name="Email"&gt;</code> termina en <code>form.Email</code>.
+  También toma valores de la URL (<code>{id}</code>) y del query string (<code>?pagina=2</code>).</p>
+
+  <h3>Validación con atributos (Data Annotations)</h3>
+<pre>[Required(ErrorMessage = "Ingresá tu email.")]
+[EmailAddress(ErrorMessage = "El email no es válido.")]
+[StringLength(200, ErrorMessage = "Máximo {1} caracteres.")]
+public string Email { get; set; } = "";</pre>
+  <ul>
+    <li>El controlador consulta <code>ModelState.IsValid</code>. Si es falso, devuelve la vista con <code>View(form)</code>
+    y Razor muestra los errores junto a cada campo.</li>
+    <li>Reglas que necesitan la base (por ejemplo "slug repetido") se agregan a mano: <code>ModelState.AddModelError(...)</code>.</li>
+    <li>La validación del navegador es solo comodidad: <b>la que vale es la del servidor</b>.</li>
+  </ul>
+
+  <h3>¿Por qué clases de formulario separadas de las entidades?</h3>
+  <p>Si el POST recibiera directamente un <code>Contacto</code>, alguien podría agregar un campo <code>Leido=true</code>
+  o <code>Id=5</code> al formulario y el model binding lo aceptaría (<i>overposting</i>). Con
+  <code>ContactoFormulario</code> solo se aceptan los campos previstos; el controlador copia uno por uno a la entidad.</p>
+
+  <h3>Protecciones que todo formulario lleva</h3>
+  <table>
+    <tr><th style="width:32%">Protección</th><th>Cómo funciona</th></tr>
+    <tr><td><code>[ValidateAntiForgeryToken]</code></td><td>El tag helper <code>&lt;form&gt;</code> agrega un token oculto; el POST se rechaza si no viene. Impide que otro sitio envíe formularios en tu nombre (CSRF).</td></tr>
+    <tr><td><code>[EnableRateLimiting]</code></td><td>Contacto: 5 envíos cada 10 min por IP. Login: 10 intentos cada 5 min. Al pasarse: error 429.</td></tr>
+    <tr><td>Honeypot <code>SitioWeb</code></td><td>Campo oculto para personas. Si viene con texto, es un bot: se finge éxito y no se guarda nada.</td></tr>
+    <tr><td>Post/Redirect/Get</td><td>Tras guardar, redirigir. F5 no reenvía.</td></tr>
+  </table>
+  <div class="alerta"><b>Nunca</b> borres ni modifiques datos con un enlace GET: los buscadores y las previsualizaciones
+  de enlaces siguen los GET. Por eso "Eliminar" tiene una página de confirmación y el borrado real es un POST.</div>
+</section>
+
+<!-- ================================ 10 ================================ -->
+<section class="capitulo">
+  <h2>10. Vistas Razor</h2>
+  <p>Un <code>.cshtml</code> es HTML con C# adentro. Lo que empieza con <code>@</code> es C#.</p>
+  <table>
+    <tr><th style="width:30%">Sintaxis</th><th>Significado</th></tr>
+    <tr><td><code>@model Tipo</code></td><td>Qué objeto recibe la vista; se usa como <code>@Model.Propiedad</code>.</td></tr>
+    <tr><td><code>@Model.Titulo</code></td><td>Escribe el valor <b>codificado</b>: un <code>&lt;script&gt;</code> en un texto se muestra como texto, no se ejecuta.</td></tr>
+    <tr><td><code>@{ ... }</code></td><td>Bloque de código C# (variables, cálculos).</td></tr>
+    <tr><td><code>@if</code>, <code>@foreach</code>, <code>@switch</code></td><td>Control de flujo dentro del HTML.</td></tr>
+    <tr><td><code>@inject Tipo Nombre</code></td><td>Inyección de dependencias en la vista.</td></tr>
+    <tr><td><code>@* comentario *@</code></td><td>Comentario que no llega al navegador.</td></tr>
+    <tr><td><code>&lt;partial name="_X" model="..." /&gt;</code></td><td>Inserta una vista parcial (fragmento reutilizable).</td></tr>
+    <tr><td><code>asp-controller</code>, <code>asp-action</code>, <code>asp-for</code></td><td>Tag helpers: generan URLs, nombres de campos y mensajes de validación correctos.</td></tr>
+  </table>
+
+  <h3>Archivos especiales</h3>
+  <ul>
+    <li><b>_Layout.cshtml</b>: el "marco" común (cabecera, menú, pie, metadatos SEO). Cada vista se dibuja donde dice
+    <code>@RenderBody()</code>. El panel usa <code>_LayoutAdmin.cshtml</code>.</li>
+    <li><b>_ViewStart.cshtml</b>: se ejecuta antes de cada vista; acá se elige el layout por defecto.</li>
+    <li><b>_ViewImports.cshtml</b>: <code>@using</code> y <code>@addTagHelper</code> comunes a todas las vistas de la carpeta.
+    Las áreas no heredan el de <code>Views/</code>, por eso el panel tiene el suyo.</li>
+    <li>Archivos con <b>guion bajo</b> (<code>_TarjetaServicio</code>, <code>_Icono</code>, <code>_BandaContacto</code>): parciales, no páginas.</li>
+  </ul>
+
+  <h3>Pasar datos del controlador a la vista</h3>
+  <table>
+    <tr><th style="width:22%">Mecanismo</th><th>Uso en el proyecto</th></tr>
+    <tr><td>Modelo</td><td>La forma principal y tipada: <code>return View(modelo)</code> + <code>@model</code>.</td></tr>
+    <tr><td><code>ViewData["X"]</code></td><td>Datos sueltos: título y descripción de la página (<code>ViewData["Title"]</code>), datos de paginación.</td></tr>
+    <tr><td><code>TempData["Aviso"]</code></td><td>Sobrevive a <b>una</b> redirección: los mensajes "Cambios guardados." del panel.</td></tr>
+  </table>
+  <div class="alerta"><b>CSP:</b> la cabecera de seguridad bloquea <code>style="..."</code> y <code>&lt;script&gt;</code> en
+  línea. Todo estilo va en <code>wwwroot/css/site.css</code> (o <code>admin.css</code>) y todo script en <code>wwwroot/js/site.js</code>.</div>
+</section>
+
+<!-- ================================ 11 ================================ -->
+<section class="capitulo">
+  <h2>11. Seguridad</h2>
+  <table>
+    <tr><th style="width:26%">Tema</th><th>Cómo está resuelto</th><th style="width:26%">Dónde</th></tr>
+    <tr><td>Contraseñas</td><td>Identity guarda un hash (nunca la contraseña). Mínimo 12 caracteres, sin reglas raras.</td><td>ConfiguracionSeguridad</td></tr>
+    <tr><td>Fuerza bruta</td><td>5 intentos fallidos → cuenta bloqueada 15 min. Además, 10 intentos por IP cada 5 min.</td><td>ConfiguracionSeguridad, CuentaController</td></tr>
+    <tr><td>Sesión</td><td>Cookie <code>ac_sesion</code>: HttpOnly, SameSite=Strict, 8 h renovables.</td><td>ConfiguracionSeguridad</td></tr>
+    <tr><td>Autorización</td><td>Política "Administrador" = rol Admin. Aplicada en la base <code>AdminController</code>.</td><td>Politicas, AdminController</td></tr>
+    <tr><td>CSRF</td><td>Token antifalsificación en todos los POST.</td><td>Controladores</td></tr>
+    <tr><td>XSS</td><td>Razor codifica todo lo que escribe; CSP bloquea scripts externos y en línea.</td><td>Vistas, CabecerasSeguridad</td></tr>
+    <tr><td>Redirección abierta</td><td>Tras el login, <code>Url.IsLocalUrl(returnUrl)</code> evita mandar a otro sitio.</td><td>CuentaController</td></tr>
+    <tr><td>Enumeración de usuarios</td><td>Mismo mensaje si el email no existe o la clave está mal.</td><td>CuentaController</td></tr>
+    <tr><td>Claves de cifrado</td><td>Data Protection guarda sus claves en <code>App_Data/claves</code>: un reinicio no cierra sesiones.</td><td>ConfiguracionSeguridad</td></tr>
+    <tr><td>Secretos</td><td>Contraseñas fuera del código: user-secrets en desarrollo, variables de entorno en producción.</td><td>Ver capítulo 12</td></tr>
+  </table>
+
+  <h3>Autenticación vs. autorización</h3>
+  <p><b>Autenticación</b> = ¿quién sos? (la cookie dice "admin@..."). <b>Autorización</b> = ¿podés hacer esto?
+  (¿tiene el rol Admin?). Un usuario puede estar autenticado y aun así no autorizado.</p>
+<pre>[Authorize]                                       <span class="c">// alcanza con haber iniciado sesión</span>
+[Authorize(Policy = Politicas.Administrador)]     <span class="c">// además, rol Admin</span>
+[AllowAnonymous]                                  <span class="c">// excepción: cualquiera puede entrar</span></pre>
+</section>
+
+<!-- ================================ 12 ================================ -->
+<section class="capitulo">
+  <h2>12. Configuración y entornos</h2>
+  <h3>De dónde sale la configuración</h3>
+  <p>ASP.NET combina varias fuentes; <b>la de más abajo pisa a la de más arriba</b>:</p>
+  <ol>
+    <li><code>appsettings.json</code> — valores comunes (va a git; sin secretos).</li>
+    <li><code>appsettings.Development.json</code> — solo en desarrollo.</li>
+    <li><b>User secrets</b> — solo en desarrollo, fuera de la carpeta del proyecto: <code>dotnet user-secrets set "Smtp:Password" "..."</code></li>
+    <li><b>Variables de entorno</b> — en el servidor. El <code>:</code> se escribe <code>__</code>: <code>Smtp__Password</code>, <code>Admin__Password</code>.</li>
+  </ol>
+
+  <h3>El patrón Options</h3>
+<pre><span class="c">// 1) appsettings.json</span>
+"Sitio": { "Telefono": "+598 ...", ... }
+
+<span class="c">// 2) Options/SitioOptions.cs — mismas claves, como propiedades</span>
+public class SitioOptions { public const string Seccion = "Sitio"; public string Telefono { get; set; } = ""; }
+
+<span class="c">// 3) Registro (ConfiguracionServicios.cs)</span>
+servicios.Configure&lt;SitioOptions&gt;(config.GetSection(SitioOptions.Seccion));
+
+<span class="c">// 4) Uso, en una vista o en un constructor</span>
+@inject IOptions&lt;SitioOptions&gt; SitioConfig   →   @SitioConfig.Value.Telefono</pre>
+
+  <h3>Entornos</h3>
+  <p>La variable <code>ASPNETCORE_ENVIRONMENT</code> define el entorno: <b>Development</b> (en tu PC; lo fija
+  <code>Properties/launchSettings.json</code>) o <b>Production</b> (el servidor). En el código:
+  <code>app.Environment.IsDevelopment()</code>. Diferencias en este proyecto:</p>
+  <ul>
+    <li>Desarrollo: errores con detalle técnico, contraseña de admin temporal si falta, migraciones siempre.</li>
+    <li>Producción: página de error amigable, HSTS, sin contraseña de admin no se crea el usuario.</li>
+  </ul>
+</section>
+
+<!-- ================================ 13 ================================ -->
+<section class="capitulo">
+  <h2>13. C# que aparece en el proyecto</h2>
+  <table>
+    <tr><th style="width:30%">Construcción</th><th>Ejemplo y significado</th></tr>
+    <tr><td>Constructor primario</td><td><code>class CatalogoService(AppDbContext db)</code>: los parámetros quedan disponibles en toda la clase. Reemplaza al constructor + campo privado.</td></tr>
+    <tr><td><code>record</code></td><td><code>record ServicioFila(Servicio Servicio, int Consultas);</code>: clase compacta para datos; genera constructor y propiedades.</td></tr>
+    <tr><td><code>async</code> / <code>await</code> / <code>Task</code></td><td>Operaciones que esperan (base, red) sin bloquear el servidor. Un método <code>async</code> devuelve <code>Task&lt;T&gt;</code>; se llama con <code>await</code>. Por convención termina en <code>Async</code>.</td></tr>
+    <tr><td>Tipos que aceptan null</td><td><code>string?</code> puede ser null; <code>string</code> no. El compilador avisa si usás algo que podría ser null. <code>x!</code> = "confiá en mí, no es null".</td></tr>
+    <tr><td>Operadores de null</td><td><code>a ?? b</code> (si a es null, b) · <code>a?.B</code> (si a es null, null) · <code>x is null</code> / <code>is not null</code>.</td></tr>
+    <tr><td>Lambdas y <code>=&gt;</code></td><td><code>s =&gt; s.Activo</code>: función corta (LINQ). En un miembro, <code>=&gt;</code> es un cuerpo de una sola expresión: <code>public IActionResult Gracias() =&gt; View();</code></td></tr>
+    <tr><td>LINQ</td><td><code>Where</code>, <code>Select</code>, <code>OrderBy</code>, <code>Take</code>, <code>Any</code>, <code>Count</code>: consultas sobre colecciones o sobre la base.</td></tr>
+    <tr><td>Métodos de extensión</td><td><code>static ... Agregar...(this WebApplicationBuilder builder)</code>: se llaman como si fueran del objeto: <code>builder.AgregarSeguridad()</code>.</td></tr>
+    <tr><td>Atributos</td><td><code>[HttpGet]</code>, <code>[Required]</code>, <code>[Authorize]</code>: etiquetas que el framework lee para decidir comportamiento.</td></tr>
+    <tr><td>Interfaces</td><td><code>IEnviadorCorreo</code>: un contrato sin implementación. Por convención empiezan con <code>I</code>.</td></tr>
+    <tr><td>Herencia / <code>abstract</code></td><td><code>ConsultasController : AdminController</code> hereda atributos y métodos. Una clase <code>abstract</code> no se instancia sola.</td></tr>
+    <tr><td><code>static</code> / <code>const</code></td><td>Clase <code>static</code>: no se instancia, solo agrupa funciones (Utilidades). <code>const</code>: valor fijo conocido al compilar.</td></tr>
+    <tr><td>Expresión <code>switch</code></td><td><code>filtro switch { "nuevas" =&gt; ..., _ =&gt; ... }</code>: elige un valor según el caso; <code>_</code> = cualquier otro.</td></tr>
+    <tr><td>Interpolación y raw strings</td><td><code>$"Hola {nombre}"</code> · <code>$"""...{x}..."""</code>: texto multilínea sin escapar comillas (robots.txt).</td></tr>
+    <tr><td>Expresiones de colección</td><td><code>List&lt;X&gt; lista = [];</code> · <code>Servicio[] s = [ new() {...} ];</code></td></tr>
+    <tr><td><code>using var</code></td><td><code>using var cliente = new SmtpClient();</code>: libera el recurso al salir del bloque.</td></tr>
+    <tr><td><code>[GeneratedRegex]</code> + <code>partial</code></td><td>El compilador genera la expresión regular de antemano (<code>Slug.cs</code>).</td></tr>
+    <tr><td><code>nameof(x)</code></td><td>El nombre de algo como texto, verificado al compilar: <code>RedirectToAction(nameof(Index))</code>.</td></tr>
+  </table>
+</section>
+
+<!-- ================================ 14 ================================ -->
+<section class="capitulo">
+  <h2>14. Recetas: cómo agregar cosas</h2>
+
+  <h3>Una página nueva (por ejemplo /nosotros)</h3>
+  <ol>
+    <li>En <code>HomeController</code>: <code>[HttpGet("nosotros")] public IActionResult Nosotros() =&gt; View();</code></li>
+    <li>Crear <code>Views/Home/Nosotros.cshtml</code> con <code>ViewData["Title"]</code> y <code>ViewData["Description"]</code> al principio.</li>
+    <li>Agregar el enlace al menú en <code>Views/Shared/_Layout.cshtml</code>: <code>&lt;a asp-controller="Home" asp-action="Nosotros"&gt;</code>.</li>
+    <li>Agregar <code>"/nosotros"</code> a la lista de rutas de <code>SeoController.Sitemap</code>.</li>
+  </ol>
+
+  <h3>Un campo nuevo en una tabla (por ejemplo Servicio.Icono)</h3>
+  <ol>
+    <li>Agregar la propiedad en <code>Models/Entidades/Servicio.cs</code>.</li>
+    <li>Si tiene largo máximo, configurarlo en <code>AppDbContext.OnModelCreating</code>.</li>
+    <li>Generar la migración: <code>dotnet ef migrations add AgregarIconoServicio ...</code> y revisar el archivo generado.</li>
+    <li>Si se edita desde el panel: agregarlo a <code>ServicioFormulario</code> (con validación, <code>Desde</code> y <code>CopiarA</code>) y a la vista <code>Formulario.cshtml</code>.</li>
+    <li>Mostrarlo en las vistas públicas que correspondan.</li>
+  </ol>
+
+  <h3>Un servicio nuevo inyectable</h3>
+  <ol>
+    <li>Crear la clase en <code>Services/</code> (si puede tener varias implementaciones, también una interfaz <code>IAlgo</code>).</li>
+    <li>Registrarla en <code>Configuracion/ConfiguracionServicios.cs</code>: <code>servicios.AddScoped&lt;Algo&gt;();</code></li>
+    <li>Pedirla en el constructor de quien la use.</li>
+  </ol>
+
+  <h3>Una sección nueva del panel</h3>
+  <ol>
+    <li>Controlador en <code>Areas/Admin/Controllers/</code> que <b>herede de <code>AdminController</code></b> (así queda protegido) con <code>[Route("admin/lo-que-sea")]</code>.</li>
+    <li>Vistas en <code>Areas/Admin/Views/{NombreSinController}/</code>.</li>
+    <li>Toda acción que modifique datos: <code>[HttpPost]</code> + <code>[ValidateAntiForgeryToken]</code> + redirección al terminar.</li>
+    <li>Enlace en el menú de <code>Views/Shared/_LayoutAdmin.cshtml</code>.</li>
+  </ol>
+
+  <h3>Una opción de configuración</h3>
+  <ol>
+    <li>Agregar la clave en <code>appsettings.json</code> (en la sección que corresponda).</li>
+    <li>Agregar la propiedad, con el mismo nombre, en la clase de <code>Options/</code>.</li>
+    <li>Usarla con <code>IOptions&lt;XOptions&gt;</code>. Si es secreta, no va en el JSON: user-secrets / variable de entorno.</li>
+  </ol>
+</section>
+
+<!-- ================================ 15 ================================ -->
+<section class="capitulo">
+  <h2>15. Comandos útiles</h2>
+  <p>Desde la carpeta raíz del repositorio:</p>
+  <table>
+    <tr><th style="width:52%">Comando</th><th>Qué hace</th></tr>
+    <tr><td><code>dotnet build AnaliticaCritica.slnx</code></td><td>Compila. Muestra errores y advertencias.</td></tr>
+    <tr><td><code>dotnet run --project src/AnaliticaCritica.Web</code></td><td>Ejecuta el sitio (o un lanzador de <code>lanzadores/</code>, o F5 en VS Code).</td></tr>
+    <tr><td><code>dotnet watch --project src/AnaliticaCritica.Web</code></td><td>Ejecuta y recarga al guardar cambios.</td></tr>
+    <tr><td><code>dotnet tool restore</code></td><td>Instala las herramientas del proyecto (dotnet-ef), una vez por PC.</td></tr>
+    <tr><td><code>dotnet ef migrations add Nombre --project src/AnaliticaCritica.Web --output-dir Data/Migrations</code></td><td>Crea una migración.</td></tr>
+    <tr><td><code>dotnet ef database update --project src/AnaliticaCritica.Web</code></td><td>Aplica migraciones a la base.</td></tr>
+    <tr><td><code>dotnet user-secrets set "Admin:Password" "..." --project src/AnaliticaCritica.Web</code></td><td>Guarda un secreto local.</td></tr>
+    <tr><td><code>dotnet user-secrets list --project src/AnaliticaCritica.Web</code></td><td>Lista los secretos locales.</td></tr>
+    <tr><td><code>lanzadores/publicar.cmd</code> (o <code>publicar.cmd linux-x64</code>)</td><td>Genera <code>publicar/</code> y <code>publicar.zip</code> para el servidor.</td></tr>
+    <tr><td><code>dotnet list src/AnaliticaCritica.Web package --outdated</code></td><td>Muestra paquetes NuGet con versiones nuevas.</td></tr>
+  </table>
+
+  <h3>Los lanzadores: local, red e internet</h3>
+  <table>
+    <tr><th style="width:24%">Lanzador</th><th style="width:22%">Escucha en</th><th>Qué hace</th></tr>
+    <tr><td><code>lanzadores/iniciar-local.cmd</code></td><td><code>localhost:5169</code></td><td>Development. Solo esta PC puede entrar.</td></tr>
+    <tr><td><code>lanzadores/iniciar-red.cmd</code></td><td><code>0.0.0.0:5169</code> (todas las placas de red)</td><td>Development. Muestra la IP para entrar desde otro equipo del mismo Wi-Fi; la primera vez ofrece abrir el puerto en el Firewall (solo redes privadas).</td></tr>
+    <tr><td><code>lanzadores/iniciar-internet.cmd</code></td><td><code>localhost:5169</code> + túnel</td><td>Production. Abre un túnel de Cloudflare y muestra (y copia) la dirección <code>https://….trycloudflare.com</code>. Cambia cada vez.</td></tr>
+  </table>
+  <p>Los tres llaman a <code>herramientas/ejecucion/iniciar.ps1</code> con un parámetro <code>-Modo</code>. El modo se controla con dos
+  variables de entorno que ASP.NET lee al arrancar: <code>ASPNETCORE_ENVIRONMENT</code> (Development / Production) y
+  <code>ASPNETCORE_URLS</code> (en qué dirección escucha). <code>localhost</code> solo acepta conexiones de la propia PC;
+  <code>0.0.0.0</code> acepta las de cualquier placa de red.</p>
+  <div class="nota"><b>Por qué el túnel necesita <code>UseForwardedHeaders</code>:</b> todas las visitas llegan al sitio desde
+  <code>cloudflared</code>, en la misma PC (127.0.0.1) y por http. Cloudflare informa la IP y el protocolo reales en las
+  cabeceras <code>X-Forwarded-For</code> y <code>X-Forwarded-Proto</code>. Sin aplicarlas, los límites por IP serían uno solo
+  para todo internet y el sitio creería que nadie usa https. Solo se confía en esas cabeceras si vienen de la propia PC.</div>
+
+  <h3>Herramientas de la carpeta herramientas/</h3>
+  <ul>
+    <li><code>ejecucion/iniciar.ps1</code> y <code>ejecucion/publicar.ps1</code>: lo que ejecutan los lanzadores.</li>
+    <li><code>imagenes/optimizar-imagenes.cs</code>: convierte las fotos de <code>imagenes/originales/&lt;categoría&gt;/</code> a WebP de 750 y 1500 px en <code>wwwroot/img/&lt;categoría&gt;/</code> (recortes en <code>recortes.txt</code>).</li>
+    <li><code>ilustraciones/generar-ilustraciones.cs</code> y <code>rasterizar-ilustraciones.ps1</code>: generan las ilustraciones SVG y las pasan a PNG.</li>
+    <li><code>documentacion/generar-guia-pdf.ps1</code>: vuelve a generar esta guía desde <code>docs/fuentes/Guia-del-proyecto.html</code>.</li>
+    <li>Detalle de imágenes y licencias: <code>herramientas/imagenes/IMAGENES.md</code>.</li>
+  </ul>
+</section>
+
+<!-- ================================ 16 ================================ -->
+<section class="capitulo">
+  <h2>16. Problemas frecuentes</h2>
+  <table>
+    <tr><th style="width:34%">Síntoma</th><th>Causa y solución</th></tr>
+    <tr><td><b>MSB3027 / MSB3021</b>: "No se pudo copiar ...AnaliticaCritica.Web.dll ... the process cannot access the file"</td><td>El sitio sigue en ejecución y tiene el .dll bloqueado. Detenerlo (Ctrl+C en la consola o Shift+F5 en el depurador) y compilar de nuevo. Usar <code>dotnet watch</code> evita el problema.</td></tr>
+    <tr><td>Cientos de errores <b>MSBLSP</b> en <code>Microsoft.Common.CurrentVersion.targets</code></td><td>Falsos positivos de la extensión de MSBuild de VS Code al abrir un archivo del SDK. No editarlo; cerrar la pestaña. Lo que vale es <code>dotnet build</code>.</td></tr>
+    <tr><td>"SQLite Error 1: no such table" o falta una columna</td><td>Hay una migración sin aplicar o un cambio de entidad sin migración. Generarla / aplicarla. En desarrollo, el sitio aplica las pendientes al arrancar.</td></tr>
+    <tr><td>Un estilo o script nuevo no hace efecto (y la consola del navegador habla de "Content Security Policy")</td><td>Estaba escrito en línea. Moverlo a <code>wwwroot/css</code> o <code>wwwroot/js</code>.</td></tr>
+    <tr><td>No sé la contraseña del administrador</td><td>Buscar en la consola del primer arranque el aviso "contraseña temporal", o borrar <code>analiticacritica.db</code> (solo en desarrollo: se pierden los datos) y arrancar de nuevo con <code>Admin:Password</code> definido en user-secrets.</td></tr>
+    <tr><td>El formulario de contacto no envía correo</td><td>Sin <code>Smtp:Host</code> no envía: guarda el .eml en <code>App_Data/correos</code>. Configurar la sección Smtp y la contraseña como secreto. Los errores de envío quedan en el log; la consulta siempre se guarda.</td></tr>
+    <tr><td>Error 429 "Demasiados intentos" probando</td><td>Límite por IP del formulario o del login. Esperar los minutos de la ventana o reiniciar el sitio (los contadores están en memoria).</td></tr>
+    <tr><td>Error 400 al enviar un formulario</td><td>Falta el token antifalsificación: el <code>&lt;form&gt;</code> debe tener <code>method="post"</code> para que el tag helper lo agregue, o la página quedó abierta tras reiniciar con claves distintas.</td></tr>
+    <tr><td>En Production (o por el túnel) la página se ve <b>sin estilos</b>: texto azul subrayado, sin imágenes de fondo</td><td>Se ejecutó una compilación (<code>dotnet build</code>) en vez de la versión publicada. Production sirve los CSS/JS comprimidos (<code>.gz</code>, <code>.br</code>), que solo genera <code>dotnet publish</code>; sin ellos responde vacío. Usar <code>iniciar-internet.cmd</code> o <code>publicar.cmd</code>, que publican.</td></tr>
+    <tr><td>Una vista nueva da "The view 'X' was not found"</td><td>No coincide la carpeta o el nombre: <code>Views/{Controlador sin "Controller"}/{Acción}.cshtml</code>. En el panel: <code>Areas/Admin/Views/...</code>.</td></tr>
+  </table>
+
+  <h3>Para seguir aprendiendo</h3>
+  <ul>
+    <li>Documentación oficial: <b>learn.microsoft.com/aspnet/core</b> (MVC, Razor, Identity) y <b>learn.microsoft.com/ef/core</b>.</li>
+    <li><code>docs/EJERCICIOS.md</code>: 12 ejercicios graduados sobre este mismo código.</li>
+    <li>Leer los archivos en este orden: <code>Program.cs</code> → <code>Configuracion/</code> → <code>HomeController</code> → <code>Views/Home/Index.cshtml</code> → <code>ContactoController</code> → <code>AppDbContext</code> → el panel.</li>
+  </ul>
+</section>
+
+</body>
+</html>

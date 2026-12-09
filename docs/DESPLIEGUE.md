@@ -25,10 +25,17 @@ hacia Cloudflare y las visitas vuelven por ese túnel hasta `localhost:5169`.
 - La dirección **cambia cada vez** que se abre el túnel, y el sitio solo está en línea mientras tu PC y la ventana sigan abiertas.
 - Corre en modo **Production** (sin detalles técnicos en los errores). Los secretos de `dotnet user-secrets`
   (contraseña SMTP, etc.) se pasan automáticamente como variables de entorno solo para esa ejecución.
+- Ejecuta la versión **publicada** (`dotnet publish`, en `bin/Release/publicado`), como un servidor real:
+  solo así existen los CSS y JS comprimidos que sirve Production. Con un simple `dotnet build`, Cloudflare
+  pide la versión gzip, la recibe vacía y la página se ve sin estilos.
 - `/cuenta/ingresar` queda accesible para quien tenga el enlace: usá una contraseña de administrador larga.
   Los bloqueos por intentos y los límites por IP funcionan con la IP real del visitante (`UseForwardedHeaders`).
 - Sirve para mostrar el sitio o probarlo desde un celular con datos móviles, **no como hosting definitivo** (ver punto 4).
 - Si existe `%USERPROFILE%\.cloudflared\config.yml`, el quick tunnel puede negarse a arrancar: renombralo mientras lo usás.
+- **Error 429** ("demasiados pedidos"): Cloudflare limita cuántos túneles gratuitos se crean seguidos.
+  El lanzador reintenta solo hasta 4 veces, esperando cada vez más. Si igual falla, esperá 10 o 15 minutos.
+  Para no depender de ese límite, usá un túnel con nombre (ver abajo).
+- El registro completo de `cloudflared` queda en `%TEMP%\analiticacritica-cloudflared.log`.
 
 **Dirección fija con tu dominio (opcional).** Con una cuenta de Cloudflare y el dominio administrado ahí:
 
